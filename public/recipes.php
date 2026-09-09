@@ -64,8 +64,8 @@ require_once __DIR__ . '/../includes/header.php';
                             <a href="<?= url('/product.php?slug=piccalilli-pickles') ?>" class="size-tag" style="background:#fff;">
                                 🟡 Piccalilli Pickles (350g–10Kg)
                             </a>
-                            <a href="<?= url('/product.php?slug=pickled-peppers-hot') ?>" class="size-tag" style="background:#fff;">
-                                🌶️ Hot Pickled Peppers (500g–4Kg)
+                            <a href="<?= url('/product.php?slug=pickled-hot-chillies') ?>" class="size-tag" style="background:#fff;">
+                                🌶️ Hot Pickled Chillies (500g–4Kg)
                             </a>
                         </div>
                     </div>
@@ -99,12 +99,12 @@ require_once __DIR__ . '/../includes/header.php';
                         🫒 <?= e(t('The Authentic Meze Starter', 'Η Αρχή του Μεζέ')) ?>
                     </div>
                     <h2 style="font-family:var(--font-heading); font-size:clamp(1.75rem, 2.5vw, 2.25rem); font-weight:700; margin-bottom:1rem;">
-                        <?= e(t('Cracked Olives with Coriander & Caper Leaves', 'Τσακιστές Ελιές με Κόλιανδρο & Καππαρόφυλλα')) ?>
+                        <?= e(t('Stuffed Olives, Caper Leaves & Capers', 'Ελιές με Πιπεριά, Καππαρόφυλλα & Καππάρι')) ?>
                     </h2>
                     <p style="font-size:1rem; color:var(--text-muted); line-height:1.7; margin-bottom:1.25rem;">
                         <?= e(t(
-                            'No tavern table in Cyprus is complete without green cracked olives ("elies tsakistes"). Pour them into a bowl, drizzle with robust extra virgin olive oil, sprinkle with crushed toasted coriander seeds, and scatter wild pickled caper leaves and sliced garlic over top.',
-                            'Κανένα κυπριακό τραπέζι δεν νοείται χωρίς πράσινες τσακιστές ελιές. Περιχύστε τις με έξτρα παρθένο ελαιόλαδο, πασπαλίστε με κοπανισμένο κόλιανδρο και προσθέστε άγρια καππαρόφυλλα και φρέσκο σκόρδο.'
+                            'No tavern table in Cyprus is complete without green olives. Pour them into a bowl, drizzle with robust extra virgin olive oil, sprinkle with crushed toasted coriander seeds, and scatter wild pickled caper leaves and capers over top.',
+                            'Κανένα κυπριακό τραπέζι δεν νοείται χωρίς ελιές. Περιχύστε τις με έξτρα παρθένο ελαιόλαδο, πασπαλίστε με κοπανισμένο κόλιανδρο και προσθέστε άγρια καππαρόφυλλα και καππάρι.'
                         )) ?>
                     </p>
                     <div style="background:var(--bg-cream-soft); border-left:4px solid var(--color-olive); padding:1rem; margin-bottom:1.5rem; border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
@@ -112,14 +112,14 @@ require_once __DIR__ . '/../includes/header.php';
                             <?= e(t('Featured Catalogue Products:', 'Προϊόντα Καταλόγου:')) ?>
                         </strong>
                         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-                            <a href="<?= url('/product.php?slug=green-cracked-olives') ?>" class="size-tag" style="background:#fff;">
-                                🫒 Green Cracked Olives (850g–13Kg)
+                            <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="size-tag" style="background:#fff;">
+                                🫒 Stuffed Green Olives with Pimento
                             </a>
-                            <a href="<?= url('/product.php?slug=caper-leaves-brine') ?>" class="size-tag" style="background:#fff;">
-                                🌿 Caper Leaves in Brine (350g–4Kg)
+                            <a href="<?= url('/product.php?slug=pickled-caper-leaves') ?>" class="size-tag" style="background:#fff;">
+                                🌿 Pickled Caper Leaves (Kappari)
                             </a>
-                            <a href="<?= url('/product.php?slug=crushed-capers-brine') ?>" class="size-tag" style="background:#fff;">
-                                🌱 Crushed Capers in Brine (350g–4Kg)
+                            <a href="<?= url('/product.php?slug=pickled-capers') ?>" class="size-tag" style="background:#fff;">
+                                🌱 Pickled Capers (Koutrouvi)
                             </a>
                         </div>
                     </div>
@@ -146,14 +146,14 @@ require_once __DIR__ . '/../includes/header.php';
                             <?= e(t('Featured Catalogue Products:', 'Προϊόντα Καταλόγου:')) ?>
                         </strong>
                         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-                            <a href="<?= url('/product.php?slug=walnut-table-sweet') ?>" class="size-tag" style="background:#fff;">
-                                🌰 Walnut Sweet / Karidaki (450g–5Kg)
+                            <a href="<?= url('/product.php?slug=walnuts-table-sweet') ?>" class="size-tag" style="background:#fff;">
+                                🌰 Walnuts Table Sweet (Karydaki)
                             </a>
-                            <a href="<?= url('/product.php?slug=bitter-orange-roll-sweet') ?>" class="size-tag" style="background:#fff;">
-                                🍊 Bitter Orange Roll / Nerantzi (450g–5Kg)
+                            <a href="<?= url('/product.php?slug=bitter-orange-peel-table-sweet') ?>" class="size-tag" style="background:#fff;">
+                                🍊 Bitter Orange Peel Sweet (Kitromylo Tylichto)
                             </a>
-                            <a href="<?= url('/product.php?slug=bergamot-table-sweet') ?>" class="size-tag" style="background:#fff;">
-                                🍋 Bergamot Sweet (450g–5Kg)
+                            <a href="<?= url('/product.php?slug=bergamot-peel-table-sweet') ?>" class="size-tag" style="background:#fff;">
+                                🍋 Bergamot Peel Sweet (Pergamont)
                             </a>
                         </div>
                     </div>

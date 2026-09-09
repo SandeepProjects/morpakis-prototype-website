@@ -83,9 +83,9 @@ if (empty($featuredProducts)) {
                      width="75"
                      height="75">
                 <picture>
-                    <source srcset="<?= asset('/assets/products/green-cracked-olives.webp') ?>" type="image/webp">
-                    <img src="<?= asset('/assets/products/green-cracked-olives.png') ?>" 
-                         alt="Morphakis Green Cracked Olives" 
+                    <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
+                    <img src="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" 
+                         alt="Morphakis Stuffed Green Olives with Pimento" 
                          width="260" 
                          height="320">
                 </picture>
@@ -94,12 +94,12 @@ if (empty($featuredProducts)) {
                         <?= e(t('Traditional Recipe', 'Παραδοσιακή Συνταγή')) ?>
                     </div>
                     <h2 style="font-family:var(--font-heading); font-size:1.35rem; color:#ffffff; margin:0.25rem 0;">
-                        <?= e(t('Green Cracked Olives', 'Ελιές Πράσινες Τσακιστές')) ?>
+                        <?= e(t('Stuffed Green Olives with Pimento', 'Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>
                     </h2>
                     <p style="font-size:0.875rem; color:#dfd7c8; margin-bottom:1rem;">
-                        <?= e(t('Infused with crushed coriander seeds and garlic in natural brine.', 'Με κόλιανδρο, σκόρδο και φυσική άλμη.')) ?>
+                        <?= e(t('Firm green olives stuffed with sweet red pimento pepper in natural brine.', 'Εκλεκτές πράσινες ελιές γεμιστές με γλυκιά κόκκινη πιπεριά σε φυσική άλμη.')) ?>
                     </p>
-                    <a href="<?= url('/product.php?slug=green-cracked-olives') ?>" class="btn btn-secondary btn-sm" style="width:100%;">
+                    <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="btn btn-secondary btn-sm" style="width:100%;">
                         <?= e(t('View Catalogue Details', 'Λεπτομέρειες Προϊόντος')) ?> →
                     </a>
                 </div>
