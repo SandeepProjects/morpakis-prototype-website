@@ -1,6 +1,9 @@
 # Morphakis Prototype Website
 
+[![GitHub Repository](https://img.shields.io/badge/GitHub-SandeepProjects%2Fmorpakis--prototype--website-181717?style=flat&logo=github)](https://github.com/SandeepProjects/morpakis-prototype-website)
+
 A modern, authentic, bilingual (English/Greek) PHP 8+ website for **Morphakis** (Charalampos Morphakis Limited), crafted from scratch and grounded in the client's official product catalogues.
+Repository: [https://github.com/SandeepProjects/morpakis-prototype-website](https://github.com/SandeepProjects/morpakis-prototype-website)
 
 ## Heritage & Source of Truth
 
