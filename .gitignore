@@ -27,3 +27,16 @@ desktop.ini
 tmp/
 cache/
 scratch/
+
+# Archives & Compressed Files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Internal notes & documentation (keep only README.md)
+workspace_controls/
+*.md
+!README.md
