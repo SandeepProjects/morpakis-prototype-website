@@ -25,15 +25,18 @@ if (empty($featuredProducts)) {
 }
 ?>
 
-<!-- Hero Section -->
+<!-- Hero Section — Authentic 1957 Cyprus Heritage -->
 <section class="hero" aria-label="<?= e(t('Welcome to Morphakis', 'Καλωσορίσατε στη Μορφάκης')) ?>">
-    <div class="hero-bg" style="background-image: url('<?= asset('/assets/lifestyle/hero-olives-meze.webp') ?>');"></div>
+    <div class="hero-bg" style="background-image: url('<?= asset('/assets/lifestyle/cyprus-heritage-1960.webp') ?>');"></div>
+    <div class="hero-overlay"></div>
     <div class="container hero-grid">
         <!-- Hero Text Content -->
         <div class="hero-content">
-            <div class="hero-tag">
-                <img src="<?= asset('/assets/icons/star.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                <span><?= e(t('Crafting Authentic Cypriot Flavours Since 1957', 'Αυθεντικές Κυπριακές Γεύσεις από το 1957')) ?></span>
+            <div class="hero-heritage-stamp">
+                <img src="<?= asset('/assets/icons/star.svg') ?>" width="14" height="14" alt="" aria-hidden="true">
+                <span><?= e(t('Est. 1957 · Meneou, Larnaca', 'Έτος Ίδρυσης 1957 · Μενεού, Λάρνακα')) ?></span>
+                <span class="stamp-dot"></span>
+                <span><?= e(t('Cypriot Heritage Preserves', 'Αυθεντική Κυπριακή Παράδοση')) ?></span>
             </div>
 
             <h1 class="hero-title">
@@ -43,65 +46,88 @@ if (empty($featuredProducts)) {
 
             <p class="hero-lead">
                 <?= e(t(
-                    'Preserving fresh agricultural harvest, traditional cracked olives, spiced pickles, pure fruit jams, and Cyprus table sweets from our production facility in Meneou, Larnaca District.',
-                    'Διατηρούμε τη φρέσκια σοδειά, τις παραδοσιακές τσακιστές ελιές, τα αρωματικά τουρσιά, τις αγνές μαρμελάδες και τα παραδοσιακά γλυκά κουταλιού στο Μενεού της επαρχίας Λάρνακας.'
+                    'For over 65 years across two family generations, Morphakis has preserved the fresh agricultural harvest of Cyprus. Handcrafted cracked green olives, spiced garden pickles, pure fruit jams, and Cyprus table sweets produced in Meneou, Larnaca District.',
+                    'Για περισσότερα από 65 χρόνια και δύο οικογενειακές γενιές, η Μορφάκης διατηρεί τη φρέσκια σοδειά της Κύπρου. Παραδοσιακές τσακιστές ελιές, τραγανά τουρσιά, αγνές μαρμελάδες και παραδοσιακά γλυκά του κουταλιού στο Μενεού της επαρχίας Λάρνακας.'
                 )) ?>
             </p>
 
             <div class="hero-actions">
                 <a href="<?= url('/products.php') ?>" class="btn btn-primary">
-                    <?= e(t('Explore Product Range (39)', 'Όλα τα Προϊόντα (39)')) ?>
+                    <?= e(t('Explore 39 Catalogue Products', 'Όλα τα 39 Προϊόντα Καταλόγου')) ?>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="18" height="18" alt="" aria-hidden="true">
                 </a>
-                <a href="<?= url('/wholesale.php') ?>" class="btn btn-outline-white">
-                    <?= e(t('Wholesale & Foodservice', 'Χονδρική & Εστίαση')) ?>
+                <a href="<?= url('/about.php') ?>" class="btn btn-outline-white">
+                    <?= e(t('Our 1957 Story', 'Η Ιστορία μας από το 1957')) ?>
                 </a>
             </div>
 
             <div class="hero-badges">
                 <div class="hero-badge-item">
-                    <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                    <span><?= e(t('65+ Years Heritage', '65+ Χρόνια Παράδοσης')) ?></span>
+                    <span class="badge-icon">🏛️</span>
+                    <div>
+                        <strong><?= e(t('65+ Years Family Legacy', '65+ Χρόνια Παράδοσης')) ?></strong>
+                        <span><?= e(t('Founded 1957 in Larnaca', 'Από το 1957 στη Λάρνακα')) ?></span>
+                    </div>
                 </div>
                 <div class="hero-badge-item">
-                    <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                    <span><?= e(t('Fresh Farm Sourcing', 'Απευθείας από Αγρούς')) ?></span>
+                    <span class="badge-icon">📍</span>
+                    <div>
+                        <strong><?= e(t('Meneou Farm Sourcing', 'Σοδειά Μενεού Λάρνακας')) ?></strong>
+                        <span><?= e(t('Fresh Local Harvest', 'Επιλεγμένη Ντόπια Παραγωγή')) ?></span>
+                    </div>
                 </div>
                 <div class="hero-badge-item">
-                    <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                    <span><?= e(t('Small 250–300kg Batches', 'Μικρές Παρτίδες 250–300kg')) ?></span>
+                    <span class="badge-icon">🏺</span>
+                    <div>
+                        <strong><?= e(t('39 Authoritative Recipes', '39 Αυθεντικές Συνταγές')) ?></strong>
+                        <span><?= e(t('Small 250–300kg Batches', 'Μικρές Παρτίδες 250–300kg')) ?></span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Hero Showcase Card -->
+        <!-- Hero Showcase: Composition Card -->
         <div class="hero-showcase">
-            <div class="hero-card-featured">
-                <img src="<?= asset('/assets/brand/cypriot-product-seal.png') ?>" 
-                     alt="Cyprus Authentic Product" 
-                     class="hero-seal-badge"
-                     width="75"
-                     height="75">
-                <picture>
-                    <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
-                    <img src="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" 
-                         alt="Morphakis Stuffed Green Olives with Pimento" 
-                         width="260" 
-                         height="320">
-                </picture>
-                <div style="margin-top:1.5rem;">
-                    <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--color-gold); font-weight:700;">
-                        <?= e(t('Traditional Recipe', 'Παραδοσιακή Συνταγή')) ?>
+            <div class="hero-showcase-composition">
+                <!-- 1957 Archival Snapshot -->
+                <div class="hero-archival-card" title="1957 Meneou Historical Archive">
+                    <img src="<?= asset('/assets/lifestyle/cyprus-artisan-1957.webp') ?>" alt="Artisan pickling in Cyprus 1957" width="180" height="120">
+                    <div class="hero-archival-caption">Meneou, Larnaca · 1957</div>
+                </div>
+
+                <!-- Featured Real Product Card -->
+                <div class="hero-card-featured">
+                    <img src="<?= asset('/assets/brand/cypriot-product-seal.png') ?>" 
+                         alt="Cyprus Authentic Product" 
+                         class="hero-seal-badge"
+                         width="80"
+                         height="80">
+                    
+                    <div class="hero-product-stage">
+                        <picture>
+                            <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
+                            <img src="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" 
+                                 alt="Morphakis Stuffed Green Olives with Pimento" 
+                                 class="hero-main-jar"
+                                 width="230" 
+                                 height="270">
+                        </picture>
                     </div>
-                    <h2 style="font-family:var(--font-heading); font-size:1.35rem; color:#ffffff; margin:0.25rem 0;">
-                        <?= e(t('Stuffed Green Olives with Pimento', 'Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>
-                    </h2>
-                    <p style="font-size:0.875rem; color:#dfd7c8; margin-bottom:1rem;">
-                        <?= e(t('Firm green olives stuffed with sweet red pimento pepper in natural brine.', 'Εκλεκτές πράσινες ελιές γεμιστές με γλυκιά κόκκινη πιπεριά σε φυσική άλμη.')) ?>
-                    </p>
-                    <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="btn btn-secondary btn-sm" style="width:100%;">
-                        <?= e(t('View Catalogue Details', 'Λεπτομέρειες Προϊόντος')) ?> →
-                    </a>
+
+                    <div class="hero-product-info">
+                        <div class="hero-recipe-tag">
+                            <?= e(t('Traditional Recipe · Natural Brine', 'Παραδοσιακή Συνταγή · Φυσική Άλμη')) ?>
+                        </div>
+                        <h2 class="hero-product-title">
+                            <?= e(t('Stuffed Green Olives with Pimento', 'Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>
+                        </h2>
+                        <p class="hero-product-desc">
+                            <?= e(t('Firm, hand-selected cracked green olives stuffed with sweet red pimento pepper in natural sea salt brine.', 'Εκλεκτές πράσινες ελιές γεμιστές με γλυκιά κόκκινη πιπεριά σε φυσική θαλασσινή άλμη.')) ?>
+                        </p>
+                        <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="btn btn-secondary btn-sm" style="width:100%;">
+                            <?= e(t('View Catalogue Details', 'Λεπτομέρειες Προϊόντος')) ?> →
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -231,13 +257,16 @@ if (empty($featuredProducts)) {
         <div class="heritage-visual">
             <div class="heritage-image-frame">
                 <picture>
-                    <source srcset="<?= asset('/assets/lifestyle/lifestyle-peppers-herbs.webp') ?>" type="image/webp">
-                    <img src="<?= asset('/assets/lifestyle/lifestyle-peppers-herbs.webp') ?>" 
-                         alt="Morphakis fresh ingredients and herbs" 
+                    <source srcset="<?= asset('/assets/lifestyle/cyprus-artisan-1957.webp') ?>" type="image/webp">
+                    <img src="<?= asset('/assets/lifestyle/cyprus-artisan-1957.webp') ?>" 
+                         alt="Historic 1957 artisan preparing olives in Larnaca Cyprus" 
                          width="600" 
                          height="450" 
                          loading="lazy">
                 </picture>
+                <div style="font-family:var(--font-editorial); font-style:italic; font-size:0.875rem; color:#786959; text-align:center; margin-top:0.75rem;">
+                    <?= e(t('Archival Record: Traditional olive cracking & pickling craft in Larnaca District, Cyprus (1957)', 'Ιστορικό Αρχείο: Παραδοσιακή παρασκευή τσακιστών ελιών & τουρσιών στην επαρχία Λάρνακας (1957)')) ?>
+                </div>
             </div>
             <div class="heritage-seal-float">
                 <img src="<?= asset('/assets/brand/cypriot-product-seal.png') ?>" alt="Seal" width="50" height="50">
@@ -344,9 +373,9 @@ if (empty($featuredProducts)) {
 
                 <div style="text-align:center;">
                     <picture>
-                        <source srcset="<?= asset('/assets/lifestyle/lifestyle-jams-strawberries.webp') ?>" type="image/webp">
-                        <img src="<?= asset('/assets/lifestyle/lifestyle-jams-strawberries.webp') ?>" 
-                             alt="Wholesale production" 
+                        <source srcset="<?= asset('/assets/lifestyle/cyprus-meze-table.webp') ?>" type="image/webp">
+                        <img src="<?= asset('/assets/lifestyle/cyprus-meze-table.webp') ?>" 
+                             alt="Traditional Cypriot meze feast overlooking olive groves" 
                              style="border-radius:var(--radius-md); box-shadow:var(--shadow-md); max-height:340px; width:100%; object-fit:cover;"
                              loading="lazy">
                     </picture>
