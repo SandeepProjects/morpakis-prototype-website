@@ -113,7 +113,7 @@ function initProductFilters() {
 
   // Check URL query parameters for initial state
   const urlParams = new URLSearchParams(window.location.search);
-  const catParam = urlParams.get('category');
+  const catParam = urlParams.get('category') || urlParams.get('cat');
   if (catParam) {
     const targetBtn = document.querySelector(`[data-filter="${catParam}"]`);
     if (targetBtn) {

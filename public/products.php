@@ -9,7 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/config.php';
 
 $allProducts = get_products();
-$requestedCategory = strtolower(trim((string)($_GET['category'] ?? 'all')));
+$requestedCategory = strtolower(trim((string)($_GET['category'] ?? $_GET['cat'] ?? 'all')));
 $validCategories = ['all', 'pickles', 'jams', 'sweets', 'canned', 'sauces'];
 if (!in_array($requestedCategory, $validCategories, true)) {
     $requestedCategory = 'all';

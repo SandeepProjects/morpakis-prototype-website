@@ -239,32 +239,35 @@ $relatedProducts = array_slice($relatedProducts, 0, 3);
 <?php endif; ?>
 
 <!-- Schema.org Product Structured Data -->
+<?php
+$productSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => $pEnglish,
+    'alternateName' => $pGreek,
+    'image' => 'https://morpakis.com' . asset($pImageFallback),
+    'description' => $pShortDesc ?: ($pName . ' from Morphakis, Cyprus.'),
+    'brand' => [
+        '@type' => 'Brand',
+        'name' => 'Morphakis',
+    ],
+    'manufacturer' => [
+        '@type' => 'Organization',
+        'name' => COMPANY_LEGAL_NAME_EN,
+    ],
+    'countryOfOrigin' => 'Cyprus',
+    'offers' => [
+        '@type' => 'Offer',
+        'availability' => 'https://schema.org/InStock',
+        'priceCurrency' => 'EUR',
+        'price' => '0.00',
+        'priceValidUntil' => '2027-12-31',
+        'url' => 'https://morpakis.com' . url('/product.php?slug=' . urlencode($slug)),
+    ],
+];
+?>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "<?= addslashes($pEnglish) ?>",
-  "alternateName": "<?= addslashes($pGreek) ?>",
-  "image": "https://morpakis.com<?= asset($pImageFallback) ?>",
-  "description": "<?= addslashes($pShortDesc) ?>",
-  "brand": {
-    "@type": "Brand",
-    "name": "Morphakis"
-  },
-  "manufacturer": {
-    "@type": "Organization",
-    "name": "<?= COMPANY_LEGAL_NAME_EN ?>"
-  },
-  "countryOfOrigin": "Cyprus",
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/InStock",
-    "priceCurrency": "EUR",
-    "price": "0.00",
-    "priceValidUntil": "2027-12-31",
-    "url": "https://morpakis.com<?= url('/product.php?slug=' . urlencode($slug)) ?>"
-  }
-}
+<?= json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
 </script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
