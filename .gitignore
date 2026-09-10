@@ -38,5 +38,6 @@ scratch/
 
 # Internal notes & documentation (keep only README.md)
 workspace_controls/
+.agents/
 *.md
 !README.md
