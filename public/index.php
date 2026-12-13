@@ -1,31 +1,32 @@
 <?php
 /**
  * MORPHAKIS CYPRIOT FOODS — HOMEPAGE
- * Authentic Mediterranean Heritage & Fine Preserves Since 1957
+ * Authentic Cypriot Pickles, Jams, Table Sweets, Canned Foods & Sauces Since 1957
  */
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/config.php';
 
-$pageTitle = SITE_NAME . ' | ' . t('Authentic Cypriot Pickles, Olives & Preserves Since 1957', 'Αυθεντικά Κυπριακά Τουρσιά, Ελιές & Γλυκά από το 1957');
+$counts = get_category_counts();
+
+$pageTitle = SITE_NAME . ' | ' . t(SITE_TAGLINE_EN, SITE_TAGLINE_EL);
 $pageDescription = t(
-    'Discover authentic Cypriot flavours from Morphakis. Handcrafted traditional pickles, cracked olives, sun-cooked jams, and table sweets since 1957 in Meneou, Larnaca.',
-    'Ανακαλύψτε τις αυθεντικές κυπριακές γεύσεις Μορφάκης. Παραδοσιακά τουρσιά, τσακιστές ελιές, μαρμελάδες και γλυκά του κουταλιού από το 1957 στο Μενεού Λάρνακας.'
+    'Discover ' . $counts['all'] . ' Cypriot food products from Charalampos Morphakis Limited: pickled vegetables and olives, jams and marmalades, table sweets, canned foods, and sauces since 1957 in Meneou, Larnaca.',
+    'Ανακαλύψτε τα ' . $counts['all'] . ' προϊόντα της Χαράλαμπος Μορφάκης Λίμιτεδ: τουρσιά και ελιές, μαρμελάδες, γλυκά του κουταλιού, κονσέρβες και σάλτσες από το 1957 στο Μενεού Λάρνακας.'
 );
 $activeNav = 'home';
 
 require_once __DIR__ . '/../includes/header.php';
 
 $allProducts = get_products();
-$featuredProducts = array_filter($allProducts, static fn($p) => !empty($p['featured']));
-// Fallback if needed
+$featuredProducts = array_values(array_filter($allProducts, static fn($p) => !empty($p['featured'])));
 if (empty($featuredProducts)) {
     $featuredProducts = array_slice($allProducts, 0, 6);
 }
 ?>
 
-<!-- Hero Section — Authentic 1957 Cyprus Heritage -->
+<!-- Hero Section -->
 <section class="hero" aria-label="<?= e(t('Welcome to Morphakis', 'Καλωσορίσατε στη Μορφάκης')) ?>">
     <div class="hero-bg" style="background-image: url('<?= asset('/assets/lifestyle/cyprus-heritage-1960.webp') ?>');"></div>
     <div class="hero-overlay"></div>
@@ -33,99 +34,95 @@ if (empty($featuredProducts)) {
         <!-- Hero Text Content -->
         <div class="hero-content">
             <div class="hero-heritage-stamp">
-                <img src="<?= asset('/assets/icons/star.svg') ?>" width="14" height="14" alt="" aria-hidden="true">
-                <span><?= e(t('Est. 1957 · Meneou, Larnaca', 'Έτος Ίδρυσης 1957 · Μενεού, Λάρνακα')) ?></span>
-                <span class="stamp-dot"></span>
-                <span><?= e(t('Cypriot Heritage Preserves', 'Αυθεντική Κυπριακή Παράδοση')) ?></span>
+                <img src="<?= asset('/assets/icons/star.svg') ?>" class="icon-light" width="14" height="14" alt="" aria-hidden="true">
+                <span><?= e(t('Since 1957 · Meneou, Larnaca', 'Από το 1957 · Μενεού, Λάρνακα')) ?></span>
+                <span class="stamp-dot" aria-hidden="true"></span>
+                <span><?= e(t('Two Generations of Family Craft', 'Οικογενειακή Παράδοση Δύο Γενεών')) ?></span>
             </div>
 
             <h1 class="hero-title">
-                <?= e(t('The True Mediterranean Taste of', 'Η Αυθεντική Μεσογειακή Γεύση της')) ?> 
-                <span class="highlight"><?= e(t('Cyprus', 'Κύπρου')) ?></span>
+                <?= e(t('Traditional Cypriot Flavours from', 'Αυθεντικές Κυπριακές Γεύσεις από το')) ?>
+                <span class="highlight"><?= e(t('Meneou, Cyprus', 'Μενεού, Κύπρος')) ?></span>
             </h1>
 
             <p class="hero-lead">
                 <?= e(t(
-                    'For over 65 years across two family generations, Morphakis has preserved the fresh agricultural harvest of Cyprus. Handcrafted cracked green olives, spiced garden pickles, pure fruit jams, and Cyprus table sweets produced in Meneou, Larnaca District.',
-                    'Για περισσότερα από 65 χρόνια και δύο οικογενειακές γενιές, η Μορφάκης διατηρεί τη φρέσκια σοδειά της Κύπρου. Παραδοσιακές τσακιστές ελιές, τραγανά τουρσιά, αγνές μαρμελάδες και παραδοσιακά γλυκά του κουταλιού στο Μενεού της επαρχίας Λάρνακας.'
+                    'Charalampos Morphakis Limited has been producing pickles, olives, jams, canned foods, sauces, and Cyprus table sweets since 1957. Two family generations crafting familiar Mediterranean tastes for home kitchens and foodservice.',
+                    'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού από το 1957. Δύο οικογενειακές γενιές με μεσογειακές συνταγές για το σπίτι και την εστίαση.'
                 )) ?>
             </p>
 
             <div class="hero-actions">
                 <a href="<?= url('/products.php') ?>" class="btn btn-primary">
-                    <?= e(t('Explore 39 Catalogue Products', 'Όλα τα 39 Προϊόντα Καταλόγου')) ?>
-                    <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="18" height="18" alt="" aria-hidden="true">
+                    <?= e(t('Explore All ' . $counts['all'] . ' Products', 'Δείτε και τα ' . $counts['all'] . ' Προϊόντα')) ?>
+                    <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
                 </a>
                 <a href="<?= url('/about.php') ?>" class="btn btn-outline-white">
-                    <?= e(t('Our 1957 Story', 'Η Ιστορία μας από το 1957')) ?>
+                    <?= e(t('Our Story Since 1957', 'Η Ιστορία μας από το 1957')) ?>
                 </a>
             </div>
 
             <div class="hero-badges">
                 <div class="hero-badge-item">
-                    <span class="badge-icon">🏛️</span>
+                    <span class="badge-icon" aria-hidden="true">
+                        <img src="<?= asset('/assets/icons/award.svg') ?>" class="icon-light" width="22" height="22" alt="">
+                    </span>
                     <div>
-                        <strong><?= e(t('65+ Years Family Legacy', '65+ Χρόνια Παράδοσης')) ?></strong>
-                        <span><?= e(t('Founded 1957 in Larnaca', 'Από το 1957 στη Λάρνακα')) ?></span>
+                        <strong><?= e(t('Family Tradition Since 1957', 'Οικογενειακή Παράδοση (1957)')) ?></strong>
+                        <span><?= e(t('Incorporated 1977 (HE 9720)', 'Εγγραφή 1977 (HE 9720)')) ?></span>
                     </div>
                 </div>
                 <div class="hero-badge-item">
-                    <span class="badge-icon">📍</span>
+                    <span class="badge-icon" aria-hidden="true">
+                        <img src="<?= asset('/assets/icons/location.svg') ?>" class="icon-light" width="22" height="22" alt="">
+                    </span>
                     <div>
-                        <strong><?= e(t('Meneou Farm Sourcing', 'Σοδειά Μενεού Λάρνακας')) ?></strong>
-                        <span><?= e(t('Fresh Local Harvest', 'Επιλεγμένη Ντόπια Παραγωγή')) ?></span>
+                        <strong><?= e(t('Meneou, Larnaca', 'Μενεού, Λάρνακα')) ?></strong>
+                        <span><?= e(t('Cyprus Production Facility', 'Εργοστάσιο στην Κύπρο')) ?></span>
                     </div>
                 </div>
                 <div class="hero-badge-item">
-                    <span class="badge-icon">🏺</span>
+                    <span class="badge-icon" aria-hidden="true">
+                        <img src="<?= asset('/assets/icons/package.svg') ?>" class="icon-light" width="22" height="22" alt="">
+                    </span>
                     <div>
-                        <strong><?= e(t('39 Authoritative Recipes', '39 Αυθεντικές Συνταγές')) ?></strong>
-                        <span><?= e(t('Small 250–300kg Batches', 'Μικρές Παρτίδες 250–300kg')) ?></span>
+                        <strong><?= e(t($counts['all'] . ' Catalogue Products', $counts['all'] . ' Προϊόντα Καταλόγου')) ?></strong>
+                        <span><?= e(t('Retail Jars to Catering Packs', 'Από Βαζάκια έως Εστίαση')) ?></span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Hero Showcase: Composition Card -->
+        <!-- Hero Showcase: Featured Product Card -->
         <div class="hero-showcase">
             <div class="hero-showcase-composition">
-                <!-- 1957 Archival Snapshot -->
-                <div class="hero-archival-card" title="1957 Meneou Historical Archive">
-                    <img src="<?= asset('/assets/lifestyle/cyprus-artisan-1957.webp') ?>" alt="Artisan pickling in Cyprus 1957" width="180" height="120">
-                    <div class="hero-archival-caption">Meneou, Larnaca · 1957</div>
-                </div>
-
-                <!-- Featured Real Product Card -->
                 <div class="hero-card-featured">
-                    <img src="<?= asset('/assets/brand/cypriot-product-seal.png') ?>" 
-                         alt="Cyprus Authentic Product" 
-                         class="hero-seal-badge"
-                         width="80"
-                         height="80">
-                    
                     <div class="hero-product-stage">
                         <picture>
                             <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
-                            <img src="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" 
-                                 alt="Morphakis Stuffed Green Olives with Pimento" 
+                            <img src="<?= asset('/assets/products/pimento-stuffed-olives.png') ?>"
+                                 alt="<?= e(t('Morphakis Stuffed Green Olives with Pimento', 'Μορφάκης Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>"
                                  class="hero-main-jar"
-                                 width="230" 
-                                 height="270">
+                                 width="250"
+                                 height="250">
                         </picture>
                     </div>
 
                     <div class="hero-product-info">
                         <div class="hero-recipe-tag">
-                            <?= e(t('Traditional Recipe · Natural Brine', 'Παραδοσιακή Συνταγή · Φυσική Άλμη')) ?>
+                            <?= e(t('Pickled Products · Retail & Catering', 'Τουρσιά & Ελιές · Λιανική & Εστίαση')) ?>
                         </div>
                         <h2 class="hero-product-title">
                             <?= e(t('Stuffed Green Olives with Pimento', 'Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>
                         </h2>
                         <p class="hero-product-desc">
-                            <?= e(t('Firm, hand-selected cracked green olives stuffed with sweet red pimento pepper in natural sea salt brine.', 'Εκλεκτές πράσινες ελιές γεμιστές με γλυκιά κόκκινη πιπεριά σε φυσική θαλασσινή άλμη.')) ?>
+                            <?= e(t(
+                                'Green table olives stuffed with red pimento in brine, available in 200g, 1 kg, and 2.5 kg jars.',
+                                'Πράσινες επιτραπέζιες ελιές γεμιστές με κόκκινη πιπεριά σε άλμη, σε βάζα 200g, 1 kg και 2.5 kg.'
+                            )) ?>
                         </p>
                         <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="btn btn-secondary btn-sm" style="width:100%;">
-                            <?= e(t('View Catalogue Details', 'Λεπτομέρειες Προϊόντος')) ?> →
+                            <?= e(t('View Product Details', 'Λεπτομέρειες Προϊόντος')) ?> →
                         </a>
                     </div>
                 </div>
@@ -138,14 +135,14 @@ if (empty($featuredProducts)) {
 <section class="section section-cream" id="categories" aria-labelledby="catHeading">
     <div class="container">
         <div class="section-header">
-            <span class="section-eyebrow"><?= e(t('The Morphakis Range', 'Η Συλλογή Μορφάκη')) ?></span>
+            <span class="section-eyebrow"><?= e(t('Our Product Range', 'Η Συλλογή Μορφάκη')) ?></span>
             <h2 class="section-title" id="catHeading">
-                <?= e(t('Five Pillars of Cypriot Food Heritage', 'Πέντε Πυλώνες Κυπριακής Γαστρονομίας')) ?>
+                <?= e(t('Five Categories of Cypriot Food Craft', 'Πέντε Κατηγορίες Κυπριακών Προϊόντων')) ?>
             </h2>
             <p class="section-subtitle">
                 <?= e(t(
-                    'From crispy farm-fresh pickled vegetables to rich, sun-cooked whole-fruit table sweets, explore our five authoritative catalogue categories.',
-                    'Από τραγανά τουρσιά ημέρας μέχρι παραδοσιακά γλυκά κουταλιού, ανακαλύψτε τις πέντε επίσημες κατηγορίες του καταλόγου μας.'
+                    'Explore our full ' . $counts['all'] . '-product range across pickled vegetables and olives, fruit jams, Cyprus table sweets, canned foods, and sauces.',
+                    'Ανακαλύψτε και τα ' . $counts['all'] . ' προϊόντα μας σε τουρσιά και ελιές, μαρμελάδες, γλυκά του κουταλιού, κονσέρβες και σάλτσες.'
                 )) ?>
             </p>
         </div>
@@ -157,9 +154,12 @@ if (empty($featuredProducts)) {
                     <img src="<?= asset('/assets/icons/olive.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
                 </div>
                 <h3><?= e(t('Pickled Products', 'Τουρσιά & Ελιές')) ?></h3>
-                <p><?= e(t('Traditional gherkins, piccalilli, cracked green olives, hot peppers, caper leaves, and pickled beetroot.', 'Τραγανά αγγουράκια, πίκλες μουστάρδας, τσακιστές ελιές, καυτερές πιπεριές, καππαρόφυλλα και παντζάρια.')) ?></p>
+                <p><?= e(t(
+                    'Gherkins, piccalilli, stuffed, green and black olives, capers (koutrouvi), caper leaves, chillies, roasted Florinis peppers, garlic, and vine leaves.',
+                    'Αγγουράκια, πίκλες μουστάρδας, γεμιστές, πράσινες και μαύρες ελιές, κουτρούβι, καππάρι, πιπεράκια, ψητές πιπεριές Φλωρίνης, σκόρδο και αμπελόφυλλα.'
+                )) ?></p>
                 <div class="category-cta">
-                    <span>13 <?= e(t('Products', 'Προϊόντα')) ?></span>
+                    <span><?= $counts['pickles'] ?> <?= e(t('Products', 'Προϊόντα')) ?></span>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                 </div>
             </a>
@@ -169,10 +169,13 @@ if (empty($featuredProducts)) {
                 <div class="category-icon">
                     <img src="<?= asset('/assets/icons/jar.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
                 </div>
-                <h3><?= e(t('Jams & Marmalades', 'Μαρμελάδες')) ?></h3>
-                <p><?= e(t('Cooked in 250–300kg micro-batches to preserve fresh fruit aromas. Bitter orange, fig, strawberry, apricot, and bake-stable jams.', 'Μαγειρεμένες σε μικρές παρτίδες 250–300kg. Νεράντζι, σύκο, φράουλα, βερίκοκο και μαρμελάδες φούρνου.')) ?></p>
+                <h3><?= e(t('Jams & Marmalades', 'Μαρμελάδες & Ζελέ')) ?></h3>
+                <p><?= e(t(
+                    'Mosphilo jelly, strawberry, apricot, cherry, fig, quince, orange and bitter orange marmalades across 340g, 240g Diabetic-Dietetic, 360g Extra, and catering buckets.',
+                    'Ζελές μόσφιλο, φράουλα, χρυσόμηλο, κεράσι, σύκο, κυδώνι, πορτοκάλι και κιτρόμηλο σε 340g, 240g Διαβητικές, 360g Extra και συσκευασίες εστίασης.'
+                )) ?></p>
                 <div class="category-cta">
-                    <span>6 <?= e(t('Products', 'Προϊόντα')) ?></span>
+                    <span><?= $counts['jams'] ?> <?= e(t('Products', 'Προϊόντα')) ?></span>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                 </div>
             </a>
@@ -182,10 +185,13 @@ if (empty($featuredProducts)) {
                 <div class="category-icon">
                     <img src="<?= asset('/assets/icons/sweet.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
                 </div>
-                <h3><?= e(t('Cyprus Table Sweets', 'Γλυκά Κουταλιού')) ?></h3>
-                <p><?= e(t('Traditional "kerastika" served with cold water and Cypriot coffee. Whole green walnuts, bitter orange rolls, bergamot, and watermelon.', 'Παραδοσιακά κεραστικά που συνοδεύουν τον κυπριακό καφέ. Καρυδάκι, νεραντζάκι, περγαμόντο και καρπούζι.')) ?></p>
+                <h3><?= e(t('Cyprus Table Sweets', 'Γλυκά του Κουταλιού')) ?></h3>
+                <p><?= e(t(
+                    'Traditional spoon sweets served with cold water and Cypriot coffee: whole green walnuts, bitter orange peel, baby eggplants, bergamot, watermelon, cherries, and quince.',
+                    'Παραδοσιακά γλυκά για τον κυπριακό καφέ: καρυδάκι, κιτρόμηλο τυλιχτό, βαζανάκι με αμύγδαλο, περγαμόντο, καρπούζι, κεράσι και κυδώνι.'
+                )) ?></p>
                 <div class="category-cta">
-                    <span>6 <?= e(t('Products', 'Προϊόντα')) ?></span>
+                    <span><?= $counts['sweets'] ?> <?= e(t('Products', 'Προϊόντα')) ?></span>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                 </div>
             </a>
@@ -196,9 +202,12 @@ if (empty($featuredProducts)) {
                     <img src="<?= asset('/assets/icons/can.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
                 </div>
                 <h3><?= e(t('Canned Foods', 'Κονσέρβες')) ?></h3>
-                <p><?= e(t('Tender vine leaves in natural brine for dolmades/koupepia, baked beans in rich tomato sauce, processed peas, and chickpeas.', 'Τρυφερά αμπελόφυλλα για κουπέπια, baked beans σε σάλτσα τομάτας, μπιζέλι και ρεβίθια.')) ?></p>
+                <p><?= e(t(
+                    'Artichoke bottoms, whole and sliced mushrooms, fava beans, red kidney beans, baked beans in tomato sauce, hummus with tahini, plus cherries and strawberries in syrup.',
+                    'Πάτοι αγκινάρας, ολόκληρα και φέτες μανιταράκια, φούλια, κόκκινες φασόλες, φασόλια σε σάλτσα ντομάτας, χούμμοι με ταχίνι, κεράσια και φράουλες σε σιρόπι.'
+                )) ?></p>
                 <div class="category-cta">
-                    <span>5 <?= e(t('Products', 'Προϊόντα')) ?></span>
+                    <span><?= $counts['canned'] ?> <?= e(t('Products', 'Προϊόντα')) ?></span>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                 </div>
             </a>
@@ -209,9 +218,12 @@ if (empty($featuredProducts)) {
                     <img src="<?= asset('/assets/icons/sauce.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
                 </div>
                 <h3><?= e(t('Sauces & Condiments', 'Σάλτσες & Καρυκεύματα')) ?></h3>
-                <p><?= e(t('Pure sesame tahini, Mild and English mustard, rich ketchup, smooth mayonnaise, red vinegar, and lemon dressing.', 'Αγνό ταχίνι, μουστάρδες Mild & English, κέτσαπ, μαγιονέζα, κόκκινο ξύδι και χυμός λεμονιού.')) ?></p>
+                <p><?= e(t(
+                    'Concentrated mint sauce, tomato ketchup, pizza sauce, chilli and BBQ sauces, soy and Worcestershire sauces, gravy browning, cranberry sauce, mincemeat, mango chutney, and mustard sauce.',
+                    'Συμπυκνωμένη σάλτσα δυόσμο, κέτσαπ, σάλτσα πίτσας, τσίλι και BBQ, σόγια και Γούστερ, χρώμα καραμέλας, βούκινο, αγγλικό μίνσμιτ, μάγκο τσάτνεϊ και σώς μουστάρδας.'
+                )) ?></p>
                 <div class="category-cta">
-                    <span>9 <?= e(t('Products', 'Προϊόντα')) ?></span>
+                    <span><?= $counts['sauces'] ?> <?= e(t('Products', 'Προϊόντα')) ?></span>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                 </div>
             </a>
@@ -223,20 +235,20 @@ if (empty($featuredProducts)) {
 <section class="section section-white" aria-labelledby="featuredHeading">
     <div class="container">
         <div class="section-header">
-            <span class="section-eyebrow"><?= e(t('Catalogue Favourites', 'Επιλεγμένα Προϊόντα')) ?></span>
+            <span class="section-eyebrow"><?= e(t('Across the Range', 'Από Όλες τις Κατηγορίες')) ?></span>
             <h2 class="section-title" id="featuredHeading">
                 <?= e(t('Signature Cypriot Staples', 'Κλασικές Κυπριακές Επιλογές')) ?>
             </h2>
             <p class="section-subtitle">
                 <?= e(t(
-                    'Extracted directly from the official Morphakis product catalogues. Each item represents authentic recipes refined across two generations.',
-                    'Απευθείας από τους επίσημους καταλόγους της Μορφάκης. Προϊόντα φτιαγμένα με συνταγές δύο γενεών.'
+                    'A selection spanning our pickles, jams, canned foods, sauces, and Cyprus table sweets.',
+                    'Μια επιλογή από τουρσιά, μαρμελάδες, κονσέρβες, σάλτσες και κυπριακά γλυκά του κουταλιού.'
                 )) ?>
             </p>
         </div>
 
         <div class="product-grid">
-            <?php 
+            <?php
             foreach (array_slice($featuredProducts, 0, 6) as $product) {
                 require __DIR__ . '/../includes/product-card.php';
             }
@@ -245,7 +257,7 @@ if (empty($featuredProducts)) {
 
         <div style="text-align:center; margin-top:3rem;">
             <a href="<?= url('/products.php') ?>" class="btn btn-primary">
-                <?= e(t('View All 39 Catalogue Products', 'Δείτε και τα 39 Προϊόντα Καταλόγου')) ?> →
+                <?= e(t('View All ' . $counts['all'] . ' Products', 'Δείτε και τα ' . $counts['all'] . ' Προϊόντα')) ?> →
             </a>
         </div>
     </div>
@@ -258,21 +270,14 @@ if (empty($featuredProducts)) {
             <div class="heritage-image-frame">
                 <picture>
                     <source srcset="<?= asset('/assets/lifestyle/cyprus-artisan-1957.webp') ?>" type="image/webp">
-                    <img src="<?= asset('/assets/lifestyle/cyprus-artisan-1957.webp') ?>" 
-                         alt="Historic 1957 artisan preparing olives in Larnaca Cyprus" 
-                         width="600" 
-                         height="450" 
+                    <img src="<?= asset('/assets/lifestyle/cyprus-artisan-1957.jpg') ?>"
+                         alt="<?= e(t('Traditional Cypriot pickling and olive preparation', 'Παραδοσιακή προετοιμασία τουρσιών και ελιών')) ?>"
+                         width="600"
+                         height="450"
                          loading="lazy">
                 </picture>
-                <div style="font-family:var(--font-editorial); font-style:italic; font-size:0.875rem; color:#786959; text-align:center; margin-top:0.75rem;">
-                    <?= e(t('Archival Record: Traditional olive cracking & pickling craft in Larnaca District, Cyprus (1957)', 'Ιστορικό Αρχείο: Παραδοσιακή παρασκευή τσακιστών ελιών & τουρσιών στην επαρχία Λάρνακας (1957)')) ?>
-                </div>
-            </div>
-            <div class="heritage-seal-float">
-                <img src="<?= asset('/assets/brand/cypriot-product-seal.png') ?>" alt="Seal" width="50" height="50">
-                <div class="heritage-seal-text">
-                    <strong><?= e(t('Authentic Cyprus Product', 'Αυθεντικό Κυπριακό Προϊόν')) ?></strong>
-                    <span><?= e(t('Produced in Meneou, Larnaca', 'Παραγωγή στο Μενεού, Λάρνακα')) ?></span>
+                <div style="font-family:var(--font-editorial); font-style:italic; font-size:0.9375rem; color:#5a4b3d; text-align:center; padding:0.75rem 1rem; background:var(--surface-card);">
+                    <?= e(t('Traditional Mediterranean pickling & preserving craft · Meneou, Larnaca', 'Παραδοσιακή μεσογειακή τέχνη τουρσιών και συντήρησης · Μενεού, Λάρνακα')) ?>
                 </div>
             </div>
         </div>
@@ -280,45 +285,45 @@ if (empty($featuredProducts)) {
         <div>
             <span class="section-eyebrow"><?= e(t('Our Heritage', 'Η Ιστορία μας')) ?></span>
             <h2 class="section-title" id="heritageHeading" style="margin-bottom:1.25rem;">
-                <?= e(t('Two Generations of Preservation Craft', 'Δύο Γενιές Παράδοσης στη Συντήρηση')) ?>
+                <?= e(t('Two Generations of Food Craft in Meneou', 'Δύο Γενιές Οικογενειακής Παράδοσης στο Μενεού')) ?>
             </h2>
             <p style="font-size:1.0625rem; color:var(--text-muted); line-height:1.7; margin-bottom:1.5rem;">
                 <?= e(t(
-                    'Our journey in food production, pickling and fine preserves began in 1957. Located in the fertile agricultural plains of Meneou in the Larnaca district, Morphakis has been family-owned and operated for over 65 years.',
-                    'Το ταξίδι μας στην παραγωγή τροφίμων, τα τουρσιά και τις παραδοσιακές κονσέρβες ξεκίνησε το 1957. Στην καρδιά της αγροτικής περιοχής του Μενεού στην επαρχία Λάρνακας, η εταιρεία Μορφάκης παραμένει οικογενειακή επιχείρηση για περισσότερα από 65 χρόνια.'
+                    'What started as a small family enterprise in 1957 has grown into a dedicated Cypriot food-production business in Meneou, Larnaca District — continuing a family tradition of two generations.',
+                    'Ό,τι ξεκίνησε ως μικρή οικογενειακή επιχείρηση το 1957 εξελίχθηκε σε μια σύγχρονη κυπριακή μονάδα παραγωγής τροφίμων στο Μενεού Λάρνακας, συνεχίζοντας μια οικογενειακή παράδοση δύο γενεών.'
                 )) ?>
             </p>
 
             <div class="timeline">
                 <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-year">1957</div>
-                    <div class="timeline-title"><?= e(t('Artisanal Preserving Origins', 'Οι Πρώτες Ύλες & τα Τουρσιά')) ?></div>
+                    <div class="timeline-title"><?= e(t('Family Beginnings in Pickling & Preserves', 'Ξεκίνημα στην Παραγωγή Τροφίμων')) ?></div>
                     <div class="timeline-desc">
-                        <?= e(t('First family recipes for piccalilli mustard pickles, brined green olives and traditional fruit preserves.', 'Οι πρώτες οικογενειακές συνταγές για πίκλες μουστάρδας, τσακιστές ελιές και γλυκά.')) ?>
+                        <?= e(t('Early family recipes for piccalilli mustard pickles, brined vegetables, and preserves.', 'Οι πρώτες οικογενειακές συνταγές για πίκλες μουστάρδας, ξυδάτα λαχανικά και γλυκά.')) ?>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-year">1977</div>
-                    <div class="timeline-title"><?= e(t('Corporate Registration (HE 9720)', 'Επίσημη Σύσταση Εταιρείας (HE 9720)')) ?></div>
+                    <div class="timeline-title"><?= e(t('Company Incorporation (HE 9720)', 'Επίσημη Σύσταση Εταιρείας (HE 9720)')) ?></div>
                     <div class="timeline-desc">
-                        <?= e(t('Formal incorporation of Charalampos Morphakis Limited on 13 July 1977, expanding facility capacity in Meneou.', 'Σύσταση της Charalampos Morphakis Limited στις 13 Ιουλίου 1977 και επέκταση εγκαταστάσεων.')) ?>
+                        <?= e(t('Formal incorporation of Charalampos Morphakis Limited on 13 July 1977.', 'Σύσταση της Χαράλαμπος Μορφάκης Λίμιτεδ στις 13 Ιουλίου 1977.')) ?>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-year"><?= e(t('Today', 'Σήμερα')) ?></div>
-                    <div class="timeline-title"><?= e(t('Modern Standards, Authentic Taste', 'Σύγχρονα Πρότυπα, Αυθεντική Γεύση')) ?></div>
+                    <div class="timeline-title"><?= e(t('Serving Households & Foodservice', 'Για το Σπίτι & την Εστίαση')) ?></div>
                     <div class="timeline-desc">
-                        <?= e(t('Supplying major Cypriot retail supermarkets, horeca foodservice providers, and international export partners.', 'Προμηθευτής των μεγαλύτερων υπεραγορών, χώρων εστίασης και διεθνών συνεργατών εξαγωγής.')) ?>
+                        <?= e(t($counts['all'] . ' distinct products across retail jars, cans, bottles, and catering packs.', $counts['all'] . ' προϊόντα σε βάζα λιανικής, κονσέρβες, φιάλες και συσκευασίες εστίασης.')) ?>
                     </div>
                 </div>
             </div>
 
             <div style="margin-top:2rem;">
                 <a href="<?= url('/about.php') ?>" class="btn btn-secondary">
-                    <?= e(t('Read Our Full Story', 'Διαβάστε την Πλήρη Ιστορία μας')) ?> →
+                    <?= e(t('Read Our Story', 'Διαβάστε την Ιστορία μας')) ?> →
                 </a>
             </div>
         </div>
@@ -326,47 +331,47 @@ if (empty($featuredProducts)) {
 </section>
 
 <!-- Wholesale & Foodservice Banner -->
-<section class="section section-white" aria-label="<?= e(t('Trade & Wholesale Services', 'Υπηρεσίες Χονδρικής & Εστίασης')) ?>">
+<section class="section section-white" aria-label="<?= e(t('Trade & Wholesale Enquiries', 'Χονδρική & Επαγγελματικές Συνεργασίες')) ?>">
     <div class="container">
         <div class="wholesale-banner">
             <div class="wholesale-banner-grid">
                 <div>
                     <div style="font-size:0.8125rem; font-weight:700; color:var(--color-gold); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem;">
-                        <?= e(t('Commercial & Foodservice Solutions', 'Εμπορικές Λύσεις & Χονδρική')) ?>
+                        <?= e(t('Commercial & Foodservice Supply', 'Εμπορική & Επαγγελματική Τροφοδοσία')) ?>
                     </div>
-                    <h2><?= e(t('Trusted Partner for Retail, Catering & Export', 'Αξιόπιστος Συνεργάτης Λιανικής, Horeca & Εξαγωγών')) ?></h2>
+                    <h2><?= e(t('Pack Formats for Retail Kitchens & Catering', 'Συσκευασίες για Λιανική & Εστίαση')) ?></h2>
                     <p>
                         <?= e(t(
-                            'We supply retail jars for supermarket shelves, 2.5kg–4kg catering tins for traditional tavernas and kebab shops, up to 10kg–20kg heavy catering buckets for industrial bakeries and confectioners.',
-                            'Προμηθεύουμε βάζα λιανικής για υπεραγορές, δοχεία 2.5kg–4kg για ταβέρνες και σουβλατζίδικα, έως και επαγγελματικούς κουβάδες 10kg–20kg για αρτοποιεία και ζαχαροπλαστεία.'
+                            'Across our five product ranges we offer retail jars and bottles (190 ml–1 kg), catering cans and jars (1.4 kg–5 kg), and bulk tins, buckets, and barrels (7 kg–20 kg on selected lines). Contact our sales team to discuss trade orders and product specifications.',
+                            'Στις πέντε κατηγορίες προϊόντων μας διαθέτουμε συσκευασίες λιανικής (190 ml–1 kg), επαγγελματικά βάζα και κονσέρβες (1.4 kg–5 kg) και μεγάλους περιέκτες εστίασης (7 kg–20 kg σε επιλεγμένους κωδικούς). Επικοινωνήστε μαζί μας για εμπορικές παραγγελίες.'
                         )) ?>
                     </p>
 
                     <div class="wholesale-features">
                         <div class="wholesale-feature-item">
-                            <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                            <span><?= e(t('Retail Glass Jars (200g–1kg)', 'Βάζα Λιανικής (200g–1kg)')) ?></span>
+                            <img src="<?= asset('/assets/icons/check.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
+                            <span><?= e(t('Retail Jars & Bottles (190 ml–1 kg)', 'Βάζα & Φιάλες Λιανικής (190 ml–1 kg)')) ?></span>
                         </div>
                         <div class="wholesale-feature-item">
-                            <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                            <span><?= e(t('Catering Tins (2kg–4.5kg)', 'Δοχεία Εστίασης (2kg–4.5kg)')) ?></span>
+                            <img src="<?= asset('/assets/icons/check.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
+                            <span><?= e(t('Catering Packs (1.4 kg–5 kg)', 'Συσκευασίες Εστίασης (1.4 kg–5 kg)')) ?></span>
                         </div>
                         <div class="wholesale-feature-item">
-                            <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                            <span><?= e(t('Industrial Buckets (10kg–20kg)', 'Βιομηχανικοί Κουβάδες (10kg–20kg)')) ?></span>
+                            <img src="<?= asset('/assets/icons/check.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
+                            <span><?= e(t('Selected Bulk Buckets & Tins (up to 20 kg)', 'Επιλεγμένοι Κουβάδες & Δοχεία (έως 20 kg)')) ?></span>
                         </div>
                         <div class="wholesale-feature-item">
-                            <img src="<?= asset('/assets/icons/check.svg') ?>" width="18" height="18" alt="" aria-hidden="true" style="color:var(--color-gold);">
-                            <span><?= e(t('Private Label & International Export', 'Private Label & Διεθνείς Εξαγωγές')) ?></span>
+                            <img src="<?= asset('/assets/icons/check.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
+                            <span><?= e(t('Ask Us About Export & Specifications', 'Ρωτήστε μας για Εξαγωγές & Προδιαγραφές')) ?></span>
                         </div>
                     </div>
 
                     <div style="display:flex; flex-wrap:wrap; gap:1rem;">
-                        <a href="<?= url('/wholesale.php') ?>" class="btn btn-primary">
-                            <?= e(t('Request Wholesale Price List', 'Ζήτηση Τιμοκαταλόγου Χονδρικής')) ?>
+                        <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-primary">
+                            <?= e(t('Wholesale & Trade Enquiry', 'Αίτημα Χονδρικής & Συνεργασίας')) ?>
                         </a>
-                        <a href="<?= url('/contact.php') ?>" class="btn btn-outline-white">
-                            <?= e(t('Speak with Sales Team', 'Επικοινωνία με Πωλήσεις')) ?>
+                        <a href="<?= url('/products.php#catalogues') ?>" class="btn btn-outline-white">
+                            <?= e(t('Download Catalogue PDFs', 'Κατάλογοι Προϊόντων PDF')) ?>
                         </a>
                     </div>
                 </div>
@@ -374,8 +379,10 @@ if (empty($featuredProducts)) {
                 <div style="text-align:center;">
                     <picture>
                         <source srcset="<?= asset('/assets/lifestyle/cyprus-meze-table.webp') ?>" type="image/webp">
-                        <img src="<?= asset('/assets/lifestyle/cyprus-meze-table.webp') ?>" 
-                             alt="Traditional Cypriot meze feast overlooking olive groves" 
+                        <img src="<?= asset('/assets/lifestyle/cyprus-meze-table.jpg') ?>"
+                             alt="<?= e(t('Traditional Cypriot meze dishes on a table', 'Παραδοσιακός κυπριακός μεζές στο τραπέζι')) ?>"
+                             width="480"
+                             height="340"
                              style="border-radius:var(--radius-md); box-shadow:var(--shadow-md); max-height:340px; width:100%; object-fit:cover;"
                              loading="lazy">
                     </picture>
@@ -389,14 +396,14 @@ if (empty($featuredProducts)) {
 <section class="section section-cream" aria-labelledby="servingHeading">
     <div class="container">
         <div class="section-header">
-            <span class="section-eyebrow"><?= e(t('Authentic Meze & Kitchen Pairings', 'Κυπριακός Μεζές & Γεύσεις')) ?></span>
+            <span class="section-eyebrow"><?= e(t('Meze & Kitchen Pairings', 'Κυπριακός Μεζές & Τραπέζι')) ?></span>
             <h2 class="section-title" id="servingHeading">
-                <?= e(t('Serving the Mediterranean Table', 'Στο Μεσογειακό Τραπέζι')) ?>
+                <?= e(t('Serving Ideas for the Mediterranean Table', 'Ιδέες Σερβιρίσματος στο Μεσογειακό Τραπέζι')) ?>
             </h2>
             <p class="section-subtitle">
                 <?= e(t(
-                    'Traditional serving notes extracted directly from our product catalogue packaging.',
-                    'Παραδοσιακές προτάσεις σερβιρίσματος κατευθείαν από τις οδηγίες των καταλόγων μας.'
+                    'Everyday ways to serve Morphakis pickles, olives, capers, jams, and spoon sweets.',
+                    'Κλασικοί τρόποι σερβιρίσματος για τα τουρσιά, τις ελιές, το καππάρι, τις μαρμελάδες και τα γλυκά μας.'
                 )) ?>
             </p>
         </div>
@@ -404,48 +411,54 @@ if (empty($featuredProducts)) {
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem;">
             <!-- Pairing 1 -->
             <div style="background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1.75rem; box-shadow:var(--shadow-sm);">
-                <div style="font-size:1.75rem; margin-bottom:0.75rem;">🍢</div>
+                <div class="category-icon" style="background:var(--color-crimson-light); color:var(--color-crimson);">
+                    <img src="<?= asset('/assets/icons/utensils.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+                </div>
                 <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('The Traditional Cyprus Souvla', 'Η Κλασική Κυπριακή Σούβλα')) ?>
+                    <?= e(t('Souvla, Kebabs & Tangy Pickles', 'Σούβλα, Σουβλάκια & Τουρσιά')) ?>
                 </h3>
                 <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem;">
                     <?= e(t(
-                        'Serve crisp Pickled Gherkins and Piccalilli Pickles alongside charcoal-grilled meats and kebabs for the essential tangy contrast.',
-                        'Συνοδεύστε τη σούβλα και τα σουβλάκια με τραγανά ξυδάτα αγγουράκια και πίκλες μουστάρδας για την απαραίτητη όξινη ισορροπία.'
+                        'Serve crisp Pickled Gherkins, Piccalilli Pickles, Pickled Celery, and Hot Chillies alongside charcoal-grilled meats.',
+                        'Συνοδεύστε τη σούβλα και τα σουβλάκια με τραγανά αγγουράκια ξυδάτα, πίκλες μουστάρδας, σέλινο και καυτερά πιπεράκια.'
                     )) ?>
                 </p>
                 <a href="<?= url('/recipes.php') ?>" style="font-size:0.875rem; font-weight:700; color:var(--color-crimson);">
-                    <?= e(t('Explore Meze Ideas', 'Περισσότερα για τον Μεζέ')) ?> →
+                    <?= e(t('Explore Serving Ideas', 'Δείτε Ιδέες Σερβιρίσματος')) ?> →
                 </a>
             </div>
 
             <!-- Pairing 2 -->
             <div style="background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1.75rem; box-shadow:var(--shadow-sm);">
-                <div style="font-size:1.75rem; margin-bottom:0.75rem;">🫒</div>
+                <div class="category-icon" style="background:var(--color-olive-light); color:var(--color-olive-dark);">
+                    <img src="<?= asset('/assets/icons/olive.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+                </div>
                 <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('Village Meze & Halloumi', 'Χωριάτικος Μεζές & Χαλούμι')) ?>
+                    <?= e(t('Meze, Olives & Caper Leaves', 'Μεζές, Ελιές & Καππάρι')) ?>
                 </h3>
                 <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem;">
                     <?= e(t(
-                        'Cracked Green Olives tossed with freshly toasted coriander seeds, garlic, and wild caper leaves alongside warm grilled halloumi.',
-                        'Τσακιστές πράσινες ελιές με κοπανισμένο κόλιανδρο, σκόρδο και καππαρόφυλλα δίπλα σε ζεστό ψητό χαλούμι.'
+                        'Dress Stuffed Green Olives, Pickled Caper Leaves, and Capers (Koutrouvi) with olive oil alongside village bread and grilled halloumi.',
+                        'Σερβίρετε γεμιστές ελιές, καππάρι και κουτρούβι με ελαιόλαδο, χωριάτικο ψωμί και ψητό χαλούμι.'
                     )) ?>
                 </p>
                 <a href="<?= url('/recipes.php') ?>" style="font-size:0.875rem; font-weight:700; color:var(--color-crimson);">
-                    <?= e(t('Explore Meze Ideas', 'Περισσότερα για τον Μεζέ')) ?> →
+                    <?= e(t('Explore Serving Ideas', 'Δείτε Ιδέες Σερβιρίσματος')) ?> →
                 </a>
             </div>
 
             <!-- Pairing 3 -->
             <div style="background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1.75rem; box-shadow:var(--shadow-sm);">
-                <div style="font-size:1.75rem; margin-bottom:0.75rem;">☕</div>
+                <div class="category-icon" style="background:#fbf2ea; color:var(--color-terracotta);">
+                    <img src="<?= asset('/assets/icons/sweet.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+                </div>
                 <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('The Afternoon "Kerastiko"', 'Το Απογευματινό Κέρασμα')) ?>
+                    <?= e(t('Spoon Sweets & Cypriot Coffee', 'Γλυκό του Κουταλιού & Καφές')) ?>
                 </h3>
                 <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem;">
                     <?= e(t(
-                        'Crisp whole Walnut Sweet (Karidaki) or aromatic Bitter Orange Roll (Nerantzi) served on a small glass plate with ice-cold water and Greek coffee.',
-                        'Τραγανό καρυδάκι ή αρωματικό νεραντζάκι σε γυάλινο πιατάκι, σερβιρισμένο με παγωμένο νερό και κυπριακό καφέ.'
+                        'Serve chilled Walnuts (Karydaki) or Bitter Orange Peel Table Sweet on a small glass plate with iced water and Cypriot coffee.',
+                        'Σερβίρετε δροσερό καρυδάκι ή κιτρόμηλο τυλιχτό σε γυάλινο πιατάκι, με παγωμένο νερό και κυπριακό καφέ.'
                     )) ?>
                 </p>
                 <a href="<?= url('/recipes.php') ?>" style="font-size:0.875rem; font-weight:700; color:var(--color-crimson);">

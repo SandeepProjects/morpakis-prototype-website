@@ -6,24 +6,51 @@
 
 declare(strict_types=1);
 
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443)
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
 }
 
-// Company & Brand Constants
+// Company & Brand Constants (confirmed from official Morphakis catalogues)
 define('SITE_NAME', 'Morphakis');
-define('SITE_TAGLINE_EN', 'Authentic Cypriot Pickles, Olives & Preserves Since 1957');
-define('SITE_TAGLINE_EL', 'Αυθεντικά Κυπριακά Τουρσιά, Ελιές & Γλυκά από το 1957');
+define('SITE_TAGLINE_EN', 'Cypriot Pickles, Olives, Jams & Preserves Since 1957');
+define('SITE_TAGLINE_EL', 'Κυπριακά Τουρσιά, Ελιές, Μαρμελάδες & Γλυκά από το 1957');
 define('COMPANY_LEGAL_NAME_EN', 'Charalampos Morphakis Limited');
-define('COMPANY_LEGAL_NAME_EL', 'ΧΑΡΑΛΑΜΠΟΣ ΜΟΡΦΑΚΗΣ ΛΙΜΙΤΕΔ');
+define('COMPANY_LEGAL_NAME_EL', 'Χαράλαμπος Μορφάκης Λίμιτεδ');
 define('COMPANY_REG_NO', 'HE 9720');
 define('COMPANY_ESTABLISHED_YEAR', 1957);
-define('COMPANY_INCORPORATED_DATE', '13 July 1977');
+define('COMPANY_INCORPORATED_DATE_EN', '13 July 1977');
+define('COMPANY_INCORPORATED_DATE_EL', '13 Ιουλίου 1977');
 define('COMPANY_PHONE', '+357 24 422749');
 define('COMPANY_FAX', '+357 24 424722');
 define('COMPANY_EMAIL', 'ch.morphakis@cytanet.com.cy');
-define('COMPANY_ADDRESS_EN', '7000 Meneou, Larnaca District, Cyprus');
-define('COMPANY_ADDRESS_EL', '7000 Μενεού, Επαρχία Λάρνακας, Κύπρος');
+define('COMPANY_ADDRESS_EN', '7000 Meneou, Larnaca, Cyprus');
+define('COMPANY_ADDRESS_EL', '7000 Μενεού, Λάρνακα, Κύπρος');
+
+// Canonical Site Base URL & Staging Detection
+// Set MORPHAKIS_SITE_URL in server environment once final domain is confirmed.
+$envSiteUrl = trim((string)(getenv('MORPHAKIS_SITE_URL') ?: ''));
+$scheme = $isHttps ? 'https' : 'http';
+$rawHost = (string)($_SERVER['HTTP_HOST'] ?? 'localhost:8000');
+$safeHost = preg_replace('/[^a-zA-Z0-9.\-:]/', '', $rawHost) ?: 'localhost:8000';
+define('SITE_BASE_URL', $envSiteUrl !== '' ? rtrim($envSiteUrl, '/') : ($scheme . '://' . $safeHost));
+define(
+    'IS_STAGING',
+    $envSiteUrl === ''
+    || str_contains(SITE_BASE_URL, 'hostingersite.com')
+    || str_contains(SITE_BASE_URL, 'localhost')
+    || str_contains(SITE_BASE_URL, '127.0.0.1')
+);
 
 // Determine Language (EN or EL)
 if (isset($_GET['lang'])) {
@@ -57,18 +84,63 @@ function t(string $en, string $el): string
  */
 function url(string $path = ''): string
 {
-    $cleanPath = '/' . ltrim($path, '/');
-    return $cleanPath;
+    if ($path === '' || $path === '/') {
+        return '/';
+    }
+    return '/' . ltrim($path, '/');
 }
 
 /**
- * Resolve asset URL with cache-busting hash/time
+ * Resolve absolute URL for canonicals, OG metadata, and Schema.org
+ */
+function abs_url(string $path = ''): string
+{
+    return SITE_BASE_URL . url($path);
+}
+
+/**
+ * Resolve asset URL with cache-busting filemtime
  */
 function asset(string $path): string
 {
     $fullPath = __DIR__ . '/../public/' . ltrim($path, '/');
     $version = file_exists($fullPath) ? (string)filemtime($fullPath) : '1';
     return url($path) . '?v=' . $version;
+}
+
+/**
+ * Resolve clean absolute asset URL (without cache-buster) for OG / Schema
+ */
+function abs_asset_clean(string $path): string
+{
+    return SITE_BASE_URL . url($path);
+}
+
+/**
+ * Build a language-switch URL preserving current path & safe query parameters
+ */
+function lang_switch_url(string $targetLang): string
+{
+    $script = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
+    $basePath = '/' . ltrim(basename($script), '/');
+    if ($basePath === '/router.php') {
+        $parsedPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/index.php'), PHP_URL_PATH) ?: '/index.php';
+        $basePath = $parsedPath === '/' ? '/index.php' : $parsedPath;
+    }
+
+    $params = [];
+    if (isset($_GET['slug']) && is_string($_GET['slug'])) {
+        $params['slug'] = $_GET['slug'];
+    }
+    if (isset($_GET['category']) && is_string($_GET['category'])) {
+        $params['category'] = $_GET['category'];
+    }
+    if (isset($_GET['product']) && is_string($_GET['product'])) {
+        $params['product'] = $_GET['product'];
+    }
+    $params['lang'] = $targetLang;
+
+    return url($basePath) . '?' . http_build_query($params);
 }
 
 /**
@@ -79,6 +151,12 @@ function csrf_token(): string
     if (empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
+    return $_SESSION['csrf_token'];
+}
+
+function rotate_csrf_token(): string
+{
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     return $_SESSION['csrf_token'];
 }
 
@@ -96,7 +174,18 @@ function verify_csrf_token(?string $token): bool
 }
 
 /**
- * Load authoritative product catalogue data
+ * Record server-side form render timestamp for anti-spam time-trap
+ */
+function record_form_render_time(string $formType): void
+{
+    if (!isset($_SESSION['form_rendered_at']) || !is_array($_SESSION['form_rendered_at'])) {
+        $_SESSION['form_rendered_at'] = [];
+    }
+    $_SESSION['form_rendered_at'][$formType] = time();
+}
+
+/**
+ * Load product catalogue data
  */
 function get_products(): array
 {
@@ -135,5 +224,117 @@ function get_products_by_category(string $category): array
     if ($category === 'all') {
         return $products;
     }
-    return array_filter($products, static fn($p) => $p['category'] === $category);
+    return array_values(array_filter($products, static fn($p) => $p['category'] === $category));
+}
+
+/**
+ * Compute live product counts per category
+ */
+function get_category_counts(): array
+{
+    $all = get_products();
+    $counts = [
+        'all' => count($all),
+        'pickles' => 0,
+        'jams' => 0,
+        'sweets' => 0,
+        'canned' => 0,
+        'sauces' => 0,
+    ];
+    foreach ($all as $p) {
+        $cat = $p['category'] ?? '';
+        if (isset($counts[$cat])) {
+            $counts[$cat]++;
+        }
+    }
+    return $counts;
+}
+
+/**
+ * Format pack size consistently for current language
+ */
+function format_pack_size(string $size): string
+{
+    if (CURRENT_LANG !== 'el') {
+        return $size;
+    }
+    $replacements = [
+        '8 kg drained / 20 kg net' => '8 kg στραγγισμένα / 20 kg καθ. βάρος',
+        '7 kg drained / 15 kg net' => '7 kg στραγγισμένα / 15 kg καθ. βάρος',
+        '12 kg drained' => '12 kg στραγγισμένα',
+        '4 kg drained' => '4 kg στραγγισμένα',
+        '240g (Diabetic)' => '240g (Διαβητική)',
+    ];
+    return $replacements[$size] ?? $size;
+}
+
+/**
+ * Strip Greek diacritics (tonos/dialytika) for accent-insensitive search indexing
+ */
+function normalize_search_text(string $text): string
+{
+    $lower = mb_strtolower($text, 'UTF-8');
+    $map = [
+        'ά' => 'α', 'έ' => 'ε', 'ή' => 'η', 'ί' => 'ι', 'ό' => 'ο', 'ύ' => 'υ', 'ώ' => 'ω',
+        'ϊ' => 'ι', 'ΐ' => 'ι', 'ϋ' => 'υ', 'ΰ' => 'υ', 'ς' => 'σ',
+    ];
+    return strtr($lower, $map);
+}
+
+/**
+ * Official downloadable catalogue PDFs metadata
+ */
+function get_catalogue_pdfs(): array
+{
+    $pdfs = [
+        [
+            'category' => 'pickles',
+            'file' => '/assets/catalogues/pickled-products.pdf',
+            'title_en' => 'Pickled & Brined Products Catalogue',
+            'title_el' => 'Κατάλογος Ξυδάτων & Τουρσιών',
+            'lang_note_en' => 'English & Greek · 10 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά · 10 σελίδες',
+        ],
+        [
+            'category' => 'jams',
+            'file' => '/assets/catalogues/jams.pdf',
+            'title_en' => 'Jams, Jellies & Marmalades Catalogue',
+            'title_el' => 'Κατάλογος Μαρμελάδων & Ζελέ',
+            'lang_note_en' => 'English & Greek · 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+        ],
+        [
+            'category' => 'sweets',
+            'file' => '/assets/catalogues/table-sweets.pdf',
+            'title_en' => 'Cyprus Table Sweets Catalogue',
+            'title_el' => 'Κατάλογος Γλυκών του Κουταλιού',
+            'lang_note_en' => 'English & Greek · 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+        ],
+        [
+            'category' => 'canned',
+            'file' => '/assets/catalogues/canned-foods.pdf',
+            'title_en' => 'Canned Fruits, Vegetables & Sauces Catalogue',
+            'title_el' => 'Κατάλογος Κονσερβών Φρούτων & Λαχανικών',
+            'lang_note_en' => 'English & Greek · 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+        ],
+        [
+            'category' => 'sauces',
+            'file' => '/assets/catalogues/sauces.pdf',
+            'title_en' => 'Sauces & Fruit Chutneys Catalogue',
+            'title_el' => 'Κατάλογος Σαλτσών & Τσάτνεϊ',
+            'lang_note_en' => 'English & Greek · 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+        ],
+    ];
+
+    foreach ($pdfs as &$pdf) {
+        $fullPath = __DIR__ . '/../public' . $pdf['file'];
+        $bytes = file_exists($fullPath) ? filesize($fullPath) : 0;
+        $pdf['size_mb'] = $bytes > 0 ? number_format($bytes / (1024 * 1024), 2) . ' MB' : '';
+    }
+    unset($pdf);
+
+    return $pdfs;
 }

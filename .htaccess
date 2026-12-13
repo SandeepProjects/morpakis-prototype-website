@@ -4,12 +4,16 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Prevent direct web access to sensitive internal directories
-    RewriteRule ^(\.git|data|includes|assets/masters) - [F,L]
+    # Prevent direct web access to sensitive internal directories and root files
+    RewriteRule ^(\.git|data|includes|storage|assets/masters) - [F,L]
+    RewriteRule ^(README\.md|router\.php|\.gitignore)$ - [F,L]
 
-    # Allow direct access to handlers (e.g. form submissions)
-    RewriteCond %{REQUEST_URI} ^/handlers/
+    # Allow direct access to form handler
+    RewriteCond %{REQUEST_URI} ^/handlers/contact-submit\.php$
     RewriteRule ^ - [L]
+
+    # Block any other files in /handlers
+    RewriteRule ^handlers/ - [F,L]
 
     # If the request is already pointing to /public/, do nothing
     RewriteCond %{REQUEST_URI} ^/public/
@@ -25,7 +29,7 @@
     RewriteRule ^(.*)$ public/$1 [L,QSA]
 </IfModule>
 
-# Optional security & caching headers
+# Security headers
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "SAMEORIGIN"

@@ -27,6 +27,8 @@ desktop.ini
 tmp/
 cache/
 scratch/
+storage/*.jsonl
+storage/*.json
 
 # Archives & Compressed Files
 *.zip

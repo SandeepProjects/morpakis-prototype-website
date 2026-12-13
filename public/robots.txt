@@ -1,4 +1,4 @@
+# Staging / pre-launch setting: block search indexing on the temporary Hostinger domain.
+# At launch on the confirmed Morphakis domain, replace Disallow: / with Allow: / and update Sitemap URL.
 User-agent: *
-Allow: /
-
-Sitemap: https://morpakis.com/sitemap.xml
+Disallow: /

@@ -6,11 +6,23 @@
 document.addEventListener('DOMContentLoaded', () => {
   initMobileDrawer();
   initProductFilters();
-  initLanguageSwitcher();
+  initFormSubmitGuards();
 });
 
 /**
- * Mobile Navigation Drawer with accessible focus management
+ * Normalize text for case-insensitive and Greek-tonos-insensitive search
+ */
+function normalizeSearchText(str) {
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ς/g, 'σ')
+    .trim();
+}
+
+/**
+ * Mobile Navigation Drawer with focus trap & screen-reader inert management
  */
 function initMobileDrawer() {
   const toggleBtn = document.getElementById('mobileNavToggle');
@@ -19,6 +31,12 @@ function initMobileDrawer() {
   const backdrop = document.getElementById('drawerBackdrop');
 
   if (!toggleBtn || !drawer) return;
+
+  const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function getFocusable() {
+    return Array.from(drawer.querySelectorAll(focusableSelector));
+  }
 
   function openDrawer() {
     drawer.classList.add('open');
@@ -43,40 +61,56 @@ function initMobileDrawer() {
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+    if (!drawer.classList.contains('open')) return;
+
+    if (e.key === 'Escape') {
       closeDrawer();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 }
 
 /**
- * Client-side Live Product Filter & Search
+ * Client-side Live Product Filter & Search (supports Greek without tonos + pack sizes)
  */
 function initProductFilters() {
   const filterBtns = document.querySelectorAll('[data-filter]');
   const searchInput = document.getElementById('productSearchInput');
   const productCards = document.querySelectorAll('.product-card-item');
   const countDisplay = document.getElementById('productCountDisplay');
+  const countNoun = document.getElementById('productCountNoun');
+  const emptyState = document.getElementById('noProductsFound');
+  const resetBtn = document.getElementById('resetFiltersBtn');
 
   if (!productCards.length) return;
 
-  let activeCategory = 'all';
+  const activeBtn = document.querySelector('[data-filter].active');
+  let activeCategory = activeBtn ? (activeBtn.getAttribute('data-filter') || 'all') : 'all';
   let searchTerm = '';
 
   function applyFilters() {
     let visibleCount = 0;
 
     productCards.forEach((card) => {
-      const cardCat = card.getAttribute('data-category');
-      const cardTitle = (card.getAttribute('data-title') || '').toLowerCase();
-      const cardGreek = (card.getAttribute('data-greek') || '').toLowerCase();
-      const cardDesc = (card.getAttribute('data-desc') || '').toLowerCase();
+      const cardCat = card.getAttribute('data-category') || '';
+      const searchBlob = normalizeSearchText(card.getAttribute('data-search') || '');
 
       const matchesCat = activeCategory === 'all' || cardCat === activeCategory;
-      const matchesSearch = !searchTerm || 
-        cardTitle.includes(searchTerm) || 
-        cardGreek.includes(searchTerm) || 
-        cardDesc.includes(searchTerm);
+      const matchesSearch = !searchTerm || searchBlob.includes(searchTerm);
 
       if (matchesCat && matchesSearch) {
         card.style.display = '';
@@ -87,14 +121,28 @@ function initProductFilters() {
     });
 
     if (countDisplay) {
-      countDisplay.textContent = visibleCount;
+      countDisplay.textContent = String(visibleCount);
+    }
+
+    if (countNoun) {
+      const singular = countNoun.getAttribute('data-singular') || 'product';
+      const plural = countNoun.getAttribute('data-plural') || 'products';
+      countNoun.textContent = visibleCount === 1 ? singular : plural;
+    }
+
+    if (emptyState) {
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
     }
   }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      filterBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       activeCategory = btn.getAttribute('data-filter') || 'all';
       applyFilters();
     });
@@ -105,36 +153,42 @@ function initProductFilters() {
     searchInput.addEventListener('input', (e) => {
       clearTimeout(timeout);
       timeout = setTimeout(() => {
-        searchTerm = e.target.value.trim().toLowerCase();
+        searchTerm = normalizeSearchText(e.target.value);
         applyFilters();
       }, 150);
     });
   }
 
-  // Check URL query parameters for initial state
-  const urlParams = new URLSearchParams(window.location.search);
-  const catParam = urlParams.get('category') || urlParams.get('cat');
-  if (catParam) {
-    const targetBtn = document.querySelector(`[data-filter="${catParam}"]`);
-    if (targetBtn) {
-      targetBtn.click();
-    }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      const allBtn = document.querySelector('[data-filter="all"]');
+      if (searchInput) searchInput.value = '';
+      searchTerm = '';
+      if (allBtn) {
+        allBtn.click();
+      } else {
+        activeCategory = 'all';
+        applyFilters();
+      }
+    });
   }
 }
 
 /**
- * Language Switcher Handler
+ * Prevent accidental double submissions on Contact & Wholesale forms
  */
-function initLanguageSwitcher() {
-  const langBtns = document.querySelectorAll('.lang-btn');
-  langBtns.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      const selectedLang = btn.getAttribute('data-lang');
-      if (!selectedLang) return;
-      
-      const currentUrl = new URL(window.location.href);
-      currentUrl.searchParams.set('lang', selectedLang);
-      window.location.href = currentUrl.toString();
+function initFormSubmitGuards() {
+  const forms = document.querySelectorAll('.js-disable-on-submit');
+  forms.forEach((form) => {
+    form.addEventListener('submit', () => {
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn && !btn.disabled) {
+        btn.disabled = true;
+        const label = btn.getAttribute('data-submitting-label');
+        if (label) {
+          btn.textContent = label;
+        }
+      }
     });
   });
 }
