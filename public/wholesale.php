@@ -1,7 +1,7 @@
 <?php
 /**
  * MORPHAKIS CYPRIOT FOODS — WHOLESALE & FOODSERVICE
- * Honest B2B packaging overview grounded in catalogue data + complete bilingual RFQ form
+ * Honest B2B packaging overview grounded in catalogue data + bilingual FAQ + RFQ form
  */
 
 declare(strict_types=1);
@@ -15,19 +15,18 @@ $pageDescription = t(
 );
 $activeNav = 'wholesale';
 
-// Pre-fill from query parameter if directed from product page
-$prefillProductSlug = trim((string)($_GET['product'] ?? ''));
+$prefillProductSlug = input_str($_GET, 'product');
 $prefillProduct = $prefillProductSlug !== '' ? find_product_by_slug($prefillProductSlug) : null;
 $prefillName = $prefillProduct
     ? (CURRENT_LANG === 'el' ? $prefillProduct['name_el'] : $prefillProduct['name_en'])
     : '';
 
-// Flash messages & field errors
+$flashSubmission = $_SESSION['flash_submission'] ?? null;
 $flashSuccess = $_SESSION['flash_success'] ?? null;
 $flashError = $_SESSION['flash_error'] ?? null;
 $formData = $_SESSION['form_data'] ?? [];
 $fieldErrors = $_SESSION['form_errors'] ?? [];
-unset($_SESSION['flash_success'], $_SESSION['flash_error'], $_SESSION['form_data'], $_SESSION['form_errors']);
+unset($_SESSION['flash_submission'], $_SESSION['flash_success'], $_SESSION['flash_error'], $_SESSION['form_data'], $_SESSION['form_errors']);
 
 record_form_render_time('wholesale');
 
@@ -35,19 +34,55 @@ $selectedCategory = (string)($formData['category'] ?? 'supermarket');
 $selectedPackPref = (string)($formData['pack_preference'] ?? 'mixed');
 $selectedReplyMethod = (string)($formData['preferred_reply'] ?? 'email');
 
+$faqItems = [
+    [
+        'q' => t('What foodservice and catering pack sizes do you manufacture?', 'Ποιες επαγγελματικές συσκευασίες εστίασης παράγετε;'),
+        'a' => t(
+            'Depending on the product line, catering sizes include 2.3 kg–5 kg jars, cans, and jugs across pickles, canned vegetables, and sauces; 3.4 kg jars across five Cyprus table sweets; 3 kg and 14 kg catering jam buckets (normal, oven-type, and diabetic on request); and 7 kg–20 kg tins and barrels on selected brined items.',
+            'Ανάλογα με τη σειρά προϊόντων, διαθέτουμε συσκευασίες 2.3 kg–5 kg σε βάζα, κονσέρβες και δοχεία για τουρσιά, κονσέρβες και σάλτσες, βάζα 3.4 kg σε πέντε γλυκά κουταλιού, κουβάδες μαρμελάδας 3 kg και 14 kg (συνήθεις, φούρνου και διαβητικές κατόπιν ζήτησης) και τενεκέδες/βαρέλια 7 kg–20 kg σε επιλεγμένα είδη.'
+        ),
+    ],
+    [
+        'q' => t('Do you offer diabetic or no-added-sugar jam varieties?', 'Υπάρχουν διαβητικές μαρμελάδες χωρίς προσθήκη ζάχαρης;'),
+        'a' => t(
+            'Yes. Our Jams catalogue includes 240g Diabetic-Dietetic varieties sweetened with sorbitol instead of sugar, as well as diabetic catering buckets available on special order.',
+            'Ναι. Ο κατάλογος Μαρμελάδων μας περιλαμβάνει σειρά 240g Διαβητικές-Διαιτητικές με σορβιτόλη αντί ζάχαρης, καθώς και επαγγελματικούς κουβάδες κατόπιν ειδικής παραγγελίας.'
+        ),
+    ],
+    [
+        'q' => t('How can trade buyers request product specifications or EAN codes?', 'Πώς μπορούν οι συνεργάτες να ζητήσουν τεχνικές προδιαγραφές ή κωδικούς EAN;'),
+        'a' => t(
+            'Submit the Wholesale & Trade Enquiry form below listing the products and pack sizes you need, or email ch.morphakis@cytanet.com.cy / call +357 24 422749 to speak with our Meneou office.',
+            'Συμπληρώστε τη φόρμα Χονδρικής παρακάτω αναφέροντας τα προϊόντα και τις συσκευασίες ενδιαφέροντος, ή επικοινωνήστε στο ch.morphakis@cytanet.com.cy και στο +357 24 422749.'
+        ),
+    ],
+    [
+        'q' => t('Do you handle distributor and export enquiries outside Cyprus?', 'Εξυπηρετείτε ερωτήματα διανομέων και εξαγωγών εκτός Κύπρου;'),
+        'a' => t(
+            'Yes — select "Importer / Distributor" in the form below and include your destination country so our office can confirm availability, palletisation, and trade documentation.',
+            'Ναι — επιλέξτε «Εισαγωγέας / Διανομέας» στη φόρμα παρακάτω και αναφέρετε τη χώρα προορισμού ώστε το γραφείο μας να σας ενημερώσει για διαθεσιμότητα και εμπορικά έγγραφα.'
+        ),
+    ],
+];
+
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Header -->
-<div class="section section-cream" style="padding-top:clamp(3rem, 6vw, 5rem); padding-bottom:2.5rem; border-bottom:1px solid var(--border-subtle);">
-    <div class="container" style="max-width:900px; text-align:center;">
+<div class="page-hero page-hero--centered">
+    <div class="container container-narrow">
+        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs breadcrumbs--centered">
+            <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
+            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+            <span class="breadcrumbs-current"><?= e(t('Wholesale', 'Χονδρική')) ?></span>
+        </nav>
         <span class="section-eyebrow"><?= e(t('Trade & Foodservice', 'Εμπορικές Συνεργασίες')) ?></span>
-        <h1 style="font-family:var(--font-heading); font-size:clamp(2.25rem, 4.5vw, 3.5rem); font-weight:800; line-height:1.15; margin-bottom:1rem;">
+        <h1 class="page-hero-title">
             <?= e(t('Wholesale & Foodservice Supply', 'Χονδρική & Επαγγελματική Τροφοδοσία')) ?>
         </h1>
-        <p style="font-size:1.125rem; color:var(--text-muted); line-height:1.7;">
+        <p class="page-hero-lead">
             <?= e(t(
-                'Supplying retail jars and bottles alongside catering and bulk packs across our five product categories. Contact our sales office in Meneou to discuss product availability, pack options, and trade terms.',
+                'Supplying retail jars and bottles alongside catering and bulk packs across our five product categories. Contact our sales office in Meneou to discuss availability, pack options, and trade terms.',
                 'Διαθέτουμε συσκευασίες λιανικής καθώς και επαγγελματικές συσκευασίες εστίασης και χονδρικής στις πέντε κατηγορίες προϊόντων μας. Επικοινωνήστε με το γραφείο μας στο Μενεού για διαθεσιμότητα και εμπορικούς όρους.'
             )) ?>
         </p>
@@ -64,127 +99,107 @@ require_once __DIR__ . '/../includes/header.php';
             </h2>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.75rem; margin-bottom:4rem;">
-            <!-- Sector 1 -->
-            <div style="background:var(--bg-cream-soft); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:2rem;">
-                <div class="category-icon" style="background:var(--color-crimson-light); color:var(--color-crimson);">
-                    <img src="<?= asset('/assets/icons/building.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+        <div class="feature-card-grid feature-card-grid--4col">
+            <div class="feature-card">
+                <div class="feature-icon feature-icon--crimson">
+                    <img src="<?= asset('/assets/icons/building.svg') ?>" width="22" height="22" alt="" aria-hidden="true">
                 </div>
-                <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('Supermarkets & Retail Grocers', 'Υπεραγορές & Λιανική')) ?>
-                </h3>
-                <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6;">
-                    <?= e(t(
-                        'Consumer glass jars, tins, and bottles across pickles (200g–1 kg), jams (240g–360g), table sweets (425g–1 kg), canned foods (400g–1400g), and sauces (190 ml–1000 ml).',
-                        'Συσκευασίες λιανικής για το ράφι: τουρσιά (200g–1 kg), μαρμελάδες (240g–360g), γλυκά κουταλιού (425g–1 kg), κονσέρβες (400g–1400g) και σάλτσες (190 ml–1000 ml).'
-                    )) ?>
-                </p>
+                <h3><?= e(t('Supermarkets & Retail Grocers', 'Υπεραγορές & Λιανική')) ?></h3>
+                <p><?= e(t(
+                    'Consumer glass jars, tins, and bottles across pickles (200g–1 kg), jams (240g–360g), table sweets (425g–1 kg), canned foods (400g–1400g), and sauces (190 ml–1000 ml).',
+                    'Συσκευασίες λιανικής για το ράφι: τουρσιά (200g–1 kg), μαρμελάδες (240g–360g), γλυκά κουταλιού (425g–1 kg), κονσέρβες (400g–1400g) και σάλτσες (190 ml–1000 ml).'
+                )) ?></p>
             </div>
 
-            <!-- Sector 2 -->
-            <div style="background:var(--bg-cream-soft); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:2rem;">
-                <div class="category-icon" style="background:var(--color-olive-light); color:var(--color-olive-dark);">
-                    <img src="<?= asset('/assets/icons/utensils.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+            <div class="feature-card">
+                <div class="feature-icon feature-icon--olive">
+                    <img src="<?= asset('/assets/icons/utensils.svg') ?>" width="22" height="22" alt="" aria-hidden="true">
                 </div>
-                <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('Restaurants, Tavernas & Catering', 'Εστιατόρια, Ταβέρνες & Catering')) ?>
-                </h3>
-                <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6;">
-                    <?= e(t(
-                        'Foodservice jars, cans, and bottles (1.4 kg–5 kg) including 2.5 kg pickled vegetables, 3 kg hummus and artichoke cans, 5 kg pizza sauce, and 4 kg–12 kg drained vine leaves.',
-                        'Επαγγελματικές συσκευασίες (1.4 kg–5 kg): τουρσιά 2.5 kg, χούμμοι και αγκινάρες 3 kg, σάλτσα πίτσας 5 kg και αμπελόφυλλα άλμης 4 kg–12 kg στραγγισμένα.'
-                    )) ?>
-                </p>
+                <h3><?= e(t('Restaurants, Tavernas & Catering', 'Εστιατόρια, Ταβέρνες & Catering')) ?></h3>
+                <p><?= e(t(
+                    'Foodservice jars, cans, and bottles (1.4 kg–5 kg) including 2.5 kg pickled vegetables, 3 kg hummus and artichoke cans, 5 kg pizza sauce, and 4 kg–12 kg drained vine leaves.',
+                    'Επαγγελματικές συσκευασίες (1.4 kg–5 kg): τουρσιά 2.5 kg, χούμμοι και αγκινάρες 3 kg, σάλτσα πίτσας 5 kg και αμπελόφυλλα άλμης 4 kg–12 kg στραγγισμένα.'
+                )) ?></p>
             </div>
 
-            <!-- Sector 3 -->
-            <div style="background:var(--bg-cream-soft); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:2rem;">
-                <div class="category-icon" style="background:var(--color-gold-light); color:var(--color-gold-dark);">
-                    <img src="<?= asset('/assets/icons/jar.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+            <div class="feature-card">
+                <div class="feature-icon feature-icon--gold">
+                    <img src="<?= asset('/assets/icons/jar.svg') ?>" width="22" height="22" alt="" aria-hidden="true">
                 </div>
-                <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('Bakeries & Confectioners', 'Αρτοποιεία & Ζαχαροπλαστεία')) ?>
-                </h3>
-                <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6;">
-                    <?= e(t(
-                        '3 kg and 14 kg plastic catering jam buckets (normal, oven-type, and diabetic-dietetic options noted in our Jams catalogue), plus 3.4 kg table sweets on selected lines.',
-                        'Κουβάδες μαρμελάδας 3 kg και 14 kg (συνήθεις, φούρνου και διαβητικές επιλογές όπως αναγράφονται στον κατάλογο), καθώς και γλυκά κουταλιού 3.4 kg σε επιλεγμένες γεύσεις.'
-                    )) ?>
-                </p>
+                <h3><?= e(t('Bakeries & Confectioners', 'Αρτοποιεία & Ζαχαροπλαστεία')) ?></h3>
+                <p><?= e(t(
+                    '3 kg and 14 kg plastic catering jam buckets (normal, oven-type, and diabetic-dietetic options noted in our Jams catalogue), plus 3.4 kg table sweets on selected lines.',
+                    'Κουβάδες μαρμελάδας 3 kg και 14 kg (συνήθεις, φούρνου και διαβητικές επιλογές όπως αναγράφονται στον κατάλογο), καθώς και γλυκά κουταλιού 3.4 kg σε επιλεγμένες γεύσεις.'
+                )) ?></p>
             </div>
 
-            <!-- Sector 4 -->
-            <div style="background:var(--bg-cream-soft); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:2rem;">
-                <div class="category-icon" style="background:#edf5e8; color:var(--color-leaf);">
-                    <img src="<?= asset('/assets/icons/globe.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+            <div class="feature-card">
+                <div class="feature-icon feature-icon--leaf">
+                    <img src="<?= asset('/assets/icons/globe.svg') ?>" width="22" height="22" alt="" aria-hidden="true">
                 </div>
-                <h3 style="font-family:var(--font-heading); font-size:1.25rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('Distributors & Export Enquiries', 'Διανομείς & Ερωτήματα Εξαγωγών')) ?>
-                </h3>
-                <p style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6;">
-                    <?= e(t(
-                        'Ask us directly about distributor supply, export arrangements, palletisation, and required trade documentation for your destination.',
-                        'Ρωτήστε μας απευθείας για εμπορική διανομή, δυνατότητες εξαγωγής, παλετοποίηση και τα απαραίτητα εμπορικά έγγραφα για τον προορισμό σας.'
-                    )) ?>
-                </p>
+                <h3><?= e(t('Distributors & Export Enquiries', 'Διανομείς & Ερωτήματα Εξαγωγών')) ?></h3>
+                <p><?= e(t(
+                    'Ask us directly about distributor supply, export arrangements, palletisation, and required trade documentation for your destination.',
+                    'Ρωτήστε μας απευθείας για εμπορική διανομή, δυνατότητες εξαγωγής, παλετοποίηση και τα απαραίτητα εμπορικά έγγραφα για τον προορισμό σας.'
+                )) ?></p>
             </div>
         </div>
 
-        <!-- Packaging Formats Comparison Table (rebuilt directly from catalogue data) -->
-        <div style="margin-bottom:4rem;">
-            <div class="section-header">
+        <!-- Packaging Formats Comparison Table (Responsive Stacked Cards below 768px) -->
+        <div class="pack-table-section">
+            <div class="section-header section-header--compact">
                 <span class="section-eyebrow"><?= e(t('Catalogue Pack Formats', 'Συσκευασίες Καταλόγου')) ?></span>
                 <h2 class="section-title"><?= e(t('Pack Sizes Across Our Five Ranges', 'Μεγέθη Συσκευασίας ανά Κατηγορία')) ?></h2>
             </div>
 
-            <div style="overflow-x:auto;">
-                <table style="width:100%; border-collapse:collapse; background:var(--surface-card); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid var(--border-subtle);">
+            <div class="pack-table-wrap">
+                <table class="pack-table">
                     <caption class="visually-hidden">
                         <?= e(t('Pack sizes by product category from the five Morphakis catalogues', 'Μεγέθη συσκευασίας ανά κατηγορία προϊόντων από τους πέντε καταλόγους Μορφάκης')) ?>
                     </caption>
                     <thead>
-                        <tr style="background:var(--bg-cream-soft); text-align:left; font-family:var(--font-heading); font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-main);">
-                            <th scope="col" style="padding:1rem 1.25rem; border-bottom:2px solid var(--border-strong);"><?= e(t('Category', 'Κατηγορία')) ?></th>
-                            <th scope="col" style="padding:1rem 1.25rem; border-bottom:2px solid var(--border-strong);"><?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?></th>
-                            <th scope="col" style="padding:1rem 1.25rem; border-bottom:2px solid var(--border-strong);"><?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?></th>
-                            <th scope="col" style="padding:1rem 1.25rem; border-bottom:2px solid var(--border-strong);"><?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?></th>
+                        <tr>
+                            <th scope="col"><?= e(t('Category', 'Κατηγορία')) ?></th>
+                            <th scope="col"><?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?></th>
+                            <th scope="col"><?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?></th>
+                            <th scope="col"><?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?></th>
                         </tr>
                     </thead>
-                    <tbody style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6;">
-                        <tr style="border-bottom:1px solid var(--border-subtle);">
-                            <td style="padding:1rem 1.25rem; font-weight:700; color:var(--text-main);"><?= e(t('Pickled Products', 'Τουρσιά & Ελιές')) ?></td>
-                            <td style="padding:1rem 1.25rem;">200g, 260g, 270g, 330g, 350g, 460g, 540g, 670g, 700g, 1 kg</td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('2.3 kg, 2.5 kg, 2.6 kg, 4 kg, 10 kg; 4 kg / 12 kg drained vine leaves; 7 kg drained / 15 kg net tin; 8 kg drained / 20 kg net barrel', '2.3 kg, 2.5 kg, 2.6 kg, 4 kg, 10 kg· 4 kg / 12 kg στραγγ. αμπελόφυλλα· τενεκές 7 kg στραγγ. / 15 kg καθ.· βαρέλι 8 kg στραγγ. / 20 kg καθ.')) ?></td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('Glass jars, buckets, tins & barrels (varies by item)', 'Γυάλινα βάζα, κουβάδες, δοχεία & βαρέλια (ανά κωδικό)')) ?></td>
-                        </tr>
-                        <tr style="border-bottom:1px solid var(--border-subtle); background:var(--bg-cream);">
-                            <td style="padding:1rem 1.25rem; font-weight:700; color:var(--text-main);"><?= e(t('Jams & Marmalades', 'Μαρμελάδες & Ζελέ')) ?></td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('240g (Diabetic-Dietetic), 340g, 360g Extra', '240g (Διαβητική-Διαιτητική), 340g, 360g Extra')) ?></td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('3 kg, 14 kg (selected flavours; special orders on request)', '3 kg, 14 kg (επιλεγμένες γεύσεις· ειδικές παραγγελίες κατόπιν αιτήματος)')) ?></td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('Glass jars & plastic catering buckets', 'Γυάλινα βάζα & πλαστικοί κουβάδες εστίασης')) ?></td>
-                        </tr>
-                        <tr style="border-bottom:1px solid var(--border-subtle);">
-                            <td style="padding:1rem 1.25rem; font-weight:700; color:var(--text-main);"><?= e(t('Cyprus Table Sweets', 'Γλυκά του Κουταλιού')) ?></td>
-                            <td style="padding:1rem 1.25rem;">425g, 770g (<?= e(t('Walnuts', 'Καρυδάκι')) ?>), 1 kg</td>
-                            <td style="padding:1rem 1.25rem;">3.4 kg (<?= e(t('5 pictured flavours', '5 εικονιζόμενες γεύσεις')) ?>)</td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('Glass jars', 'Γυάλινα βάζα')) ?></td>
-                        </tr>
-                        <tr style="border-bottom:1px solid var(--border-subtle); background:var(--bg-cream);">
-                            <td style="padding:1rem 1.25rem; font-weight:700; color:var(--text-main);"><?= e(t('Canned Foods', 'Κονσέρβες')) ?></td>
-                            <td style="padding:1rem 1.25rem;">400g, 410g, 420g, 425g, 560g, 740g, 780g, 800g, 850g, 1400g</td>
-                            <td style="padding:1rem 1.25rem;">2.5 kg, 3 kg, 4 kg</td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('Cans (by product)', 'Κονσέρβες (ανά κωδικό)')) ?></td>
+                    <tbody>
+                        <tr>
+                            <td class="pack-table-cat"><?= e(t('Pickled Products', 'Τουρσιά & Ελιές')) ?></td>
+                            <td data-label="<?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?>">200g, 260g, 270g, 330g, 350g, 460g, 540g, 670g, 700g, 1 kg</td>
+                            <td data-label="<?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?>"><?= e(t('2.3 kg, 2.5 kg, 2.6 kg, 4 kg, 10 kg; 4 kg / 12 kg drained vine leaves; 7 kg drained / 15 kg net tin; 8 kg drained / 20 kg net barrel', '2.3 kg, 2.5 kg, 2.6 kg, 4 kg, 10 kg· 4 kg / 12 kg στραγγ. αμπελόφυλλα· τενεκές 7 kg στραγγ. / 15 kg καθ.· βαρέλι 8 kg στραγγ. / 20 kg καθ.')) ?></td>
+                            <td data-label="<?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?>"><?= e(t('Glass jars, buckets, tins & barrels (by SKU)', 'Γυάλινα βάζα, κουβάδες, δοχεία & βαρέλια (ανά κωδικό)')) ?></td>
                         </tr>
                         <tr>
-                            <td style="padding:1rem 1.25rem; font-weight:700; color:var(--text-main);"><?= e(t('Sauces & Condiments', 'Σάλτσες & Καρυκεύματα')) ?></td>
-                            <td style="padding:1rem 1.25rem;">190 ml, 200g, 220g, 340g, 350g, 411g, 500 ml, 570g, 800g, 1000 ml, 1 kg</td>
-                            <td style="padding:1rem 1.25rem;">2.10 kg, 2.25 kg, 2.5 kg, 4.5 kg, 5 kg</td>
-                            <td style="padding:1rem 1.25rem;"><?= e(t('Glass bottles & jars, squeeze bottles, catering jugs & buckets', 'Γυάλινες φιάλες & βάζα, φιάλες, δοχεία & κουβάδες εστίασης')) ?></td>
+                            <td class="pack-table-cat"><?= e(t('Jams & Marmalades', 'Μαρμελάδες & Ζελέ')) ?></td>
+                            <td data-label="<?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?>"><?= e(t('240g (Diabetic-Dietetic), 340g, 360g Extra', '240g (Διαβητική-Διαιτητική), 340g, 360g Extra')) ?></td>
+                            <td data-label="<?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?>"><?= e(t('3 kg, 14 kg (selected flavours; special orders on request)', '3 kg, 14 kg (επιλεγμένες γεύσεις· ειδικές παραγγελίες κατόπιν αιτήματος)')) ?></td>
+                            <td data-label="<?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?>"><?= e(t('Glass jars & plastic catering buckets', 'Γυάλινα βάζα & πλαστικοί κουβάδες εστίασης')) ?></td>
+                        </tr>
+                        <tr>
+                            <td class="pack-table-cat"><?= e(t('Cyprus Table Sweets', 'Γλυκά του Κουταλιού')) ?></td>
+                            <td data-label="<?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?>">425g, 770g (<?= e(t('Walnuts', 'Καρυδάκι')) ?>), 1 kg</td>
+                            <td data-label="<?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?>">3.4 kg (<?= e(t('5 pictured flavours', '5 εικονιζόμενες γεύσεις')) ?>)</td>
+                            <td data-label="<?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?>"><?= e(t('Glass jars', 'Γυάλινα βάζα')) ?></td>
+                        </tr>
+                        <tr>
+                            <td class="pack-table-cat"><?= e(t('Canned Foods', 'Κονσέρβες')) ?></td>
+                            <td data-label="<?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?>">400g, 410g, 420g, 425g, 560g, 740g, 780g, 800g, 850g, 1400g</td>
+                            <td data-label="<?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?>">2.5 kg, 3 kg, 4 kg</td>
+                            <td data-label="<?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?>"><?= e(t('Cans (by product)', 'Κονσέρβες (ανά κωδικό)')) ?></td>
+                        </tr>
+                        <tr>
+                            <td class="pack-table-cat"><?= e(t('Sauces & Condiments', 'Σάλτσες & Καρυκεύματα')) ?></td>
+                            <td data-label="<?= e(t('Retail Sizes', 'Μεγέθη Λιανικής')) ?>">190 ml, 200g, 220g, 340g, 350g, 411g, 500 ml, 570g, 800g, 1000 ml, 1 kg</td>
+                            <td data-label="<?= e(t('Catering & Bulk Sizes', 'Εστίαση & Χονδρική')) ?>">2.10 kg, 2.25 kg, 2.5 kg, 4.5 kg, 5 kg</td>
+                            <td data-label="<?= e(t('Container Formats', 'Μορφή Συσκευασίας')) ?>"><?= e(t('Glass bottles & jars, squeeze bottles, catering jugs & buckets', 'Γυάλινες φιάλες & βάζα, φιάλες, δοχεία & κουβάδες εστίασης')) ?></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p style="font-size:0.875rem; color:var(--text-muted); margin-top:0.75rem;">
+            <p class="pack-table-note">
                 <?= e(t(
                     'Note: Individual pack-size availability varies by product. See each product page or ask our office to confirm current availability.',
                     'Σημείωση: Η διαθεσιμότητα μεγεθών διαφέρει ανά προϊόν. Δείτε την αντίστοιχη σελίδα προϊόντος ή ρωτήστε το γραφείο μας.'
@@ -192,25 +207,40 @@ require_once __DIR__ . '/../includes/header.php';
             </p>
         </div>
 
+        <!-- Trade & Packaging FAQ -->
+        <div class="section-header section-header--compact">
+            <span class="section-eyebrow"><?= e(t('Common Questions', 'Συχνές Ερωτήσεις')) ?></span>
+            <h2 class="section-title"><?= e(t('Trade & Packaging FAQ', 'Ερωτήσεις Χονδρικής & Συσκευασίας')) ?></h2>
+        </div>
+        <div class="faq-list">
+            <?php foreach ($faqItems as $idx => $faq): ?>
+                <details class="faq-item"<?= $idx === 0 ? ' open' : '' ?>>
+                    <summary><?= e($faq['q']) ?></summary>
+                    <div class="faq-answer"><?= e($faq['a']) ?></div>
+                </details>
+            <?php endforeach; ?>
+        </div>
+
         <!-- RFQ Form Section -->
-        <div id="rfq" style="background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:clamp(2rem, 5vw, 3.5rem); box-shadow:var(--shadow-md); max-width:860px; margin:0 auto;">
-            <div style="text-align:center; margin-bottom:2.25rem;">
+        <div id="rfq" class="form-card form-card--rfq">
+            <div class="form-card-header form-card-header--centered">
                 <span class="section-eyebrow"><?= e(t('Direct Manufacturer Enquiry', 'Απευθείας Εμπορικό Αίτημα')) ?></span>
-                <h2 style="font-family:var(--font-heading); font-size:clamp(1.75rem, 3vw, 2.25rem); font-weight:700; margin-bottom:0.75rem;">
+                <h2 class="form-card-title">
                     <?= e(t('Wholesale & Trade Enquiry Form', 'Φόρμα Αιτήματος Χονδρικής & Συνεργασίας')) ?>
                 </h2>
-                <p style="color:var(--text-muted); font-size:1rem;">
+                <p class="form-card-subtitle">
                     <?= e(t(
-                        'Tell us about your business, destination, and the products you are interested in. Our team in Meneou will follow up directly.',
+                        'Tell us about your business, destination, and the products you need. Our team in Meneou replies directly.',
                         'Συμπληρώστε τα στοιχεία της επιχείρησής σας, τον προορισμό και τα προϊόντα ενδιαφέροντος. Η ομάδα μας στο Μενεού θα επικοινωνήσει μαζί σας.'
                     )) ?>
                 </p>
             </div>
 
-            <!-- Flash Status Messages -->
-            <?php if ($flashSuccess): ?>
+            <?php if ($flashSubmission): ?>
+                <?php require __DIR__ . '/../includes/submission-confirmation.php'; ?>
+            <?php elseif ($flashSuccess): ?>
                 <div class="alert alert-success" role="status" aria-live="polite">
-                    <img src="<?= asset('/assets/icons/check.svg') ?>" width="20" height="20" alt="" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+                    <img src="<?= asset('/assets/icons/check.svg') ?>" width="20" height="20" alt="" aria-hidden="true" class="icon-inline">
                     <div><?= e($flashSuccess) ?></div>
                 </div>
             <?php endif; ?>
@@ -221,22 +251,27 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
             <?php endif; ?>
 
-            <form action="<?= url('/handlers/contact-submit.php') ?>" method="POST" class="js-disable-on-submit" novalidate>
+            <form id="wholesaleFormElement"
+                  action="<?= url('/handlers/contact-submit.php') ?>"
+                  method="POST"
+                  class="js-disable-on-submit<?= $flashSubmission ? ' form-after-confirmation' : '' ?>"
+                  data-err-required="<?= e(t('Please complete this required field.', 'Παρακαλούμε συμπληρώστε αυτό το υποχρεωτικό πεδίο.')) ?>"
+                  data-err-email="<?= e(t('Please enter a valid email address.', 'Παρακαλούμε εισάγετε έγκυρη διεύθυνση email.')) ?>"
+                  novalidate>
                 <?= csrf_field() ?>
                 <input type="hidden" name="form_type" value="wholesale">
 
                 <!-- Anti-spam Honeypot -->
-                <div style="display:none;" aria-hidden="true">
+                <div class="is-hidden" aria-hidden="true">
                     <label for="website_hp_rfq"><?= e(t('Leave this field blank', 'Αφήστε αυτό το πεδίο κενό')) ?></label>
                     <input type="text" id="website_hp_rfq" name="website_hp" tabindex="-1" autocomplete="off">
                 </div>
 
+                <div class="form-fieldset-title"><?= e(t('1. Business & Contact Details', '1. Στοιχεία Εταιρείας & Επικοινωνίας')) ?></div>
+
                 <div class="form-grid-2">
-                    <!-- Contact Name -->
                     <div class="form-group">
-                        <label for="rfq_name" class="form-label">
-                            <?= e(t('Full Name *', 'Ονοματεπώνυμο *')) ?>
-                        </label>
+                        <label for="rfq_name" class="form-label"><?= e(t('Full Name *', 'Ονοματεπώνυμο *')) ?></label>
                         <input type="text"
                                id="rfq_name"
                                name="name"
@@ -252,11 +287,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                     </div>
 
-                    <!-- Company Name -->
                     <div class="form-group">
-                        <label for="rfq_company" class="form-label">
-                            <?= e(t('Company / Trading Name *', 'Επωνυμία Επιχείρησης *')) ?>
-                        </label>
+                        <label for="rfq_company" class="form-label"><?= e(t('Company / Trading Name *', 'Επωνυμία Επιχείρησης *')) ?></label>
                         <input type="text"
                                id="rfq_company"
                                name="company"
@@ -274,11 +306,8 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="form-grid-2">
-                    <!-- Email -->
                     <div class="form-group">
-                        <label for="rfq_email" class="form-label">
-                            <?= e(t('Business Email Address *', 'Επαγγελματικό Email *')) ?>
-                        </label>
+                        <label for="rfq_email" class="form-label"><?= e(t('Business Email Address *', 'Επαγγελματικό Email *')) ?></label>
                         <input type="email"
                                id="rfq_email"
                                name="email"
@@ -294,11 +323,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                     </div>
 
-                    <!-- Phone -->
                     <div class="form-group">
-                        <label for="rfq_phone" class="form-label">
-                            <?= e(t('Telephone / Contact Number', 'Τηλέφωνο Επικοινωνίας')) ?>
-                        </label>
+                        <label for="rfq_phone" class="form-label"><?= e(t('Telephone Number', 'Τηλέφωνο Επικοινωνίας')) ?></label>
                         <input type="tel"
                                id="rfq_phone"
                                name="phone"
@@ -313,12 +339,11 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
 
+                <div class="form-fieldset-title"><?= e(t('2. Supply & Volume Requirements', '2. Ανάγκες Προμήθειας & Συσκευασίας')) ?></div>
+
                 <div class="form-grid-2">
-                    <!-- Business Sector -->
                     <div class="form-group">
-                        <label for="rfq_sector" class="form-label">
-                            <?= e(t('Business Sector', 'Κλάδος Επιχείρησης')) ?>
-                        </label>
+                        <label for="rfq_sector" class="form-label"><?= e(t('Business Sector', 'Κλάδος Επιχείρησης')) ?></label>
                         <select id="rfq_sector" name="category" class="form-control">
                             <option value="supermarket" <?= $selectedCategory === 'supermarket' ? 'selected' : '' ?>><?= e(t('Supermarket / Retail Store', 'Υπεραγορά / Κατάστημα Λιανικής')) ?></option>
                             <option value="horeca" <?= $selectedCategory === 'horeca' ? 'selected' : '' ?>><?= e(t('Restaurant / Taverna / Catering', 'Εστιατόριο / Ταβέρνα / Catering')) ?></option>
@@ -328,11 +353,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
 
-                    <!-- Destination Country -->
                     <div class="form-group">
-                        <label for="rfq_country" class="form-label">
-                            <?= e(t('Destination Country / Region', 'Χώρα / Περιοχή Προορισμού')) ?>
-                        </label>
+                        <label for="rfq_country" class="form-label"><?= e(t('Destination Country / Region', 'Χώρα / Περιοχή Προορισμού')) ?></label>
                         <input type="text"
                                id="rfq_country"
                                name="destination_country"
@@ -344,11 +366,8 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="form-grid-2">
-                    <!-- Pack Preference -->
                     <div class="form-group">
-                        <label for="rfq_pack_pref" class="form-label">
-                            <?= e(t('Preferred Pack Format', 'Επιθυμητή Συσκευασία')) ?>
-                        </label>
+                        <label for="rfq_pack_pref" class="form-label"><?= e(t('Preferred Pack Format', 'Επιθυμητή Συσκευασία')) ?></label>
                         <select id="rfq_pack_pref" name="pack_preference" class="form-control">
                             <option value="mixed" <?= $selectedPackPref === 'mixed' ? 'selected' : '' ?>><?= e(t('Mixed / Discuss Options', 'Μικτή / Συζήτηση Επιλογών')) ?></option>
                             <option value="retail" <?= $selectedPackPref === 'retail' ? 'selected' : '' ?>><?= e(t('Retail Jars, Cans & Bottles', 'Βάζα, Κονσέρβες & Φιάλες Λιανικής')) ?></option>
@@ -357,11 +376,8 @@ require_once __DIR__ . '/../includes/header.php';
                         </select>
                     </div>
 
-                    <!-- Estimated Quantity -->
                     <div class="form-group">
-                        <label for="rfq_qty" class="form-label">
-                            <?= e(t('Estimated Quantity / Frequency', 'Εκτιμώμενη Ποσότητα / Συχνότητα')) ?>
-                        </label>
+                        <label for="rfq_qty" class="form-label"><?= e(t('Estimated Quantity / Frequency', 'Εκτιμώμενη Ποσότητα / Συχνότητα')) ?></label>
                         <input type="text"
                                id="rfq_qty"
                                name="quantity_estimate"
@@ -372,11 +388,8 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="form-grid-2">
-                    <!-- Product Interest -->
                     <div class="form-group">
-                        <label for="rfq_product_interest" class="form-label">
-                            <?= e(t('Products of Interest', 'Προϊόντα Ενδιαφέροντος')) ?>
-                        </label>
+                        <label for="rfq_product_interest" class="form-label"><?= e(t('Products of Interest', 'Προϊόντα Ενδιαφέροντος')) ?></label>
                         <input type="text"
                                id="rfq_product_interest"
                                name="product_interest"
@@ -385,11 +398,8 @@ require_once __DIR__ . '/../includes/header.php';
                                placeholder="<?= e(t('e.g. Pickled Gherkins, Strawberry Jam, Walnuts Table Sweet', 'π.χ. Αγγουράκια Ξυδάτα, Μαρμελάδα Φράουλα, Καρυδάκι')) ?>">
                     </div>
 
-                    <!-- Preferred Reply Method -->
                     <div class="form-group">
-                        <label for="rfq_reply" class="form-label">
-                            <?= e(t('Preferred Reply Method', 'Προτιμώμενος Τρόπος Απάντησης')) ?>
-                        </label>
+                        <label for="rfq_reply" class="form-label"><?= e(t('Preferred Reply Method', 'Προτιμώμενος Τρόπος Απάντησης')) ?></label>
                         <select id="rfq_reply" name="preferred_reply" class="form-control">
                             <option value="email" <?= $selectedReplyMethod === 'email' ? 'selected' : '' ?>><?= e(t('Email', 'Email')) ?></option>
                             <option value="phone" <?= $selectedReplyMethod === 'phone' ? 'selected' : '' ?>><?= e(t('Telephone', 'Τηλέφωνο')) ?></option>
@@ -397,11 +407,8 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
 
-                <!-- Message / Volume requirements -->
                 <div class="form-group">
-                    <label for="rfq_message" class="form-label">
-                        <?= e(t('Enquiry Details & Notes *', 'Λεπτομέρειες Αιτήματος *')) ?>
-                    </label>
+                    <label for="rfq_message" class="form-label"><?= e(t('Enquiry Details & Notes *', 'Λεπτομέρειες Αιτήματος *')) ?></label>
                     <textarea id="rfq_message"
                               name="message"
                               class="form-control"
@@ -409,23 +416,49 @@ require_once __DIR__ . '/../includes/header.php';
                               required
                               aria-required="true"
                               <?= isset($fieldErrors['message']) ? 'aria-invalid="true" aria-describedby="rfq_message_err"' : '' ?>
-                              placeholder="<?= e(t('List any specific products, pack sizes, delivery questions, or documentation you need...', 'Αναφέρετε συγκεκριμένα προϊόντα, συσκευασίες, ερωτήσεις παράδοσης ή προδιαγραφές που χρειάζεστε...')) ?>"><?= e($formData['message'] ?? '') ?></textarea>
+                              placeholder="<?= e(t('List any specific products, pack sizes, delivery questions, or specification sheets you need...', 'Αναφέρετε συγκεκριμένα προϊόντα, συσκευασίες, ερωτήσεις παράδοσης ή προδιαγραφές που χρειάζεστε...')) ?>"><?= e($formData['message'] ?? '') ?></textarea>
                     <?php if (isset($fieldErrors['message'])): ?>
                         <div id="rfq_message_err" class="field-error"><?= e($fieldErrors['message']) ?></div>
                     <?php endif; ?>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width:100%; padding:0.9rem; font-size:1.0625rem;" data-submitting-label="<?= e(t('Sending...', 'Αποστολή...')) ?>">
-                    <?= e(t('Submit Wholesale Enquiry', 'Αποστολή Αιτήματος Χονδρικής')) ?> →
+                <button type="submit" class="btn btn-primary btn-block btn-lg btn-submit-animated" data-submitting-label="<?= e(t('Sending Enquiry...', 'Αποστολή Αιτήματος...')) ?>">
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <span class="btn-label"><?= e(t('Submit Wholesale Enquiry', 'Αποστολή Αιτήματος Χονδρικής')) ?> →</span>
                 </button>
 
-                <p class="form-help" style="margin-top:0.85rem; text-align:center;">
+                <p class="form-help">
                     <?= e(t('By submitting this form, you agree that we may process your details to answer your enquiry as described in our', 'Με την υποβολή της φόρμας συμφωνείτε στην επεξεργασία των στοιχείων σας για την απάντηση του αιτήματός σας σύμφωνα με την')) ?>
-                    <a href="<?= url('/privacy.php') ?>" style="text-decoration:underline; color:var(--color-crimson);"><?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?></a>.
+                    <a href="<?= url('/privacy.php') ?>"><?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?></a>.
                 </p>
             </form>
         </div>
     </div>
 </section>
+
+<!-- Schema.org FAQPage & BreadcrumbList -->
+<script type="application/ld+json">
+<?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => array_map(
+        static fn($item) => [
+            '@type' => 'Question',
+            'name' => $item['q'],
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $item['a'],
+            ],
+        ],
+        $faqItems
+    ),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?>
+</script>
+<script type="application/ld+json">
+<?= render_breadcrumb_schema([
+    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php'],
+    ['name' => t('Wholesale & Foodservice', 'Χονδρική & Εστίαση'), 'url' => '/wholesale.php'],
+]) ?>
+</script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

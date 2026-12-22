@@ -15,19 +15,18 @@ $pageDescription = t(
 );
 $activeNav = 'contact';
 
-// Pre-fill from query parameter if directed from a product page
-$prefillProductSlug = trim((string)($_GET['product'] ?? ''));
+$prefillProductSlug = input_str($_GET, 'product');
 $prefillProduct = $prefillProductSlug !== '' ? find_product_by_slug($prefillProductSlug) : null;
 $prefillName = $prefillProduct
     ? (CURRENT_LANG === 'el' ? $prefillProduct['name_el'] : $prefillProduct['name_en'])
     : '';
 
-// Flash messages & field errors
+$flashSubmission = $_SESSION['flash_submission'] ?? null;
 $flashSuccess = $_SESSION['flash_success'] ?? null;
 $flashError = $_SESSION['flash_error'] ?? null;
 $formData = $_SESSION['form_data'] ?? [];
 $fieldErrors = $_SESSION['form_errors'] ?? [];
-unset($_SESSION['flash_success'], $_SESSION['flash_error'], $_SESSION['form_data'], $_SESSION['form_errors']);
+unset($_SESSION['flash_submission'], $_SESSION['flash_success'], $_SESSION['flash_error'], $_SESSION['form_data'], $_SESSION['form_errors']);
 
 record_form_render_time('contact');
 
@@ -37,15 +36,20 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Header -->
-<div class="section section-cream" style="padding-top:clamp(3rem, 6vw, 5rem); padding-bottom:2.5rem; border-bottom:1px solid var(--border-subtle);">
-    <div class="container" style="max-width:900px; text-align:center;">
+<div class="page-hero page-hero--centered">
+    <div class="container container-narrow">
+        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs breadcrumbs--centered">
+            <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
+            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+            <span class="breadcrumbs-current"><?= e(t('Contact', 'Επικοινωνία')) ?></span>
+        </nav>
         <span class="section-eyebrow"><?= e(t('Get in Touch', 'Επικοινωνήστε Μαζί μας')) ?></span>
-        <h1 style="font-family:var(--font-heading); font-size:clamp(2.25rem, 4.5vw, 3.5rem); font-weight:800; line-height:1.15; margin-bottom:1rem;">
+        <h1 class="page-hero-title">
             <?= e(t('Contact Charalampos Morphakis Ltd', 'Επικοινωνία με τη Μορφάκης Λτδ')) ?>
         </h1>
-        <p style="font-size:1.125rem; color:var(--text-muted); line-height:1.7;">
+        <p class="page-hero-lead">
             <?= e(t(
-                'Have a question about our products, pack sizes, or stockists? Send us a message or reach our office in Meneou, Larnaca directly.',
+                'Questions about our products, pack sizes, or local stockists? Send a message or contact our office in Meneou, Larnaca directly.',
                 'Έχετε ερώτηση για τα προϊόντα, τις συσκευασίες ή τα σημεία διάθεσης; Στείλτε μας μήνυμα ή επικοινωνήστε απευθείας με το γραφείο μας στο Μενεού.'
             )) ?>
         </p>
@@ -58,105 +62,112 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="contact-layout-grid">
             <!-- Left: Contact Details -->
             <div>
-                <h2 style="font-family:var(--font-heading); font-size:1.5rem; font-weight:700; margin-bottom:1.5rem;">
+                <h2 class="contact-column-title">
                     <?= e(t('Company Office', 'Στοιχεία Επικοινωνίας')) ?>
                 </h2>
 
-                <div style="display:flex; flex-direction:column; gap:1.5rem; margin-bottom:2.5rem;">
-                    <!-- Address -->
-                    <div style="display:flex; gap:1rem; align-items:flex-start;">
-                        <div style="width:44px; height:44px; border-radius:var(--radius-sm); background:var(--bg-cream-soft); display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--border-subtle);">
+                <div class="contact-details-list">
+                    <div class="contact-detail-row">
+                        <div class="contact-icon-box">
                             <img src="<?= asset('/assets/icons/location.svg') ?>" width="20" height="20" alt="" aria-hidden="true">
                         </div>
                         <div>
-                            <strong style="display:block; font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-light); margin-bottom:0.25rem;">
-                                <?= e(t('Address', 'Διεύθυνση')) ?>
-                            </strong>
-                            <span style="font-size:1rem; color:var(--text-main); line-height:1.5;">
+                            <strong class="contact-detail-label"><?= e(t('Address', 'Διεύθυνση')) ?></strong>
+                            <span class="contact-detail-value">
                                 <?= e(t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL)) ?><br>
                                 <?= e(t(COMPANY_ADDRESS_EN, COMPANY_ADDRESS_EL)) ?>
                             </span>
                         </div>
                     </div>
 
-                    <!-- Telephone -->
-                    <div style="display:flex; gap:1rem; align-items:flex-start;">
-                        <div style="width:44px; height:44px; border-radius:var(--radius-sm); background:var(--bg-cream-soft); display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--border-subtle);">
+                    <div class="contact-detail-row">
+                        <div class="contact-icon-box">
                             <img src="<?= asset('/assets/icons/phone.svg') ?>" width="20" height="20" alt="" aria-hidden="true">
                         </div>
                         <div>
-                            <strong style="display:block; font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-light); margin-bottom:0.25rem;">
-                                <?= e(t('Telephone', 'Τηλέφωνο')) ?>
-                            </strong>
-                            <a href="tel:<?= str_replace(' ', '', COMPANY_PHONE) ?>" style="font-size:1.125rem; font-weight:700; color:var(--color-crimson);">
+                            <strong class="contact-detail-label"><?= e(t('Telephone', 'Τηλέφωνο')) ?></strong>
+                            <a href="tel:<?= str_replace(' ', '', COMPANY_PHONE) ?>" class="contact-detail-phone">
                                 <?= COMPANY_PHONE ?>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Fax -->
-                    <div style="display:flex; gap:1rem; align-items:flex-start;">
-                        <div style="width:44px; height:44px; border-radius:var(--radius-sm); background:var(--bg-cream-soft); display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--border-subtle);">
+                    <div class="contact-detail-row">
+                        <div class="contact-icon-box">
                             <img src="<?= asset('/assets/icons/fax.svg') ?>" width="20" height="20" alt="" aria-hidden="true">
                         </div>
                         <div>
-                            <strong style="display:block; font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-light); margin-bottom:0.25rem;">
-                                <?= e(t('Fax', 'Φαξ')) ?>
-                            </strong>
-                            <span style="font-size:1rem; color:var(--text-main);">
-                                <?= COMPANY_FAX ?>
-                            </span>
+                            <strong class="contact-detail-label"><?= e(t('Fax', 'Φαξ')) ?></strong>
+                            <span class="contact-detail-value"><?= COMPANY_FAX ?></span>
                         </div>
                     </div>
 
-                    <!-- Email -->
-                    <div style="display:flex; gap:1rem; align-items:flex-start;">
-                        <div style="width:44px; height:44px; border-radius:var(--radius-sm); background:var(--bg-cream-soft); display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--border-subtle);">
+                    <div class="contact-detail-row">
+                        <div class="contact-icon-box">
                             <img src="<?= asset('/assets/icons/mail.svg') ?>" width="20" height="20" alt="" aria-hidden="true">
                         </div>
                         <div>
-                            <strong style="display:block; font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-light); margin-bottom:0.25rem;">
-                                <?= e(t('Email Address', 'Ηλεκτρονικό Ταχυδρομείο')) ?>
-                            </strong>
-                            <a href="mailto:<?= COMPANY_EMAIL ?>" style="font-size:1rem; font-weight:600; color:var(--text-main);">
+                            <strong class="contact-detail-label"><?= e(t('Email Address', 'Ηλεκτρονικό Ταχυδρομείο')) ?></strong>
+                            <a href="mailto:<?= COMPANY_EMAIL ?>" class="contact-detail-value">
                                 <?= COMPANY_EMAIL ?>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Registration & Visit Note -->
-                <div style="background:var(--bg-cream-soft); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1.5rem;">
-                    <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; font-weight:700; color:var(--text-main); margin-bottom:0.5rem;">
+                <div class="contact-visit-card">
+                    <div class="contact-visit-head">
                         <img src="<?= asset('/assets/icons/clock.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                         <span><?= e(t('Visits & Collections', 'Επισκέψεις & Παραλαβές')) ?></span>
                     </div>
-                    <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem;">
+                    <p class="contact-visit-copy">
                         <?= e(t(
                             'Please call or email in advance before visiting our facility in Meneou to confirm office hours and directions.',
                             'Παρακαλούμε επικοινωνήστε τηλεφωνικά ή μέσω email πριν επισκεφθείτε τις εγκαταστάσεις μας στο Μενεού για επιβεβαίωση ωρών και οδηγιών πρόσβασης.'
                         )) ?>
                     </p>
-                    <div style="font-size:0.8125rem; color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:0.75rem;">
+                    <div class="contact-reg-note">
                         <?= e(t('Company Registration:', 'Αριθμός Εγγραφής:')) ?> <strong><?= COMPANY_REG_NO ?></strong>
                         <?= e(t('(Cyprus Registrar of Companies)', '(Έφορος Εταιρειών Κύπρου)')) ?>
+                    </div>
+                </div>
+
+                <div class="contact-visit-card">
+                    <div class="contact-visit-head">
+                        <img src="<?= asset('/assets/icons/file-text.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
+                        <span><?= e(t('Need Wholesale Terms or PDFs?', 'Χρειάζεστε Όρους Χονδρικής ή PDF;')) ?></span>
+                    </div>
+                    <p class="contact-visit-copy">
+                        <?= e(t(
+                            'For multi-case foodservice orders, catering buckets, or distributor supply, use our dedicated Wholesale Enquiry form.',
+                            'Για εμπορικές παραγγελίες εστίασης, κουβάδες ή διανομή, χρησιμοποιήστε την ειδική φόρμα Αιτήματος Χονδρικής.'
+                        )) ?>
+                    </p>
+                    <div class="cta-row">
+                        <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-secondary btn-sm">
+                            <?= e(t('Open Wholesale Form', 'Φόρμα Χονδρικής')) ?> →
+                        </a>
+                        <a href="<?= url('/products.php#catalogues') ?>" class="text-link-action">
+                            <?= e(t('Catalogue PDFs', 'Κατάλογοι PDF')) ?>
+                        </a>
                     </div>
                 </div>
             </div>
 
             <!-- Right: Interactive Contact Form -->
-            <div id="contactForm" style="background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:clamp(1.75rem, 4vw, 2.5rem); box-shadow:var(--shadow-md);">
-                <h2 style="font-family:var(--font-heading); font-size:1.5rem; font-weight:700; margin-bottom:0.5rem;">
-                    <?= e(t('Send Us a Message', 'Στείλτε μας Μήνυμα')) ?>
-                </h2>
-                <p style="color:var(--text-muted); font-size:0.9375rem; margin-bottom:1.5rem;">
-                    <?= e(t('Fill out the form below and our office will reply as soon as possible.', 'Συμπληρώστε τη φόρμα και το γραφείο μας θα σας απαντήσει το συντομότερο δυνατό.')) ?>
-                </p>
+            <div id="contactForm" class="form-card">
+                <div class="form-card-header">
+                    <h2 class="form-card-title"><?= e(t('Send Us a Message', 'Στείλτε μας Μήνυμα')) ?></h2>
+                    <p class="form-card-subtitle">
+                        <?= e(t('Fill out the form below and our office will reply as soon as possible.', 'Συμπληρώστε τη φόρμα και το γραφείο μας θα σας απαντήσει το συντομότερο δυνατό.')) ?>
+                    </p>
+                </div>
 
-                <!-- Flash Alert Messages -->
-                <?php if ($flashSuccess): ?>
+                <?php if ($flashSubmission): ?>
+                    <?php require __DIR__ . '/../includes/submission-confirmation.php'; ?>
+                <?php elseif ($flashSuccess): ?>
                     <div class="alert alert-success" role="status" aria-live="polite">
-                        <img src="<?= asset('/assets/icons/check.svg') ?>" width="20" height="20" alt="" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+                        <img src="<?= asset('/assets/icons/check.svg') ?>" width="20" height="20" alt="" aria-hidden="true" class="icon-inline">
                         <div><?= e($flashSuccess) ?></div>
                     </div>
                 <?php endif; ?>
@@ -167,12 +178,18 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 <?php endif; ?>
 
-                <form action="<?= url('/handlers/contact-submit.php') ?>" method="POST" class="js-disable-on-submit" novalidate>
+                <form id="contactFormElement"
+                      action="<?= url('/handlers/contact-submit.php') ?>"
+                      method="POST"
+                      class="js-disable-on-submit<?= $flashSubmission ? ' form-after-confirmation' : '' ?>"
+                      data-err-required="<?= e(t('Please complete this required field.', 'Παρακαλούμε συμπληρώστε αυτό το υποχρεωτικό πεδίο.')) ?>"
+                      data-err-email="<?= e(t('Please enter a valid email address.', 'Παρακαλούμε εισάγετε έγκυρη διεύθυνση email.')) ?>"
+                      novalidate>
                     <?= csrf_field() ?>
                     <input type="hidden" name="form_type" value="contact">
 
                     <!-- Honeypot Anti-Spam Field -->
-                    <div style="display:none;" aria-hidden="true">
+                    <div class="is-hidden" aria-hidden="true">
                         <label for="website_hp_contact"><?= e(t('Leave this field blank', 'Αφήστε αυτό το πεδίο κενό')) ?></label>
                         <input type="text" id="website_hp_contact" name="website_hp" tabindex="-1" autocomplete="off">
                     </div>
@@ -265,18 +282,26 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem;" data-submitting-label="<?= e(t('Sending...', 'Αποστολή...')) ?>">
-                        <?= e(t('Send Message', 'Αποστολή Μηνύματος')) ?> →
+                    <button type="submit" class="btn btn-primary btn-block btn-lg btn-submit-animated" data-submitting-label="<?= e(t('Sending Message...', 'Αποστολή Μηνύματος...')) ?>">
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-label"><?= e(t('Send Message', 'Αποστολή Μηνύματος')) ?> →</span>
                     </button>
 
-                    <p class="form-help" style="margin-top:0.85rem; text-align:center;">
+                    <p class="form-help">
                         <?= e(t('By submitting this form, you agree that we may process your details to answer your enquiry as described in our', 'Με την υποβολή της φόρμας συμφωνείτε στην επεξεργασία των στοιχείων σας για την απάντηση του αιτήματός σας σύμφωνα με την')) ?>
-                        <a href="<?= url('/privacy.php') ?>" style="text-decoration:underline; color:var(--color-crimson);"><?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?></a>.
+                        <a href="<?= url('/privacy.php') ?>"><?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?></a>.
                     </p>
                 </form>
             </div>
         </div>
     </div>
 </section>
+
+<script type="application/ld+json">
+<?= render_breadcrumb_schema([
+    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php'],
+    ['name' => t('Contact', 'Επικοινωνία'), 'url' => '/contact.php'],
+]) ?>
+</script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

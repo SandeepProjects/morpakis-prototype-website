@@ -45,10 +45,9 @@ $_searchBlob = normalize_search_text(implode(' ', [
 // Support server-rendered category filtering when ?category= is passed
 $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' && $_cardCat !== $requestedCategory;
 ?>
-<article class="product-card product-card-item"
+<article class="product-card product-card-item<?= $_isHiddenInitially ? ' is-hidden' : '' ?>"
          data-category="<?= e($_cardCat) ?>"
-         data-search="<?= e($_searchBlob) ?>"
-         <?= $_isHiddenInitially ? 'style="display:none;"' : '' ?>>
+         data-search="<?= e($_searchBlob) ?>">
 
     <div class="product-thumb-wrap">
         <a href="<?= url('/product.php?slug=' . urlencode($_cardSlug)) ?>"
@@ -58,14 +57,15 @@ $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' 
                 <img src="<?= asset($_cardImageFallback) ?>"
                      alt="<?= e($_cardName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
                      loading="lazy"
-                     width="240"
-                     height="240">
+                     decoding="async"
+                     width="200"
+                     height="200">
             </picture>
         </a>
         <?php if (!empty($product['featured'])): ?>
-            <span class="badge badge-gold" style="position:absolute; top:12px; left:12px;">
+            <span class="badge badge-gold product-featured-badge">
                 <img src="<?= asset('/assets/icons/star.svg') ?>" width="12" height="12" alt="" aria-hidden="true">
-                <?= e(t('Featured', 'Επιλογή')) ?>
+                <?= e(t('Signature', 'Επιλογή')) ?>
             </span>
         <?php endif; ?>
     </div>
@@ -98,13 +98,13 @@ $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' 
         <?php endif; ?>
 
         <div class="product-card-footer">
-            <span style="font-size:0.75rem; color:var(--text-light); font-weight:600;">
+            <span class="product-size-count">
                 <?= e(count($_cardPackSizes) === 1
                     ? t('1 pack size', '1 συσκευασία')
                     : t(count($_cardPackSizes) . ' pack sizes', count($_cardPackSizes) . ' συσκευασίες')) ?>
             </span>
             <a href="<?= url('/product.php?slug=' . urlencode($_cardSlug)) ?>" class="btn btn-secondary btn-sm">
-                <?= e(t('View Details', 'Λεπτομέρειες')) ?> →
+                <?= e(t('View Specs', 'Λεπτομέρειες')) ?> →
             </a>
         </div>
     </div>

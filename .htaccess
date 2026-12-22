@@ -1,19 +1,23 @@
 # Hostinger Apache / LiteSpeed Configuration for Morphakis Cypriot Foods
 # Routes all web traffic transparently to the /public directory
 
+Options -Indexes
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Prevent direct web access to sensitive internal directories and root files
-    RewriteRule ^(\.git|data|includes|storage|assets/masters) - [F,L]
-    RewriteRule ^(README\.md|router\.php|\.gitignore)$ - [F,L]
+    # Prevent direct web access to dotfiles (except .well-known), internal directories, and sensitive files
+    RewriteRule ^\.(?!well-known/) - [F,L]
+    RewriteRule ^(\.git|data|includes|storage|assets/masters|\.agents|workspace_controls)(/|$) - [F,NC,L]
+    RewriteRule ^(README\.md|router\.php|config\.local\.php|composer\.(json|lock))$ - [F,NC,L]
+    RewriteRule \.(log|sql|bak|zip|tar|gz)$ - [F,NC,L]
 
-    # Allow direct access to form handler
+    # Allow direct access only to the active form submission handler
     RewriteCond %{REQUEST_URI} ^/handlers/contact-submit\.php$
     RewriteRule ^ - [L]
 
     # Block any other files in /handlers
-    RewriteRule ^handlers/ - [F,L]
+    RewriteRule ^handlers/ - [F,NC,L]
 
     # If the request is already pointing to /public/, do nothing
     RewriteCond %{REQUEST_URI} ^/public/
@@ -29,9 +33,35 @@
     RewriteRule ^(.*)$ public/$1 [L,QSA]
 </IfModule>
 
-# Security headers
+# Security headers (applied to redirects and error responses as well via always)
 <IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+    <FilesMatch "\.(css|js|webp|png|jpg|jpeg|svg|ico|woff2|pdf)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# Text Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# Browser Asset Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 week"
 </IfModule>

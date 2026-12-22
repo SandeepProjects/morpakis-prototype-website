@@ -17,7 +17,10 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                 <!-- Brand & Heritage Column -->
                 <div class="footer-brand">
                     <a href="<?= url('/index.php') ?>" aria-label="<?= e(t('Morphakis — Home', 'Μορφάκης — Αρχική')) ?>">
-                        <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="180" height="60">
+                        <picture>
+                            <source srcset="<?= asset('/assets/brand/logo-nav.webp') ?>" type="image/webp">
+                            <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="100" height="44" loading="lazy" decoding="async">
+                        </picture>
                     </a>
                     <p>
                         <?= e(t(
@@ -25,7 +28,7 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                             'Παρασκευάζουμε παραδοσιακά κυπριακά τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού από το 1957. Οικογενειακή παραγωγή στο Μενεού Λάρνακας.'
                         )) ?>
                     </p>
-                    <div style="font-size:0.8125rem; color:#b5ac9b; line-height:1.5;">
+                    <div class="footer-legal-meta">
                         <strong><?= e($footerLegalName) ?></strong><br>
                         <?= e(t('Registration No:', 'Αρ. Εγγραφής:')) ?> <?= COMPANY_REG_NO ?> (<?= e(t('Inc. ' . COMPANY_INCORPORATED_DATE_EN, 'Σύσταση ' . COMPANY_INCORPORATED_DATE_EL)) ?>)
                     </div>
@@ -50,7 +53,7 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                         <a href="<?= url('/products.php?category=sauces') ?>">
                             <?= e(t('Sauces & Condiments', 'Σάλτσες & Καρυκεύματα')) ?> (<?= $footerCounts['sauces'] ?>)
                         </a>
-                        <a href="<?= url('/products.php') ?>" style="font-weight:600; color:var(--color-gold);">
+                        <a href="<?= url('/products.php') ?>" class="footer-highlight-link">
                             <?= e(t('View Full Catalogue (' . $footerCounts['all'] . ')', 'Πλήρης Κατάλογος (' . $footerCounts['all'] . ')')) ?> →
                         </a>
                         <a href="<?= url('/products.php#catalogues') ?>">
@@ -86,29 +89,29 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                     <h2 class="footer-col-title"><?= e(t('Contact Us', 'Επικοινωνία')) ?></h2>
                     <ul class="footer-contact-list">
                         <li>
-                            <img src="<?= asset('/assets/icons/location.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true" style="margin-top:2px;">
+                            <img src="<?= asset('/assets/icons/location.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
                             <span><?= e(t(COMPANY_ADDRESS_EN, COMPANY_ADDRESS_EL)) ?></span>
                         </li>
                         <li>
-                            <img src="<?= asset('/assets/icons/phone.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true" style="margin-top:2px;">
-                            <a href="tel:<?= str_replace(' ', '', COMPANY_PHONE) ?>" style="color:#dfd7c8;">
+                            <img src="<?= asset('/assets/icons/phone.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
+                            <a href="tel:<?= str_replace(' ', '', COMPANY_PHONE) ?>">
                                 <?= COMPANY_PHONE ?>
                             </a>
                         </li>
                         <li>
-                            <img src="<?= asset('/assets/icons/fax.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true" style="margin-top:2px;">
+                            <img src="<?= asset('/assets/icons/fax.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
                             <span><?= e(t('Fax:', 'Φαξ:')) ?> <?= COMPANY_FAX ?></span>
                         </li>
                         <li>
-                            <img src="<?= asset('/assets/icons/mail.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true" style="margin-top:2px;">
-                            <a href="mailto:<?= COMPANY_EMAIL ?>" style="color:#dfd7c8;">
+                            <img src="<?= asset('/assets/icons/mail.svg') ?>" class="icon-light" width="18" height="18" alt="" aria-hidden="true">
+                            <a href="mailto:<?= COMPANY_EMAIL ?>">
                                 <?= COMPANY_EMAIL ?>
                             </a>
                         </li>
                     </ul>
 
-                    <div style="margin-top:1.25rem;">
-                        <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-secondary btn-sm" style="width:100%; border-color:rgba(255,255,255,0.25); background:rgba(255,255,255,0.08); color:#ffffff;">
+                    <div class="footer-cta-wrap">
+                        <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-ghost-dark btn-sm btn-block">
                             <?= e(t('Request Trade Information', 'Ζήτηση Εμπορικής Προσφοράς')) ?>
                         </a>
                     </div>
@@ -119,7 +122,7 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
             <div class="footer-bottom">
                 <div>
                     &copy; <?= date('Y') ?> <?= e($footerLegalName) ?>. <?= e(t('All rights reserved.', 'Με επιφύλαξη παντός δικαιώματος.')) ?>
-                    <span style="display:inline-block; margin-left:0.5rem; color:#b5ac9b;">
+                    <span class="footer-bottom-loc">
                         · <?= e(t('Meneou, Larnaca · Since 1957', 'Μενεού, Λάρνακα · Από το 1957')) ?>
                     </span>
                 </div>
@@ -132,31 +135,46 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
         </div>
     </footer>
 
-    <!-- Schema.org Organization Structured Data -->
+    <!-- Schema.org Organization & WebSite Structured Data -->
     <script type="application/ld+json">
     <?= json_encode([
         '@context' => 'https://schema.org',
-        '@type' => 'Organization',
-        'name' => SITE_NAME,
-        'legalName' => COMPANY_LEGAL_NAME_EN,
-        'foundingDate' => '1957',
-        'description' => 'Cypriot food manufacturer producing traditional pickles, olives, capers, jams, canned foods, sauces, and Cyprus table sweets.',
-        'url' => abs_url('/index.php'),
-        'logo' => abs_asset_clean('/assets/brand/logo-nav.png'),
-        'image' => abs_asset_clean('/assets/lifestyle/hero-olives-meze.webp'),
-        'telephone' => COMPANY_PHONE,
-        'faxNumber' => COMPANY_FAX,
-        'email' => COMPANY_EMAIL,
-        'address' => [
-            '@type' => 'PostalAddress',
-            'addressLocality' => 'Meneou, Larnaca',
-            'postalCode' => '7000',
-            'addressCountry' => 'CY',
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => abs_url('/index.php') . '#organization',
+                'name' => SITE_NAME,
+                'legalName' => COMPANY_LEGAL_NAME_EN,
+                'foundingDate' => '1957',
+                'description' => 'Cypriot food manufacturer producing traditional pickles, olives, capers, jams, canned foods, sauces, and Cyprus table sweets.',
+                'url' => abs_url('/index.php'),
+                'logo' => abs_asset_clean('/assets/brand/logo-nav.png'),
+                'image' => abs_asset_clean('/assets/lifestyle/cyprus-meze-table.webp'),
+                'telephone' => COMPANY_PHONE,
+                'faxNumber' => COMPANY_FAX,
+                'email' => COMPANY_EMAIL,
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => 'Meneou, Larnaca',
+                    'postalCode' => '7000',
+                    'addressCountry' => 'CY',
+                ],
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => abs_url('/index.php') . '#website',
+                'name' => SITE_NAME,
+                'url' => abs_url('/index.php'),
+                'inLanguage' => ['en', 'el'],
+                'publisher' => [
+                    '@id' => abs_url('/index.php') . '#organization',
+                ],
+            ],
         ],
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?>
     </script>
 
     <!-- Main JavaScript Application -->
-    <script src="<?= asset('/js/main.js') ?>" defer></script>
+    <script src="<?= asset('/js/main.min.js') ?>" defer></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 
 if (session_status() === PHP_SESSION_NONE) {
+    @ini_set('session.use_strict_mode', '1');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
@@ -52,9 +53,20 @@ define(
     || str_contains(SITE_BASE_URL, '127.0.0.1')
 );
 
+/**
+ * Safely extract scalar string input from superglobals (guards against ?param[]=array warnings)
+ */
+function input_str(array $source, string $key, string $default = ''): string
+{
+    if (!isset($source[$key]) || !is_string($source[$key])) {
+        return $default;
+    }
+    return trim($source[$key]);
+}
+
 // Determine Language (EN or EL)
 if (isset($_GET['lang'])) {
-    $requestedLang = strtolower(trim((string)$_GET['lang']));
+    $requestedLang = strtolower(input_str($_GET, 'lang'));
     if (in_array($requestedLang, ['en', 'el'], true)) {
         $_SESSION['lang'] = $requestedLang;
     }
@@ -64,11 +76,58 @@ $currentLang = $_SESSION['lang'] ?? 'en';
 define('CURRENT_LANG', $currentLang);
 
 /**
+ * Send baseline HTTP security headers cleanly before output (CLI-safe)
+ */
+function send_security_headers(): void
+{
+    if (PHP_SAPI === 'cli' || headers_sent()) {
+        return;
+    }
+    $isHttpsReq = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443)
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
+    header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
+    if ($isHttpsReq) {
+        header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    }
+}
+
+/**
  * Escape output safely
  */
 function e(?string $str): string
 {
     return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Render JSON-LD BreadcrumbList schema cleanly
+ */
+function render_breadcrumb_schema(array $items): string
+{
+    $list = [];
+    foreach (array_values($items) as $idx => $item) {
+        $entry = [
+            '@type' => 'ListItem',
+            'position' => $idx + 1,
+            'name' => $item['name'],
+        ];
+        if (!empty($item['url'])) {
+            $entry['item'] = abs_url($item['url']);
+        }
+        $list[] = $entry;
+    }
+
+    return json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => $list,
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?: '';
 }
 
 /**
@@ -134,6 +193,8 @@ function lang_switch_url(string $targetLang): string
     }
     if (isset($_GET['category']) && is_string($_GET['category'])) {
         $params['category'] = $_GET['category'];
+    } elseif (isset($_GET['cat']) && is_string($_GET['cat'])) {
+        $params['category'] = $_GET['cat'];
     }
     if (isset($_GET['product']) && is_string($_GET['product'])) {
         $params['product'] = $_GET['product'];

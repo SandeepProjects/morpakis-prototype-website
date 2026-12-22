@@ -1,24 +1,29 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+send_security_headers();
 
 $pageTitle = $pageTitle ?? (SITE_NAME . ' | ' . t(SITE_TAGLINE_EN, SITE_TAGLINE_EL));
 $pageDescription = $pageDescription ?? t(
     'Charalampos Morphakis Limited produces traditional Cypriot pickles, olives, capers, jams, sauces, canned foods, and table sweets in Meneou, Larnaca since 1957.',
     'Η Χαράλαμπος Μορφάκης Λίμιτεδ παρασκευάζει παραδοσιακά κυπριακά τουρσιά, ελιές, καππάρι, μαρμελάδες, σάλτσες, κονσέρβες και γλυκά του κουταλιού στο Μενεού Λάρνακας από το 1957.'
 );
-$pageOgImage = $pageOgImage ?? abs_asset_clean('/assets/lifestyle/hero-olives-meze.webp');
+$pageOgImage = $pageOgImage ?? abs_asset_clean('/assets/lifestyle/cyprus-meze-table.webp');
 
 if (!isset($canonicalUrl)) {
     $reqPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/index.php'), PHP_URL_PATH) ?: '/index.php';
     if ($reqPath === '/') {
         $reqPath = '/index.php';
     }
-    if (basename($reqPath) === 'product.php' && !empty($_GET['slug'])) {
-        $canonicalUrl = abs_url('/product.php?slug=' . urlencode((string)$_GET['slug']));
-    } else {
-        $canonicalUrl = abs_url($reqPath);
+    $canonParams = [];
+    $slugParam = input_str($_GET, 'slug');
+    if (basename($reqPath) === 'product.php' && $slugParam !== '') {
+        $canonParams['slug'] = $slugParam;
     }
+    if (CURRENT_LANG === 'el') {
+        $canonParams['lang'] = 'el';
+    }
+    $canonicalUrl = abs_url($reqPath) . (!empty($canonParams) ? ('?' . http_build_query($canonParams)) : '');
 }
 
 $pageRobots = $pageRobots ?? (IS_STAGING
@@ -28,6 +33,9 @@ $activeNav = $activeNav ?? 'home';
 
 $enHref = abs_url(lang_switch_url('en'));
 $elHref = abs_url(lang_switch_url('el'));
+$primaryFontFile = CURRENT_LANG === 'el'
+    ? '/assets/fonts/manrope-400-normal-greek-1.woff2'
+    : '/assets/fonts/manrope-400-normal-latin-3.woff2';
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(CURRENT_LANG) ?>">
@@ -37,14 +45,18 @@ $elHref = abs_url(lang_switch_url('el'));
     <title><?= e($pageTitle) ?></title>
     <meta name="description" content="<?= e($pageDescription) ?>">
     <meta name="robots" content="<?= e($pageRobots) ?>">
+    <?php if ($canonicalUrl !== ''): ?>
     <link rel="canonical" href="<?= e($canonicalUrl) ?>">
     <link rel="alternate" hreflang="en" href="<?= e($enHref) ?>">
     <link rel="alternate" hreflang="el" href="<?= e($elHref) ?>">
     <link rel="alternate" hreflang="x-default" href="<?= e($enHref) ?>">
+    <?php endif; ?>
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
+    <?php if ($canonicalUrl !== ''): ?>
     <meta property="og:url" content="<?= e($canonicalUrl) ?>">
+    <?php endif; ?>
     <meta property="og:title" content="<?= e($pageTitle) ?>">
     <meta property="og:description" content="<?= e($pageDescription) ?>">
     <meta property="og:image" content="<?= e($pageOgImage) ?>">
@@ -62,15 +74,22 @@ $elHref = abs_url(lang_switch_url('el'));
     <link rel="icon" type="image/png" sizes="16x16" href="<?= asset('/assets/brand/favicon-16x16.png') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('/assets/brand/apple-touch-icon.png') ?>">
 
-    <!-- Typography (Full Latin + Greek Support) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap">
+    <!-- Resource Hints: Self-Hosted Primary Font & Hero LCP Image -->
+    <link rel="preload" href="<?= asset($primaryFontFile) ?>" as="font" type="font/woff2" crossorigin>
+    <?php if (!empty($pagePreloadHero)): ?>
+    <link rel="preload"
+          as="image"
+          href="<?= asset('/assets/lifestyle/cyprus-heritage-1960-800w.webp') ?>"
+          imagesrcset="<?= asset('/assets/lifestyle/cyprus-heritage-1960-800w.webp') ?> 900w, <?= asset('/assets/lifestyle/cyprus-heritage-1960.webp') ?> 1376w"
+          imagesizes="100vw"
+          fetchpriority="high">
+    <?php endif; ?>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="<?= asset('/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset('/css/style.min.css') ?>">
 </head>
 <body>
+    <div id="navProgressBar" class="nav-progress-bar" aria-hidden="true"></div>
     <!-- Skip to Content Accessibility Link -->
     <a href="#mainContent" class="skip-link">
         <?= e(t('Skip to main content', 'Μετάβαση στο κύριο περιεχόμενο')) ?>
@@ -101,7 +120,10 @@ $elHref = abs_url(lang_switch_url('el'));
         <div class="container header-container">
             <!-- Brand Logo -->
             <a href="<?= url('/index.php') ?>" class="brand-logo" aria-label="<?= e(t('Morphakis — Home', 'Μορφάκης — Αρχική')) ?>">
-                <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="180" height="60">
+                <picture>
+                    <source srcset="<?= asset('/assets/brand/logo-nav.webp') ?>" type="image/webp">
+                    <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="100" height="44" decoding="sync">
+                </picture>
             </a>
 
             <!-- Desktop Navigation -->
@@ -131,13 +153,12 @@ $elHref = abs_url(lang_switch_url('el'));
 
             <!-- Actions: Language Toggle & CTA -->
             <div class="header-actions">
-                <!-- Language Switcher (crawlable & works without JS) -->
                 <div class="lang-switcher" role="group" aria-label="<?= e(t('Language Switcher', 'Επιλογή Γλώσσας')) ?>">
                     <a href="<?= e(lang_switch_url('en')) ?>"
                        class="lang-btn <?= CURRENT_LANG === 'en' ? 'active' : '' ?>"
                        lang="en"
                        hreflang="en"
-                       aria-label="English"
+                       aria-label="EN (English)"
                        <?= CURRENT_LANG === 'en' ? 'aria-current="true"' : '' ?>>
                         EN
                     </a>
@@ -145,7 +166,7 @@ $elHref = abs_url(lang_switch_url('el'));
                        class="lang-btn <?= CURRENT_LANG === 'el' ? 'active' : '' ?>"
                        lang="el"
                        hreflang="el"
-                       aria-label="Ελληνικά"
+                       aria-label="ΕΛ (Ελληνικά)"
                        <?= CURRENT_LANG === 'el' ? 'aria-current="true"' : '' ?>>
                         ΕΛ
                     </a>
@@ -155,14 +176,13 @@ $elHref = abs_url(lang_switch_url('el'));
                     <?= e(t('Trade Enquiry', 'Εμπορικό Αίτημα')) ?>
                 </a>
 
-                <!-- Mobile Hamburger Toggle -->
                 <button type="button"
                         class="mobile-nav-toggle"
                         id="mobileNavToggle"
                         aria-label="<?= e(t('Open Navigation Menu', 'Άνοιγμα Μενού Πλοήγησης')) ?>"
                         aria-expanded="false"
                         aria-controls="mobileDrawer">
-                    <img src="<?= asset('/assets/icons/menu.svg') ?>" width="26" height="26" alt="" aria-hidden="true">
+                    <img src="<?= asset('/assets/icons/menu.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
                 </button>
             </div>
         </div>
@@ -174,19 +194,24 @@ $elHref = abs_url(lang_switch_url('el'));
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer"
          id="mobileDrawer"
+         hidden
+         inert
          aria-hidden="true"
          role="dialog"
          aria-modal="true"
          aria-label="<?= e(t('Mobile Navigation Menu', 'Μενού Κινητού')) ?>">
         <div class="drawer-header">
             <a href="<?= url('/index.php') ?>" class="brand-logo" aria-label="<?= e(t('Morphakis — Home', 'Μορφάκης — Αρχική')) ?>">
-                <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="140" height="46">
+                <picture>
+                    <source srcset="<?= asset('/assets/brand/logo-nav.webp') ?>" type="image/webp">
+                    <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="100" height="44" decoding="async">
+                </picture>
             </a>
             <button type="button"
                     id="drawerCloseBtn"
-                    aria-label="<?= e(t('Close Menu', 'Κλείσιμο Μενού')) ?>"
-                    style="background:none; border:none; cursor:pointer; padding:0.5rem; min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;">
-                <img src="<?= asset('/assets/icons/close.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
+                    class="drawer-close-btn"
+                    aria-label="<?= e(t('Close Menu', 'Κλείσιμο Μενού')) ?>">
+                <img src="<?= asset('/assets/icons/close.svg') ?>" width="22" height="22" alt="" aria-hidden="true">
             </button>
         </div>
         <nav class="drawer-nav" aria-label="<?= e(t('Mobile Navigation', 'Πλοήγηση Κινητού')) ?>">
@@ -213,16 +238,16 @@ $elHref = abs_url(lang_switch_url('el'));
             </a>
         </nav>
 
-        <div style="margin-top:auto; padding-top:2rem; border-top:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:0.75rem;">
-            <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-primary" style="width:100%;">
+        <div class="drawer-footer">
+            <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-primary btn-block">
                 <?= e(t('Wholesale Enquiry', 'Αίτημα Χονδρικής')) ?>
             </a>
-            <div style="font-size:0.875rem; color:var(--text-muted); text-align:center; display:flex; flex-direction:column; gap:0.35rem; align-items:center;">
-                <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+            <div class="drawer-contact-meta">
+                <span>
                     <img src="<?= asset('/assets/icons/phone.svg') ?>" width="14" height="14" alt="" aria-hidden="true">
                     <?= COMPANY_PHONE ?>
                 </span>
-                <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                <span>
                     <img src="<?= asset('/assets/icons/mail.svg') ?>" width="14" height="14" alt="" aria-hidden="true">
                     <?= COMPANY_EMAIL ?>
                 </span>

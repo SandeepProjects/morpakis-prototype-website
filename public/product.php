@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/config.php';
 
-$slug = trim((string)($_GET['slug'] ?? ''));
+$slug = input_str($_GET, 'slug');
 $product = find_product_by_slug($slug);
 
 if (!$product) {
@@ -18,28 +18,37 @@ if (!$product) {
         'Το προϊόν που αναζητήσατε δεν βρέθηκε στον κατάλογο της Μορφάκης.'
     );
     $pageRobots = 'noindex, nofollow';
+    $canonicalUrl = '';
     $activeNav = 'products';
     require_once __DIR__ . '/../includes/header.php';
+    $counts = get_category_counts();
     ?>
-    <div class="section section-cream" style="min-height:50vh; display:flex; align-items:center;">
-        <div class="container" style="text-align:center;">
-            <div style="width:64px; height:64px; margin:0 auto 1rem; border-radius:50%; background:var(--surface-card); border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:center;">
+    <section class="section section-cream not-found-section">
+        <div class="container">
+            <div class="not-found-icon">
                 <img src="<?= asset('/assets/icons/search.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
             </div>
-            <h1 style="font-family:var(--font-heading); font-size:2rem; font-weight:700; margin-bottom:1rem;">
+            <h1 class="not-found-title">
                 <?= e(t('Product Not Found', 'Το προϊόν δεν βρέθηκε')) ?>
             </h1>
-            <p style="color:var(--text-muted); max-width:500px; margin:0 auto 2rem; line-height:1.6;">
+            <p class="not-found-desc">
                 <?= e(t(
-                    'The product you requested could not be located in our catalogue. Please browse all ' . count(get_products()) . ' Morphakis products below.',
-                    'Το προϊόν που αναζητήσατε δεν εντοπίστηκε στον κατάλογο. Μπορείτε να δείτε και τα ' . count(get_products()) . ' προϊόντα μας παρακάτω.'
+                    'We could not find a matching item in our ' . $counts['all'] . '-product catalogue. Choose a category below or view the full range.',
+                    'Δεν εντοπίστηκε αντίστοιχο προϊόν στον κατάλογο των ' . $counts['all'] . ' κωδικών μας. Επιλέξτε κατηγορία ή δείτε ολόκληρη τη συλλογή.'
                 )) ?>
             </p>
             <a href="<?= url('/products.php') ?>" class="btn btn-primary">
-                <?= e(t('View All Products', 'Όλα τα Προϊόντα')) ?> →
+                <?= e(t('Browse All ' . $counts['all'] . ' Products', 'Όλα τα Προϊόντα (' . $counts['all'] . ')')) ?> →
             </a>
+            <div class="recovery-chips">
+                <a href="<?= url('/products.php?category=pickles') ?>" class="size-tag size-tag--link"><?= e(t('Pickled Products (' . $counts['pickles'] . ')', 'Τουρσιά & Ελιές (' . $counts['pickles'] . ')')) ?></a>
+                <a href="<?= url('/products.php?category=jams') ?>" class="size-tag size-tag--link"><?= e(t('Jams & Marmalades (' . $counts['jams'] . ')', 'Μαρμελάδες (' . $counts['jams'] . ')')) ?></a>
+                <a href="<?= url('/products.php?category=sweets') ?>" class="size-tag size-tag--link"><?= e(t('Table Sweets (' . $counts['sweets'] . ')', 'Γλυκά Κουταλιού (' . $counts['sweets'] . ')')) ?></a>
+                <a href="<?= url('/products.php?category=canned') ?>" class="size-tag size-tag--link"><?= e(t('Canned Foods (' . $counts['canned'] . ')', 'Κονσέρβες (' . $counts['canned'] . ')')) ?></a>
+                <a href="<?= url('/products.php?category=sauces') ?>" class="size-tag size-tag--link"><?= e(t('Sauces (' . $counts['sauces'] . ')', 'Σάλτσες (' . $counts['sauces'] . ')')) ?></a>
+            </div>
         </div>
-    </div>
+    </section>
     <?php
     require_once __DIR__ . '/../includes/footer.php';
     exit;
@@ -91,7 +100,7 @@ foreach (get_catalogue_pdfs() as $pdf) {
 $pageTitle = $pName . ' | ' . SITE_NAME;
 $pageDescription = $pShortDesc ?: ($pName . ' — ' . COMPANY_LEGAL_NAME_EN . ', Meneou, Larnaca.');
 $pageOgImage = abs_asset_clean($pImageFallback);
-$canonicalUrl = abs_url('/product.php?slug=' . urlencode($pSlug));
+$canonicalUrl = abs_url('/product.php?slug=' . urlencode($pSlug) . (CURRENT_LANG === 'el' ? '&lang=el' : ''));
 $activeNav = 'products';
 
 require_once __DIR__ . '/../includes/header.php';
@@ -107,17 +116,17 @@ $relatedProducts = array_slice($relatedProducts, 0, 3);
 $formattedSizes = array_map('format_pack_size', $pPackSizes);
 ?>
 
-<!-- Breadcrumbs Navigation -->
-<div style="background:var(--bg-cream-soft); padding:1rem 0; border-bottom:1px solid var(--border-subtle);">
+<!-- Breadcrumbs -->
+<div class="breadcrumb-bar">
     <div class="container">
-        <nav aria-label="<?= e(t('Breadcrumb', 'Διαδρομή')) ?>" style="font-size:0.875rem; color:var(--text-light);">
-            <a href="<?= url('/index.php') ?>" style="color:var(--text-muted);"><?= e(t('Home', 'Αρχική')) ?></a>
-            <span style="margin: 0 0.5rem;">/</span>
-            <a href="<?= url('/products.php') ?>" style="color:var(--text-muted);"><?= e(t('Products', 'Προϊόντα')) ?></a>
-            <span style="margin: 0 0.5rem;">/</span>
-            <a href="<?= url('/products.php?category=' . urlencode($pCat)) ?>" style="color:var(--text-muted);"><?= e($catLabel) ?></a>
-            <span style="margin: 0 0.5rem;">/</span>
-            <span style="color:var(--text-main); font-weight:600;"><?= e($pName) ?></span>
+        <nav aria-label="<?= e(t('Breadcrumb', 'Διαδρομή')) ?>" class="breadcrumbs breadcrumbs--flush">
+            <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
+            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+            <a href="<?= url('/products.php') ?>"><?= e(t('Products', 'Προϊόντα')) ?></a>
+            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+            <a href="<?= url('/products.php?category=' . urlencode($pCat)) ?>"><?= e($catLabel) ?></a>
+            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+            <span class="breadcrumbs-current"><?= e($pName) ?></span>
         </nav>
     </div>
 </div>
@@ -126,7 +135,7 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 <section class="section section-white">
     <div class="container">
         <div class="product-detail-grid">
-            <!-- Left: Product Visual & Catalogue Download -->
+            <!-- Left: Product Visual & Official Catalogue PDF Download -->
             <div>
                 <div class="product-gallery">
                     <picture>
@@ -134,72 +143,65 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                         <img src="<?= asset($pImageFallback) ?>"
                              alt="<?= e($pName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
                              width="400"
-                             height="400">
+                             height="400"
+                             fetchpriority="high"
+                             decoding="sync">
                     </picture>
                 </div>
 
-                <!-- Customer-Useful Product & Catalogue Box -->
-                <div style="margin-top:1.5rem; background:var(--bg-cream-soft); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1.25rem;">
-                    <div style="font-size:0.8125rem; font-weight:700; color:var(--color-crimson); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem;">
-                        <?= e(t('Product Information', 'Πληροφορίες Προϊόντος')) ?>
-                    </div>
-                    <div style="font-size:0.9375rem; color:var(--text-muted); line-height:1.6;">
-                        <strong><?= e(t('Producer:', 'Παραγωγός:')) ?></strong> <?= e(t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL)) ?><br>
-                        <strong><?= e(t('Location:', 'Έδρα:')) ?></strong> <?= e(t(COMPANY_ADDRESS_EN, COMPANY_ADDRESS_EL)) ?><br>
-                        <strong><?= e(t('Category:', 'Κατηγορία:')) ?></strong> <?= e($catLabel) ?>
-                    </div>
-                    <?php if ($matchingPdf): ?>
-                        <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
-                            <a href="<?= url($matchingPdf['file']) ?>" download class="btn btn-secondary btn-sm" style="width:100%;">
-                                <img src="<?= asset('/assets/icons/download.svg') ?>" width="15" height="15" alt="" aria-hidden="true">
-                                <?= e(t('Download ' . $catLabel . ' Catalogue (PDF)', 'Λήψη Καταλόγου «' . $catLabel . '» (PDF)')) ?>
-                            </a>
+                <?php if ($matchingPdf): ?>
+                    <div class="product-catalogue-card">
+                        <div class="product-catalogue-eyebrow">
+                            <?= e(t('Official Range Literature', 'Επίσημος Κατάλογος Σειράς')) ?>
                         </div>
-                    <?php endif; ?>
-                </div>
+                        <div class="product-catalogue-meta">
+                            <?= e(t($matchingPdf['title_en'], $matchingPdf['title_el'])) ?> · PDF (<?= e($matchingPdf['size_mb']) ?>)
+                        </div>
+                        <a href="<?= url($matchingPdf['file']) ?>" download class="btn btn-secondary btn-sm btn-block">
+                            <img src="<?= asset('/assets/icons/download.svg') ?>" width="15" height="15" alt="" aria-hidden="true">
+                            <?= e(t('Download ' . $catLabel . ' PDF', 'Λήψη Καταλόγου PDF')) ?>
+                        </a>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <!-- Right: Product Info & Pack Sizes -->
             <div class="product-info-panel">
                 <div>
-                    <span class="badge badge-crimson" style="margin-bottom:0.75rem;">
-                        <?= e($catLabel) ?>
-                    </span>
+                    <span class="badge badge-crimson"><?= e($catLabel) ?></span>
                     <h1><?= e($pName) ?></h1>
                     <?php if (!empty($pAltName)): ?>
                         <div class="product-detail-greek"><?= e($pAltName) ?></div>
                     <?php endif; ?>
                 </div>
 
-                <!-- Pack Sizes -->
                 <?php if (!empty($formattedSizes)): ?>
                     <div>
-                        <div style="font-size:0.875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-main); margin-bottom:0.5rem;">
-                            <?= e(t('Available Pack Sizes', 'Διαθέσιμες Συσκευασίες')) ?>
+                        <div class="pack-sizes-label">
+                            <?= e(t('Catalogue Pack Sizes', 'Διαθέσιμες Συσκευασίες Καταλόγου')) ?>
                         </div>
-                        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                        <ul class="pack-sizes-list">
                             <?php foreach ($formattedSizes as $size): ?>
-                                <span style="display:inline-flex; align-items:center; gap:0.4rem; background:#ffffff; border:2px solid var(--border-strong); border-radius:var(--radius-sm); padding:0.4rem 0.85rem; font-family:var(--font-heading); font-weight:700; font-size:0.9375rem; color:var(--text-main);">
-                                    <img src="<?= asset('/assets/icons/package.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                                    <?= e($size) ?>
-                                </span>
+                                <li class="pack-size-chip">
+                                    <img src="<?= asset('/assets/icons/package.svg') ?>" width="15" height="15" alt="" aria-hidden="true">
+                                    <span><?= e($size) ?></span>
+                                </li>
                             <?php endforeach; ?>
-                        </div>
+                        </ul>
                     </div>
                 <?php endif; ?>
 
-                <!-- Product Specifications Grid -->
                 <div class="product-spec-box">
                     <div class="spec-item">
-                        <strong><?= e(t('Producer', 'Παραγωγός')) ?></strong>
-                        <span><?= e(t('Meneou, Cyprus', 'Μενεού, Κύπρος')) ?></span>
+                        <strong><?= e(t('Manufacturer', 'Παραγωγός')) ?></strong>
+                        <span><?= e(t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL)) ?></span>
                     </div>
                     <div class="spec-item">
-                        <strong><?= e(t('Established', 'Ίδρυση')) ?></strong>
-                        <span>1957</span>
+                        <strong><?= e(t('Origin & Heritage', 'Προέλευση')) ?></strong>
+                        <span><?= e(t('Meneou, Larnaca · Est. 1957', 'Μενεού, Λάρνακα · Από 1957')) ?></span>
                     </div>
                     <div class="spec-item">
-                        <strong><?= e(t('Preparation', 'Συσκευασία')) ?></strong>
+                        <strong><?= e(t('Range Format', 'Μορφή Σειράς')) ?></strong>
                         <span><?= e($rangeNote) ?></span>
                     </div>
                     <div class="spec-item">
@@ -208,36 +210,31 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                     </div>
                 </div>
 
-                <!-- Detailed Description -->
                 <div>
-                    <h2 style="font-family:var(--font-heading); font-size:1.125rem; font-weight:700; margin-bottom:0.5rem;">
+                    <h2 class="product-desc-heading">
                         <?= e(t('Product Description', 'Περιγραφή Προϊόντος')) ?>
                     </h2>
-                    <div style="font-size:1rem; color:var(--text-muted); line-height:1.7;">
+                    <p class="editorial-copy">
                         <?= nl2br(e($pDesc)) ?>
-                    </div>
+                    </p>
                 </div>
 
-                <!-- Culinary Usage & Serving Advice -->
                 <?php if (!empty($pUsage)): ?>
-                    <div style="background:var(--color-gold-light); border:1px solid #f2e3bc; border-radius:var(--radius-md); padding:1.25rem;">
-                        <h2 style="font-family:var(--font-heading); font-size:1rem; font-weight:700; color:#734d00; margin-bottom:0.35rem; display:flex; align-items:center; gap:0.5rem;">
+                    <div class="serving-callout">
+                        <h2 class="serving-callout-title">
                             <img src="<?= asset('/assets/icons/utensils.svg') ?>" width="18" height="18" alt="" aria-hidden="true">
                             <?= e(t('Serving Suggestions', 'Προτάσεις Σερβιρίσματος')) ?>
                         </h2>
-                        <p style="font-size:0.9375rem; color:#4a4231; line-height:1.6; margin:0;">
-                            <?= e($pUsage) ?>
-                        </p>
+                        <p><?= e($pUsage) ?></p>
                     </div>
                 <?php endif; ?>
 
-                <!-- Trade & General Enquiry Actions -->
-                <div style="display:flex; flex-direction:column; gap:0.75rem; padding-top:1rem; border-top:1px solid var(--border-subtle);">
-                    <a href="<?= url('/wholesale.php?product=' . urlencode($pSlug) . '#rfq') ?>" class="btn btn-primary">
-                        <?= e(t('Enquire About Wholesale Supply', 'Αίτημα Χονδρικής για αυτό το Προϊόν')) ?>
+                <div class="product-actions-box">
+                    <a href="<?= url('/wholesale.php?product=' . urlencode($pSlug) . '#rfq') ?>" class="btn btn-primary btn-block">
+                        <?= e(t('Request Wholesale Supply & Specs', 'Αίτημα Χονδρικής & Προδιαγραφών')) ?>
                     </a>
-                    <a href="<?= url('/contact.php?product=' . urlencode($pSlug) . '#contactForm') ?>" class="btn btn-secondary">
-                        <?= e(t('General Product Enquiry', 'Γενική Ερώτηση για το Προϊόν')) ?>
+                    <a href="<?= url('/contact.php?product=' . urlencode($pSlug) . '#contactForm') ?>" class="btn btn-secondary btn-block">
+                        <?= e(t('Ask About Availability or Stockists', 'Ερώτηση Διαθεσιμότητας & Σημείων Πώλησης')) ?>
                     </a>
                 </div>
             </div>
@@ -247,10 +244,10 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 
 <!-- Related Products Section -->
 <?php if (!empty($relatedProducts)): ?>
-<section class="section section-cream" aria-labelledby="relatedHeading">
+<section class="section section-cream section-bordered-top" aria-labelledby="relatedHeading">
     <div class="container">
-        <div class="section-header">
-            <span class="section-eyebrow"><?= e(t('More in this Category', 'Περισσότερα σε αυτή την Κατηγορία')) ?></span>
+        <div class="section-header section-header--compact">
+            <span class="section-eyebrow"><?= e(t('More in ' . $catLabel, 'Περισσότερα στην Κατηγορία')) ?></span>
             <h2 class="section-title" id="relatedHeading">
                 <?= e(t('Related Products', 'Σχετικά Προϊόντα')) ?>
             </h2>
@@ -267,13 +264,13 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 </section>
 <?php endif; ?>
 
-<!-- Schema.org Product Structured Data (Marketing only — no fake price/offers) -->
+<!-- Schema.org Product & BreadcrumbList Structured Data (Marketing only — no fake price/offers) -->
 <script type="application/ld+json">
 <?= json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'Product',
-    'name' => $pEnglish,
-    'alternateName' => $pGreek,
+    'name' => $pName,
+    'alternateName' => $pAltName,
     'url' => $canonicalUrl,
     'image' => abs_asset_clean($pImageFallback),
     'description' => $pShortDesc ?: ($pEnglish . ' — ' . COMPANY_LEGAL_NAME_EN . ', Cyprus.'),
@@ -287,7 +284,15 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
         'name' => COMPANY_LEGAL_NAME_EN,
     ],
     'countryOfOrigin' => 'Cyprus',
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?>
+</script>
+<script type="application/ld+json">
+<?= render_breadcrumb_schema([
+    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php'],
+    ['name' => t('Products', 'Προϊόντα'), 'url' => '/products.php'],
+    ['name' => $catLabel, 'url' => '/products.php?category=' . urlencode($pCat)],
+    ['name' => $pName, 'url' => '/product.php?slug=' . urlencode($pSlug)],
+]) ?>
 </script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

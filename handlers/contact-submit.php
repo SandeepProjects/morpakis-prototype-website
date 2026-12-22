@@ -13,6 +13,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/config.php';
+send_security_headers();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . url('/contact.php'));
@@ -20,12 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Fixed redirect allowlist keyed strictly by form_type (never trust user-supplied redirect_to)
-$rawFormType = trim((string)($_POST['form_type'] ?? 'contact'));
+$rawFormType = input_str($_POST, 'form_type', 'contact');
 $formType = in_array($rawFormType, ['contact', 'wholesale'], true) ? $rawFormType : 'contact';
 $redirectUrl = $formType === 'wholesale' ? '/wholesale.php#rfq' : '/contact.php#contactForm';
 
 // 1. CSRF Token Verification
-$submittedCsrf = (string)($_POST['csrf_token'] ?? '');
+$submittedCsrf = input_str($_POST, 'csrf_token');
 if (!verify_csrf_token($submittedCsrf)) {
     $_SESSION['flash_error'] = t(
         'Your session expired or the security token is invalid. Please try submitting the form again.',
@@ -36,24 +37,24 @@ if (!verify_csrf_token($submittedCsrf)) {
 }
 
 // 2. Honeypot Anti-Spam Check (silent drop for bots)
-$honeypot = trim((string)($_POST['website_hp'] ?? ''));
+$honeypot = input_str($_POST, 'website_hp');
 if ($honeypot !== '') {
     header('Location: ' . url($redirectUrl));
     exit;
 }
 
 // 3. Extract Inputs Early so human errors preserve typed data
-$name = trim((string)($_POST['name'] ?? ''));
-$email = trim((string)($_POST['email'] ?? ''));
-$phone = trim((string)($_POST['phone'] ?? ''));
-$company = trim((string)($_POST['company'] ?? ''));
-$category = trim((string)($_POST['category'] ?? ''));
-$productInterest = trim((string)($_POST['product_interest'] ?? ''));
-$destinationCountry = trim((string)($_POST['destination_country'] ?? ''));
-$packPreference = trim((string)($_POST['pack_preference'] ?? 'mixed'));
-$quantityEstimate = trim((string)($_POST['quantity_estimate'] ?? ''));
-$preferredReply = trim((string)($_POST['preferred_reply'] ?? 'email'));
-$message = trim((string)($_POST['message'] ?? ''));
+$name = input_str($_POST, 'name');
+$email = input_str($_POST, 'email');
+$phone = input_str($_POST, 'phone');
+$company = input_str($_POST, 'company');
+$category = input_str($_POST, 'category');
+$productInterest = input_str($_POST, 'product_interest');
+$destinationCountry = input_str($_POST, 'destination_country');
+$packPreference = input_str($_POST, 'pack_preference', 'mixed');
+$quantityEstimate = input_str($_POST, 'quantity_estimate');
+$preferredReply = input_str($_POST, 'preferred_reply', 'email');
+$message = input_str($_POST, 'message');
 
 $preserveData = static function () use (
     $name, $email, $phone, $company, $category, $productInterest,
@@ -86,30 +87,38 @@ if ($renderedAt <= 0 || (time() - $renderedAt) < 3) {
     exit;
 }
 
-// 5. Rate Limiting (max 5 submissions per 15 minutes per IP/session)
+// 5. Atomic Rate Limiting (max 5 submissions per 15 minutes per IP)
 $storageDir = __DIR__ . '/../storage';
 if (!is_dir($storageDir)) {
     @mkdir($storageDir, 0750, true);
 }
 $ipRaw = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-$ipHash = hash('sha256', $ipRaw);
+$ipPepper = (string)(getenv('MORPHAKIS_IP_PEPPER') ?: (__FILE__ . COMPANY_REG_NO));
+$ipHash = hash_hmac('sha256', $ipRaw, $ipPepper);
 $rateFile = $storageDir . '/ratelimit-' . substr($ipHash, 0, 16) . '.json';
 $now = time();
 $recentAttempts = [];
-if (file_exists($rateFile)) {
-    $decoded = json_decode((string)@file_get_contents($rateFile), true);
+$rateFp = @fopen($rateFile, 'c+');
+if ($rateFp !== false && flock($rateFp, LOCK_EX)) {
+    $rawRate = stream_get_contents($rateFp);
+    $decoded = is_string($rawRate) ? json_decode($rawRate, true) : null;
     if (is_array($decoded)) {
         $recentAttempts = array_values(array_filter($decoded, static fn($ts) => is_int($ts) && ($now - $ts) < 900));
     }
-}
-if (count($recentAttempts) >= 5) {
-    $preserveData();
-    $_SESSION['flash_error'] = t(
-        'Too many submissions in a short period. Please wait a few minutes or call ' . COMPANY_PHONE . '.',
-        'Υπερβήκατε το όριο υποβολών σε σύντομο διάστημα. Παρακαλούμε περιμένετε λίγα λεπτά ή καλέστε στο ' . COMPANY_PHONE . '.'
-    );
-    header('Location: ' . url($redirectUrl));
-    exit;
+    if (count($recentAttempts) >= 5) {
+        flock($rateFp, LOCK_UN);
+        fclose($rateFp);
+        $preserveData();
+        $_SESSION['flash_error'] = t(
+            'Too many submissions in a short period. Please wait a few minutes or call ' . COMPANY_PHONE . '.',
+            'Υπερβήκατε το όριο υποβολών σε σύντομο διάστημα. Παρακαλούμε περιμένετε λίγα λεπτά ή καλέστε στο ' . COMPANY_PHONE . '.'
+        );
+        header('Location: ' . url($redirectUrl));
+        exit;
+    }
+} elseif ($rateFp !== false) {
+    fclose($rateFp);
+    $rateFp = false;
 }
 
 // 6. Server-side Validation Rules (aligned with form labels and allowlists)
@@ -177,6 +186,10 @@ if ($message === '' || mb_strlen($message) < 5 || mb_strlen($message) > 5000) {
 }
 
 if (!empty($fieldErrors)) {
+    if (is_resource($rateFp)) {
+        flock($rateFp, LOCK_UN);
+        fclose($rateFp);
+    }
     $preserveData();
     $_SESSION['form_errors'] = $fieldErrors;
     $_SESSION['flash_error'] = t(
@@ -187,9 +200,25 @@ if (!empty($fieldErrors)) {
     exit;
 }
 
-// Record rate-limit timestamp for valid submission attempt
+// Record rate-limit timestamp atomically & prune stale ratelimit files occasionally
 $recentAttempts[] = $now;
-@file_put_contents($rateFile, json_encode($recentAttempts), LOCK_EX);
+if (is_resource($rateFp)) {
+    ftruncate($rateFp, 0);
+    rewind($rateFp);
+    fwrite($rateFp, json_encode($recentAttempts) ?: '[]');
+    fflush($rateFp);
+    flock($rateFp, LOCK_UN);
+    fclose($rateFp);
+} else {
+    @file_put_contents($rateFile, json_encode($recentAttempts), LOCK_EX);
+}
+if (random_int(1, 20) === 1) {
+    foreach (glob($storageDir . '/ratelimit-*.json') ?: [] as $staleFile) {
+        if (is_file($staleFile) && ($now - (int)@filemtime($staleFile)) > 3600) {
+            @unlink($staleFile);
+        }
+    }
+}
 
 // 7. Build Reference ID & Persist Enquiry BEFORE Mail Attempt (so zero enquiries are ever lost)
 $reference = 'MPK-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
@@ -248,7 +277,7 @@ $safeReplyEmail = str_replace(["\r", "\n"], '', (string)filter_var($email, FILTE
 $fromEnv = trim((string)(getenv('MORPHAKIS_FROM_EMAIL') ?: ''));
 $fromHost = preg_replace('/[^a-zA-Z0-9.\-]/', '', (string)($_SERVER['HTTP_HOST'] ?? ''));
 $fromHost = preg_replace('/^www\./i', '', explode(':', $fromHost)[0]);
-$defaultFrom = ($fromHost !== '' && str_contains($fromHost, '.') && !str_contains($fromHost, 'morpakis.com'))
+$defaultFrom = ($fromHost !== '' && str_contains($fromHost, '.') && !str_ends_with($fromHost, '.local'))
     ? ('website@' . $fromHost)
     : 'website@localhost.localdomain';
 $fromEmail = filter_var($fromEnv, FILTER_VALIDATE_EMAIL) ? $fromEnv : $defaultFrom;
@@ -350,20 +379,27 @@ function send_via_smtp(
         return [false, 'SMTP EHLO error: ' . $msg];
     }
 
-    if ($port !== 465 && str_contains(strtoupper($msg), 'STARTTLS')) {
-        [$code, $msg] = $cmd($fp, 'STARTTLS');
-        if ($code !== 220) {
-            fclose($fp);
-            return [false, 'SMTP STARTTLS failed: ' . $msg];
-        }
-        if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
-            fclose($fp);
-            return [false, 'SMTP TLS negotiation failed'];
-        }
-        [$code, $msg] = $cmd($fp, 'EHLO ' . (gethostname() ?: 'localhost'));
-        if ($code !== 250) {
-            fclose($fp);
-            return [false, 'SMTP post-TLS EHLO error: ' . $msg];
+    if ($port !== 465) {
+        if (!str_contains(strtoupper($msg), 'STARTTLS')) {
+            if ($user !== '' && $pass !== '') {
+                fclose($fp);
+                return [false, 'SMTP server does not support STARTTLS; refusing cleartext auth'];
+            }
+        } else {
+            [$code, $msg] = $cmd($fp, 'STARTTLS');
+            if ($code !== 220) {
+                fclose($fp);
+                return [false, 'SMTP STARTTLS failed: ' . $msg];
+            }
+            if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                fclose($fp);
+                return [false, 'SMTP TLS negotiation failed'];
+            }
+            [$code, $msg] = $cmd($fp, 'EHLO ' . (gethostname() ?: 'localhost'));
+            if ($code !== 250) {
+                fclose($fp);
+                return [false, 'SMTP post-TLS EHLO error: ' . $msg];
+            }
         }
     }
 
@@ -411,8 +447,10 @@ function send_via_smtp(
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: 8bit',
     ];
-    // Dot-stuff body lines per RFC 5321
-    $escapedBody = preg_replace('/^\./m', '..', $body);
+    // Normalize CRLF and dot-stuff body lines per RFC 5321
+    $normalizedBody = str_replace(["\r\n", "\r"], "\n", $body);
+    $normalizedBody = str_replace("\n", "\r\n", $normalizedBody);
+    $escapedBody = preg_replace('/^\./m', '..', $normalizedBody);
     $payload = implode("\r\n", $mimeHeaders) . "\r\n\r\n" . $escapedBody . "\r\n.";
     fwrite($fp, $payload . "\r\n");
     [$code, $msg] = $readResp($fp);
@@ -466,7 +504,8 @@ if ($recipient !== '') {
 }
 
 // 10. Persist final enquiry log entry with exact delivery outcome
-$logEntry['mail_status'] = $mailSent ? 'sent' : 'failed';
+$isStagingHeld = !$mailSent && IS_STAGING && $envRecipient === '';
+$logEntry['mail_status'] = $mailSent ? 'sent' : ($isStagingHeld ? 'staging_held' : 'failed');
 $logEntry['mail_error'] = $mailSent ? '' : $mailErrorReason;
 $logEntry['recipient_masked'] = $recipient !== ''
     ? preg_replace('/(?<=.{2}).(?=.*@)/', '*', $recipient)
@@ -479,10 +518,31 @@ if ($mailSent) {
     rotate_csrf_token();
     record_form_render_time($formType);
 
+    $_SESSION['flash_submission'] = [
+        'status' => 'sent',
+        'reference' => $reference,
+        'name' => $name,
+        'email' => $email,
+        'form_type' => $formType,
+    ];
     $_SESSION['flash_success'] = t(
         'Thank you — your enquiry has been sent (Reference: ' . $reference . '). The Morphakis team will respond directly.',
         'Ευχαριστούμε — το μήνυμά σας απεστάλη επιτυχώς (Αρ. Αναφοράς: ' . $reference . '). Η ομάδα της Μορφάκης θα επικοινωνήσει μαζί σας.'
     );
+} elseif ($isStagingHeld) {
+    // Staging safety guard: never send test messages to Morphakis real inbox unapproved,
+    // yet confirm the persisted enquiry with full feedback for preview testing.
+    unset($_SESSION['form_data'], $_SESSION['form_errors']);
+    rotate_csrf_token();
+    record_form_render_time($formType);
+
+    $_SESSION['flash_submission'] = [
+        'status' => 'staged',
+        'reference' => $reference,
+        'name' => $name,
+        'email' => $email,
+        'form_type' => $formType,
+    ];
 } else {
     $preserveData();
     $_SESSION['flash_error'] = t(

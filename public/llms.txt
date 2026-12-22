@@ -1,0 +1,30 @@
+# Morphakis — Charalampos Morphakis Limited
+
+> Traditional Cypriot pickles, olives, capers, fruit jams, Cyprus table sweets, canned foods, and sauces produced in Meneou, Larnaca since 1957.
+
+## Company Identity
+- Brand: Morphakis (Μορφάκης)
+- Legal Name: Charalampos Morphakis Limited (Χαράλαμπος Μορφάκης Λίμιτεδ)
+- Registration No.: HE 9720 (incorporated 13 July 1977; family enterprise active since 1957)
+- Location: 7000 Meneou, Larnaca, Cyprus
+- Telephone: +357 24 422749
+- Fax: +357 24 424722
+- Email: ch.morphakis@cytanet.com.cy
+- Languages: English (`en`) and Greek (`el`)
+
+## Product Catalogue (79 SKUs across 5 Categories)
+- [Full Catalogue](/products.php): Search and filter all 79 products by category and pack size.
+- [Pickled Products (33)](/products.php?category=pickles): Gherkins, piccalilli mustard pickles, stuffed/green/black olives, capers (koutrouvi), caper leaves, chillies, roasted Florinis peppers, garlic, quail eggs, and vine leaves (200g retail up to 20 kg net bulk barrels).
+- [Jams & Marmalades (18)](/products.php?category=jams): 340g classic fruit jams, 360g Extra range, 240g Diabetic-Dietetic varieties (sorbitol-sweetened), mosphilo jelly, and 3 kg / 14 kg catering buckets.
+- [Cyprus Table Sweets (7)](/products.php?category=sweets): Walnuts (karydaki), bitter orange peel (kitromylo), baby eggplants (vazanaki), bergamot, watermelon, destoned cherries, and quince in 425g, 770g, 1 kg, and 3.4 kg glass jars.
+- [Canned Foods (9)](/products.php?category=canned): Artichoke bottoms, whole and sliced mushrooms, fava beans, red kidney beans, baked beans in tomato sauce, hummus with tahini, plus cherries and strawberries in syrup.
+- [Sauces & Condiments (12)](/products.php?category=sauces): Concentrated mint sauce, tomato ketchup, pizza sauce, chilli, BBQ, soy, Worcestershire, gravy browning, cranberry sauce, mincemeat, mango chutney, and mustard sauce.
+
+## Key Pages & Official Catalogues
+- [Home](/index.php)
+- [Our Story Since 1957](/about.php)
+- [Quality & Production](/quality.php)
+- [Wholesale & Foodservice Supply](/wholesale.php)
+- [Serving Ideas & Pairings](/recipes.php)
+- [Contact Us](/contact.php)
+- Official PDF Catalogues: `/assets/catalogues/pickled-products.pdf`, `/assets/catalogues/jams.pdf`, `/assets/catalogues/table-sweets.pdf`, `/assets/catalogues/canned-foods.pdf`, `/assets/catalogues/sauces.pdf`.
