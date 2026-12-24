@@ -100,17 +100,14 @@ foreach ($shelfSlugs as $sSlug) {
                             <source srcset="<?= asset($sp['image']) ?>" type="image/webp">
                             <img src="<?= asset($sp['image_fallback']) ?>"
                                  alt="<?= e($spName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
-                                 width="140"
-                                 height="140"
+                                 width="200"
+                                 height="200"
                                  <?= $idx < 3 ? 'fetchpriority="high" decoding="sync"' : 'decoding="async"' ?>>
                         </picture>
                     </a>
                 <?php endforeach; ?>
             </div>
             <div class="hero-shelf-plank" aria-hidden="true"></div>
-            <p class="hero-shelf-caption">
-                <?= e(t('Six jars from our five catalogues: pickles, olives, jams, table sweets, canned foods, and sauces.', 'Έξι προϊόντα από τις πέντε σειρές μας: τουρσιά, ελιές, μαρμελάδες, γλυκά, κονσέρβες και σάλτσες.')) ?>
-            </p>
         </div>
     </div>
 </section>
@@ -219,15 +216,10 @@ foreach ($shelfSlugs as $sSlug) {
     </div>
 </section>
 
-<!-- Wide Heritage Split (Clean Photo Slot + Family Story) -->
+<!-- Family Story & Timeline Split -->
+<!-- REPLACE: real photo from client -->
 <section class="section section-cream section-bordered-top" aria-labelledby="heritageHeading">
-    <div class="container heritage-grid">
-        <div class="heritage-visual">
-            <div class="photo-slot" aria-hidden="true">
-                <!-- REPLACE: real photo from client -->
-            </div>
-        </div>
-
+    <div class="container heritage-text-split">
         <div>
             <p class="section-label-muted"><?= e(t('Family heritage', 'Οικογενειακή παράδοση')) ?></p>
             <h2 class="section-title" id="heritageHeading">
@@ -240,38 +232,38 @@ foreach ($shelfSlugs as $sSlug) {
                 )) ?>
             </p>
 
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot" aria-hidden="true"></div>
-                    <div class="timeline-year">1957</div>
-                    <div class="timeline-title"><?= e(t('First pickles & preserves', 'Πρώτα τουρσιά & γλυκά')) ?></div>
-                    <div class="timeline-desc">
-                        <?= e(t('Early family recipes for piccalilli mustard pickles, brined vegetables, and preserves.', 'Οι πρώτες οικογενειακές συνταγές για πίκλες μουστάρδας, ξυδάτα λαχανικά και γλυκά.')) ?>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot" aria-hidden="true"></div>
-                    <div class="timeline-year">1977</div>
-                    <div class="timeline-title"><?= e(t('Company incorporation (HE 9720)', 'Επίσημη σύσταση εταιρείας (HE 9720)')) ?></div>
-                    <div class="timeline-desc">
-                        <?= e(t('Formal incorporation of Charalampos Morphakis Limited on 13 July 1977.', 'Σύσταση της Χαράλαμπος Μορφάκης Λίμιτεδ στις 13 Ιουλίου 1977.')) ?>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot" aria-hidden="true"></div>
-                    <div class="timeline-year"><?= e(t('Today', 'Σήμερα')) ?></div>
-                    <div class="timeline-title"><?= e(t('Household & foodservice supply', 'Λιανική & επαγγελματική εστίαση')) ?></div>
-                    <div class="timeline-desc">
-                        <?= e(t($counts['all'] . ' distinct catalogue SKUs packed across jars, cans, bottles, buckets, and barrels.', $counts['all'] . ' προϊόντα σε βάζα, κονσέρβες, φιάλες, κουβάδες και βαρέλια.')) ?>
-                    </div>
-                </div>
-            </div>
-
             <div class="section-footer-cta section-footer-cta--left">
                 <a href="<?= url('/about.php') ?>" class="btn btn-secondary">
                     <span><?= e(t('Our story', 'Η ιστορία μας')) ?></span>
                     <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
                 </a>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-year">1957</div>
+                <div class="timeline-title"><?= e(t('First pickles & preserves', 'Πρώτα τουρσιά & γλυκά')) ?></div>
+                <div class="timeline-desc">
+                    <?= e(t('Early family recipes for piccalilli mustard pickles, brined vegetables, and preserves.', 'Οι πρώτες οικογενειακές συνταγές για πίκλες μουστάρδας, ξυδάτα λαχανικά και γλυκά.')) ?>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-year">1977</div>
+                <div class="timeline-title"><?= e(t('Company incorporation (HE 9720)', 'Επίσημη σύσταση εταιρείας (HE 9720)')) ?></div>
+                <div class="timeline-desc">
+                    <?= e(t('Formal incorporation of Charalampos Morphakis Limited on 13 July 1977.', 'Σύσταση της Χαράλαμπος Μορφάκης Λίμιτεδ στις 13 Ιουλίου 1977.')) ?>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-year"><?= e(t('Today', 'Σήμερα')) ?></div>
+                <div class="timeline-title"><?= e(t('Household & foodservice supply', 'Λιανική & επαγγελματική εστίαση')) ?></div>
+                <div class="timeline-desc">
+                    <?= e(t($counts['all'] . ' distinct catalogue SKUs packed across jars, cans, bottles, buckets, and barrels.', $counts['all'] . ' προϊόντα σε βάζα, κονσέρβες, φιάλες, κουβάδες και βαρέλια.')) ?>
+                </div>
             </div>
         </div>
     </div>
@@ -397,7 +389,7 @@ foreach ($shelfSlugs as $sSlug) {
             </p>
         </div>
 
-        <div class="feature-card-grid">
+        <div class="feature-card-grid feature-card-grid--3col">
             <div class="feature-card feature-card--white">
                 <div class="serving-card-media">
                     <picture>

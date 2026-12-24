@@ -44,7 +44,7 @@ require_once __DIR__ . '/../includes/header.php';
 <!-- Quality Pillars Grid -->
 <section class="section section-white">
     <div class="container container-wide-inner">
-        <div class="feature-card-grid">
+        <div class="feature-card-grid feature-card-grid--3col">
             <div class="feature-card">
                 <div class="feature-icon">
                     <img src="<?= asset('/assets/icons/location.svg') ?>" width="22" height="22" alt="" aria-hidden="true">

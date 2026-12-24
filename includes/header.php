@@ -37,7 +37,7 @@ $primaryFontFile = CURRENT_LANG === 'el'
     ? '/assets/fonts/manrope-400-normal-greek-1.woff2'
     : '/assets/fonts/manrope-400-normal-latin-3.woff2';
 $headingFontFile = CURRENT_LANG === 'el'
-    ? '/assets/fonts/eb-garamond-500-greek.woff2'
+    ? '/assets/fonts/eb-garamond-600-greek.woff2'
     : '/assets/fonts/fraunces-500-latin.woff2';
 ?>
 <!DOCTYPE html>
