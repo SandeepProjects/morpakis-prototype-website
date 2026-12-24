@@ -279,18 +279,20 @@ function initScrollReveals() {
   if (!('IntersectionObserver' in window)) return;
 
   const targets = document.querySelectorAll(
-    '.category-card, .product-card, .feature-card, .milestone-card, .catalogue-pdf-card, .pairing-grid, .faq-item, .dark-callout, .history-panel'
+    '.category-card, .product-grid-featured .product-card, .feature-card, .milestone-card, .catalogue-pdf-card, .pairing-grid, .faq-item, .dark-callout, .history-panel'
   );
   if (!targets.length) return;
 
   const viewportCutoff = window.innerHeight * 0.94;
   const pending = [];
+  const delayClasses = ['', 'reveal-d2', 'reveal-d3', 'reveal-d4'];
 
   targets.forEach((el, idx) => {
     const rect = el.getBoundingClientRect();
     if (rect.top > viewportCutoff) {
       el.classList.add('reveal-pending');
-      el.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
+      const dc = delayClasses[idx % 4];
+      if (dc) el.classList.add(dc);
       pending.push(el);
     }
   });
@@ -340,8 +342,9 @@ function initFormSubmitGuards() {
       btn.dataset.originalLabel = labelEl.textContent || '';
     }
 
-    form.querySelectorAll('input, textarea').forEach((field) => {
+    form.querySelectorAll('input, textarea, select').forEach((field) => {
       field.addEventListener('input', () => clearFieldError(field));
+      field.addEventListener('change', () => clearFieldError(field));
     });
 
     form.addEventListener('submit', (e) => {
@@ -404,7 +407,8 @@ function initSubmissionConfirmation() {
   const card = document.getElementById('submissionConfirmation');
   if (!card) return;
 
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  card.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
   card.focus({ preventScroll: true });
 
   const copyBtn = card.querySelector('.confirmation-copy-btn');
@@ -445,7 +449,7 @@ function initSubmissionConfirmation() {
       if (targetForm) {
         e.preventDefault();
         targetForm.classList.add('is-expanded');
-        targetForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetForm.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
         const firstField = targetForm.querySelector('input:not([type="hidden"]), textarea');
         if (firstField) firstField.focus({ preventScroll: true });
       }

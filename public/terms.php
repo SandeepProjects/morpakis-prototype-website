@@ -10,8 +10,8 @@ require_once __DIR__ . '/../includes/config.php';
 
 $pageTitle = t('Terms of Use', 'Όροι Χρήσης') . ' | ' . SITE_NAME;
 $pageDescription = t(
-    'Terms of Use for the website of Charalampos Morphakis Limited (HE 9720), Meneou, Larnaca, Cyprus.',
-    'Όροι Χρήσης της ιστοσελίδας της Χαράλαμπος Μορφάκης Λίμιτεδ (HE 9720), Μενεού, Λάρνακα, Κύπρος.'
+    'Terms of Use for the website of Charalampos Morphakis Limited (HE 9720), Kiti, Larnaca, Cyprus.',
+    'Όροι Χρήσης της ιστοσελίδας της Χαράλαμπος Μορφάκης Λίμιτεδ (HE 9720), Κίτι, Λάρνακα, Κύπρος.'
 );
 $activeNav = 'terms';
 

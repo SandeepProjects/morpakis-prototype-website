@@ -125,8 +125,8 @@
   --surface-glass: rgba(253, 251, 247, 0.92);
 
   --text-main: #1b211a;
-  --text-muted: #464f45;
-  --text-light: #556054;
+  --text-muted: #434c42;
+  --text-light: #4b5549;
   --text-inverted: #ffffff;
 
   --border-subtle: #e5ddd0;
@@ -379,7 +379,7 @@ p {
 }
 
 .breadcrumbs-sep {
-  color: var(--border-strong);
+  color: #787063;
 }
 
 .breadcrumbs-current {
@@ -575,10 +575,12 @@ p {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 2px;
   background: var(--color-crimson);
-  transition: width var(--transition-normal);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
 }
 
 .nav-link:hover, .nav-link.active {
@@ -586,7 +588,7 @@ p {
 }
 
 .nav-link:hover::after, .nav-link.active::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 .header-actions {
@@ -748,6 +750,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -773,6 +776,8 @@ p {
 
 .btn-block {
   width: 100%;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .btn-lg {
@@ -847,11 +852,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
 }
 
@@ -963,6 +968,12 @@ p {
   font-weight: 600;
 }
 
+html[lang="el"] .hero-title .highlight {
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 800;
+}
+
 .hero-lead {
   font-size: clamp(1rem, 1.18vw, 1.1875rem);
   color: #e6dfd3;
@@ -1056,9 +1067,9 @@ p {
 }
 
 .hero-recipe-tag {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: #f7c74a;
   font-weight: 700;
 }
@@ -1107,7 +1118,12 @@ p {
   height: 3px;
   background: var(--color-olive);
   z-index: 2;
-  transition: height var(--transition-fast);
+  transform-origin: top center;
+  transition: transform var(--transition-fast);
+}
+
+.category-card:hover::before {
+  transform: scaleY(1.5);
 }
 
 .category-card.cat-pickles::before { background: var(--color-olive); }
@@ -1254,10 +1270,10 @@ p {
 }
 
 .product-card-cat {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--color-olive-dark);
   margin-bottom: 0.3rem;
 }
@@ -1372,6 +1388,12 @@ p {
   padding: 0.75rem 1rem;
   background: var(--surface-card);
   border-top: 1px solid var(--border-subtle);
+}
+
+html[lang="el"] .image-caption {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
 }
 
 /* Authentic 3-Jar Studio Collage Stage (Zero PDF crops / Zero fake logos) */
@@ -1733,17 +1755,17 @@ p {
 .filter-search-input:focus {
   background: #ffffff;
   border-color: var(--color-crimson);
-  outline: none;
+  outline: 2px solid transparent;
   box-shadow: 0 0 0 3px var(--color-crimson-glow);
 }
 
 .filter-clear-btn {
   position: absolute;
-  right: 0.35rem;
+  right: 0.2rem;
   top: 50%;
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -1880,9 +1902,25 @@ p {
    ========================================================================== */
 .product-detail-grid {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(2rem, 4.5vw, 3.75rem);
   align-items: flex-start;
+}
+
+.product-detail-grid > *,
+.contact-layout-grid > *,
+.heritage-grid > *,
+.pairing-grid > *,
+.wholesale-banner-grid > *,
+.hero-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .product-detail-grid > div:first-child {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 .product-gallery {
@@ -1895,6 +1933,8 @@ p {
 
 .product-gallery img {
   max-height: 410px;
+  width: auto;
+  object-fit: contain;
   margin: 0 auto;
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.14));
 }
@@ -1920,6 +1960,7 @@ p {
   font-size: 0.875rem;
   color: var(--text-muted);
   margin-bottom: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .product-info-panel {
@@ -1985,9 +2026,9 @@ p {
 
 .spec-item strong {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--text-light);
   margin-bottom: 0.2rem;
 }
@@ -2309,6 +2350,7 @@ p {
   font-size: 1rem;
   color: var(--text-main);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .contact-detail-phone {
@@ -2426,7 +2468,7 @@ p {
 }
 
 .form-control:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--color-crimson);
   box-shadow: 0 0 0 3px var(--color-crimson-glow);
 }
@@ -2540,12 +2582,12 @@ textarea.form-control {
 .footer-brand p {
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: #c2b9a8;
+  color: #d6cebe;
 }
 
 .footer-legal-meta {
   font-size: 0.8125rem;
-  color: #b5ac9b;
+  color: #c7bfb0;
   line-height: 1.5;
 }
 
@@ -2567,7 +2609,7 @@ textarea.form-control {
 
 .footer-links a {
   font-size: 0.9375rem;
-  color: #c2b9a8;
+  color: #d6cebe;
 }
 
 .footer-links a:hover {
@@ -2619,7 +2661,7 @@ textarea.form-control {
   align-items: center;
   gap: 1rem;
   font-size: 0.8125rem;
-  color: #b5ac9b;
+  color: #c7bfb0;
 }
 
 .footer-bottom-loc {
@@ -2659,8 +2701,27 @@ textarea.form-control {
     min-width: 44px;
     min-height: 44px;
   }
+  .lang-btn,
+  .btn-sm,
+  .filter-btn {
+    min-height: 44px;
+  }
+  .breadcrumbs a,
+  .text-link-action,
+  .contact-detail-phone,
+  .contact-detail-value[href],
+  .footer-links a,
+  .footer-legal-links a,
+  .size-tag--link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .footer-links {
+    gap: 0.15rem;
+  }
   .hero-grid, .heritage-grid, .product-detail-grid, .contact-layout-grid, .pairing-grid, .wholesale-banner-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
   .pairing-grid-reverse > :first-child {
@@ -2672,35 +2733,32 @@ textarea.form-control {
 }
 
 @media (max-width: 767px) {
+  .btn {
+    white-space: normal;
+    line-height: 1.3;
+  }
   .category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
   }
   .feature-card-grid--4col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-badges {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
   .wholesale-features, .form-grid-2, .product-spec-box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Horizontal swipeable filter strip on mobile so products show immediately above fold */
+  /* Wrap filter pills cleanly on mobile so all 6 categories remain visible at a glance */
   .filter-categories {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
-  .filter-btn {
-    scroll-snap-align: start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   /* Responsive stacked pack-size cards instead of clipped horizontal table */
@@ -2793,8 +2851,11 @@ textarea.form-control {
     transition:
       opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
   }
+
+  .has-js .reveal-pending.reveal-d2 { transition-delay: 55ms; }
+  .has-js .reveal-pending.reveal-d3 { transition-delay: 110ms; }
+  .has-js .reveal-pending.reveal-d4 { transition-delay: 165ms; }
 
   .has-js .reveal-pending.is-revealed {
     opacity: 1;
@@ -3075,6 +3136,12 @@ textarea.form-control {
   padding: 0.25rem 0.6rem;
 }
 
+.confirmation-copy-btn {
+  min-width: 122px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .confirmation-copy-btn.is-copied {
   background: var(--color-olive-light);
   border-color: var(--color-olive);
@@ -3153,9 +3220,15 @@ textarea.form-control {
   display: block;
 }
 
+@media (max-width: 1200px) {
+  .contact-layout-grid .confirmation-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 767px) {
   .confirmation-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

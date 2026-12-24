@@ -52,8 +52,8 @@ $faqItems = [
     [
         'q' => t('How can trade buyers request product specifications or EAN codes?', 'Πώς μπορούν οι συνεργάτες να ζητήσουν τεχνικές προδιαγραφές ή κωδικούς EAN;'),
         'a' => t(
-            'Submit the Wholesale & Trade Enquiry form below listing the products and pack sizes you need, or email ch.morphakis@cytanet.com.cy / call +357 24 422749 to speak with our Meneou office.',
-            'Συμπληρώστε τη φόρμα Χονδρικής παρακάτω αναφέροντας τα προϊόντα και τις συσκευασίες ενδιαφέροντος, ή επικοινωνήστε στο ch.morphakis@cytanet.com.cy και στο +357 24 422749.'
+            'Submit the Wholesale & Trade Enquiry form below listing the products and pack sizes you need, or email ' . COMPANY_EMAIL . ' / call ' . COMPANY_PHONE . ' to speak with our Kiti office.',
+            'Συμπληρώστε τη φόρμα Χονδρικής παρακάτω αναφέροντας τα προϊόντα και τις συσκευασίες ενδιαφέροντος, ή επικοινωνήστε στο ' . COMPANY_EMAIL . ' και στο ' . COMPANY_PHONE . '.'
         ),
     ],
     [
@@ -82,8 +82,8 @@ require_once __DIR__ . '/../includes/header.php';
         </h1>
         <p class="page-hero-lead">
             <?= e(t(
-                'Supplying retail jars and bottles alongside catering and bulk packs across our five product categories. Contact our sales office in Meneou to discuss availability, pack options, and trade terms.',
-                'Διαθέτουμε συσκευασίες λιανικής καθώς και επαγγελματικές συσκευασίες εστίασης και χονδρικής στις πέντε κατηγορίες προϊόντων μας. Επικοινωνήστε με το γραφείο μας στο Μενεού για διαθεσιμότητα και εμπορικούς όρους.'
+                'Supplying retail jars and bottles alongside catering and bulk packs across our five product categories. Contact our sales office in Kiti to discuss availability, pack options, and trade terms.',
+                'Διαθέτουμε συσκευασίες λιανικής καθώς και επαγγελματικές συσκευασίες εστίασης και χονδρικής στις πέντε κατηγορίες προϊόντων μας. Επικοινωνήστε με το γραφείο μας στο Κίτι για διαθεσιμότητα και εμπορικούς όρους.'
             )) ?>
         </p>
     </div>
@@ -230,8 +230,8 @@ require_once __DIR__ . '/../includes/header.php';
                 </h2>
                 <p class="form-card-subtitle">
                     <?= e(t(
-                        'Tell us about your business, destination, and the products you need. Our team in Meneou replies directly.',
-                        'Συμπληρώστε τα στοιχεία της επιχείρησής σας, τον προορισμό και τα προϊόντα ενδιαφέροντος. Η ομάδα μας στο Μενεού θα επικοινωνήσει μαζί σας.'
+                        'Tell us about your business, destination, and the products you need. Our team in Kiti replies directly.',
+                        'Συμπληρώστε τα στοιχεία της επιχείρησής σας, τον προορισμό και τα προϊόντα ενδιαφέροντος. Η ομάδα μας στο Κίτι θα επικοινωνήσει μαζί σας.'
                     )) ?>
                 </p>
             </div>

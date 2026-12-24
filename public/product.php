@@ -98,7 +98,7 @@ foreach (get_catalogue_pdfs() as $pdf) {
 
 // SEO Metadata
 $pageTitle = $pName . ' | ' . SITE_NAME;
-$pageDescription = $pShortDesc ?: ($pName . ' — ' . COMPANY_LEGAL_NAME_EN . ', Meneou, Larnaca.');
+$pageDescription = $pShortDesc ?: ($pName . ' — ' . COMPANY_LEGAL_NAME_EN . ', Kiti, Larnaca.');
 $pageOgImage = abs_asset_clean($pImageFallback);
 $canonicalUrl = abs_url('/product.php?slug=' . urlencode($pSlug) . (CURRENT_LANG === 'el' ? '&lang=el' : ''));
 $activeNav = 'products';
@@ -198,7 +198,7 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                     </div>
                     <div class="spec-item">
                         <strong><?= e(t('Origin & Heritage', 'Προέλευση')) ?></strong>
-                        <span><?= e(t('Meneou, Larnaca · Est. 1957', 'Μενεού, Λάρνακα · Από 1957')) ?></span>
+                        <span><?= e(t('Kiti, Larnaca · Est. 1957', 'Κίτι, Λάρνακα · Από 1957')) ?></span>
                     </div>
                     <div class="spec-item">
                         <strong><?= e(t('Range Format', 'Μορφή Σειράς')) ?></strong>
@@ -287,11 +287,12 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?>
 </script>
 <script type="application/ld+json">
+<?php $_langQuery = CURRENT_LANG === 'el' ? '?lang=el' : ''; $_langSuffix = CURRENT_LANG === 'el' ? '&lang=el' : ''; ?>
 <?= render_breadcrumb_schema([
-    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php'],
-    ['name' => t('Products', 'Προϊόντα'), 'url' => '/products.php'],
-    ['name' => $catLabel, 'url' => '/products.php?category=' . urlencode($pCat)],
-    ['name' => $pName, 'url' => '/product.php?slug=' . urlencode($pSlug)],
+    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php' . $_langQuery],
+    ['name' => t('Products', 'Προϊόντα'), 'url' => '/products.php' . $_langQuery],
+    ['name' => $catLabel, 'url' => '/products.php?category=' . urlencode($pCat) . $_langSuffix],
+    ['name' => $pName, 'url' => '/product.php?slug=' . urlencode($pSlug) . $_langSuffix],
 ]) ?>
 </script>
 

@@ -5,8 +5,8 @@ send_security_headers();
 
 $pageTitle = $pageTitle ?? (SITE_NAME . ' | ' . t(SITE_TAGLINE_EN, SITE_TAGLINE_EL));
 $pageDescription = $pageDescription ?? t(
-    'Charalampos Morphakis Limited produces traditional Cypriot pickles, olives, capers, jams, sauces, canned foods, and table sweets in Meneou, Larnaca since 1957.',
-    'Η Χαράλαμπος Μορφάκης Λίμιτεδ παρασκευάζει παραδοσιακά κυπριακά τουρσιά, ελιές, καππάρι, μαρμελάδες, σάλτσες, κονσέρβες και γλυκά του κουταλιού στο Μενεού Λάρνακας από το 1957.'
+    'Charalampos Morphakis Limited produces traditional Cypriot pickles, olives, capers, jams, sauces, canned foods, and table sweets in Kiti, Larnaca since 1957.',
+    'Η Χαράλαμπος Μορφάκης Λίμιτεδ παρασκευάζει παραδοσιακά κυπριακά τουρσιά, ελιές, καππάρι, μαρμελάδες, σάλτσες, κονσέρβες και γλυκά του κουταλιού στο Κίτι Λάρνακας από το 1957.'
 );
 $pageOgImage = $pageOgImage ?? abs_asset_clean('/assets/lifestyle/cyprus-meze-table.webp');
 
@@ -100,7 +100,7 @@ $primaryFontFile = CURRENT_LANG === 'el'
         <div class="container topbar-content">
             <div class="topbar-heritage">
                 <img src="<?= asset('/assets/icons/location.svg') ?>" class="icon-light" width="14" height="14" alt="" aria-hidden="true">
-                <span><?= e(t('Meneou, Larnaca · Family Business Since 1957', 'Μενεού, Λάρνακα · Οικογενειακή Παράδοση από το 1957')) ?></span>
+                <span><?= e(t('Kiti, Larnaca · Family Business Since 1957', 'Κίτι, Λάρνακα · Οικογενειακή Παράδοση από το 1957')) ?></span>
             </div>
             <div class="topbar-contact">
                 <a href="tel:<?= str_replace(' ', '', COMPANY_PHONE) ?>">

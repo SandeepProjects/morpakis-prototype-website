@@ -34,8 +34,8 @@ $_bodyText = $_subIsStaged
         'Το αίτημά σας επικυρώθηκε και αποθηκεύτηκε με ασφάλεια στο τοπικό αρχείο καταγραφής. Επειδή η προεπισκόπηση τρέχει σε δοκιμαστική λειτουργία, η αποστολή live email προς το ' . COMPANY_EMAIL . ' είναι απενεργοποιημένη.'
     )
     : t(
-        'Your enquiry has been transmitted to our Meneou office inbox' . ($_subEmail !== '' ? ' and we will reply to ' . $_subEmail : '') . ' as soon as possible.',
-        'Το αίτημά σας διαβιβάστηκε στο γραφείο μας στο Μενεού' . ($_subEmail !== '' ? ' και θα απαντήσουμε στο ' . $_subEmail : '') . ' το συντομότερο δυνατό.'
+        'Your enquiry has been transmitted to our Kiti office inbox' . ($_subEmail !== '' ? ' and we will reply to ' . $_subEmail : '') . ' as soon as possible.',
+        'Το αίτημά σας διαβιβάστηκε στο γραφείο μας στο Κίτι' . ($_subEmail !== '' ? ' και θα απαντήσουμε στο ' . $_subEmail : '') . ' το συντομότερο δυνατό.'
     );
 
 $_anotherAnchor = $_subType === 'wholesale' ? '#wholesaleFormElement' : '#contactFormElement';
@@ -94,7 +94,7 @@ $_anotherAnchor = $_subType === 'wholesale' ? '#wholesaleFormElement' : '#contac
             <span class="step-marker" aria-hidden="true">2</span>
             <div>
                 <strong><?= e(t('Office Review', 'Έλεγχος Αιτήματος')) ?></strong>
-                <span><?= e(t('Morphakis team in Meneou', 'Ομάδα Μορφάκης, Μενεού')) ?></span>
+                <span><?= e(t('Morphakis team in Kiti', 'Ομάδα Μορφάκης, Κίτι')) ?></span>
             </div>
         </li>
         <li class="confirmation-step">

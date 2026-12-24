@@ -12,8 +12,8 @@ $counts = get_category_counts();
 
 $pageTitle = SITE_NAME . ' | ' . t(SITE_TAGLINE_EN, SITE_TAGLINE_EL);
 $pageDescription = t(
-    'Discover ' . $counts['all'] . ' Cypriot food products from Charalampos Morphakis Limited: pickled vegetables and olives, jams and marmalades, table sweets, canned foods, and sauces since 1957 in Meneou, Larnaca.',
-    'Ανακαλύψτε τα ' . $counts['all'] . ' προϊόντα της Χαράλαμπος Μορφάκης Λίμιτεδ: τουρσιά και ελιές, μαρμελάδες, γλυκά του κουταλιού, κονσέρβες και σάλτσες από το 1957 στο Μενεού Λάρνακας.'
+    'Discover ' . $counts['all'] . ' Cypriot food products from Charalampos Morphakis Limited: pickled vegetables and olives, jams and marmalades, table sweets, canned foods, and sauces since 1957 in Kiti, Larnaca.',
+    'Ανακαλύψτε τα ' . $counts['all'] . ' προϊόντα της Χαράλαμπος Μορφάκης Λίμιτεδ: τουρσιά και ελιές, μαρμελάδες, γλυκά του κουταλιού, κονσέρβες και σάλτσες από το 1957 στο Κίτι Λάρνακας.'
 );
 $activeNav = 'home';
 $pagePreloadHero = true;
@@ -64,18 +64,18 @@ if (count($featuredProducts) < 8) {
         <div class="hero-content">
             <div class="hero-heritage-stamp">
                 <img src="<?= asset('/assets/icons/star.svg') ?>" class="icon-light" width="13" height="13" alt="" aria-hidden="true">
-                <span><?= e(t('Est. 1957 · Meneou, Larnaca', 'Από το 1957 · Μενεού, Λάρνακα')) ?></span>
+                <span><?= e(t('Est. 1957 · Kiti, Larnaca', 'Από το 1957 · Κίτι, Λάρνακα')) ?></span>
             </div>
 
             <h1 class="hero-title">
                 <?= e(t('Traditional Cypriot Preserves from', 'Παραδοσιακές Κυπριακές Γεύσεις από το')) ?>
-                <span class="highlight"><?= e(t('Meneou, Cyprus', 'Μενεού, Κύπρος')) ?></span>
+                <span class="highlight"><?= e(t('Kiti, Cyprus', 'Κίτι, Κύπρος')) ?></span>
             </h1>
 
             <p class="hero-lead">
                 <?= e(t(
-                    'Charalampos Morphakis Limited makes pickled vegetables, olives, fruit jams, canned foods, sauces, and Cyprus spoon sweets across two family generations — packed in Meneou for retail shelves and working kitchens.',
-                    'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού επί δύο οικογενειακές γενιές — με έδρα το Μενεού, για το σπίτι και την επαγγελματική κουζίνα.'
+                    'Charalampos Morphakis Limited makes pickled vegetables, olives, fruit jams, canned foods, sauces, and Cyprus spoon sweets across two family generations — packed in Kiti for retail shelves and working kitchens.',
+                    'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού επί δύο οικογενειακές γενιές — με έδρα το Κίτι, για το σπίτι και την επαγγελματική κουζίνα.'
                 )) ?>
             </p>
 
@@ -104,7 +104,7 @@ if (count($featuredProducts) < 8) {
                         <img src="<?= asset('/assets/icons/location.svg') ?>" class="icon-light" width="20" height="20" alt="">
                     </span>
                     <div>
-                        <strong><?= e(t('Meneou, Larnaca', 'Μενεού, Λάρνακα')) ?></strong>
+                        <strong><?= e(t('Kiti, Larnaca', 'Κίτι, Λάρνακα')) ?></strong>
                         <span><?= e(t('Cyprus Production Facility', 'Εγκαταστάσεις στην Κύπρο')) ?></span>
                     </div>
                 </div>
@@ -316,7 +316,7 @@ if (count($featuredProducts) < 8) {
                          decoding="async">
                 </picture>
                 <div class="image-caption">
-                    <?= e(t('Two generations of pickling & preserving · Meneou, Larnaca', 'Δύο γενιές στην παραγωγή τουρσιών & γλυκών · Μενεού, Λάρνακα')) ?>
+                    <?= e(t('Two generations of pickling & preserving · Kiti, Larnaca', 'Δύο γενιές στην παραγωγή τουρσιών & γλυκών · Κίτι, Λάρνακα')) ?>
                 </div>
             </div>
         </div>
@@ -324,12 +324,12 @@ if (count($featuredProducts) < 8) {
         <div>
             <span class="section-eyebrow"><?= e(t('Our Heritage', 'Η Ιστορία μας')) ?></span>
             <h2 class="section-title" id="heritageHeading">
-                <?= e(t('Family Food Craft in Meneou Since 1957', 'Οικογενειακή Παραγωγή στο Μενεού από το 1957')) ?>
+                <?= e(t('Family Food Craft in Kiti Since 1957', 'Οικογενειακή Παραγωγή στο Κίτι από το 1957')) ?>
             </h2>
             <p class="editorial-copy">
                 <?= e(t(
-                    'Founded as a family enterprise in 1957 and formally incorporated on 13 July 1977 (HE 9720), Charalampos Morphakis Limited operates from Meneou in Larnaca District.',
-                    'Ξεκινώντας ως οικογενειακή επιχείρηση το 1957 και με επίσημη σύσταση στις 13 Ιουλίου 1977 (HE 9720), η Χαράλαμπος Μορφάκης Λίμιτεδ λειτουργεί στο Μενεού της επαρχίας Λάρνακας.'
+                    'Founded as a family enterprise in 1957 and formally incorporated on 13 July 1977 (HE 9720), Charalampos Morphakis Limited operates from Kiti in Larnaca District.',
+                    'Ξεκινώντας ως οικογενειακή επιχείρηση το 1957 και με επίσημη σύσταση στις 13 Ιουλίου 1977 (HE 9720), η Χαράλαμπος Μορφάκης Λίμιτεδ λειτουργεί στο Κίτι της επαρχίας Λάρνακας.'
                 )) ?>
             </p>
 
@@ -381,8 +381,8 @@ if (count($featuredProducts) < 8) {
                     <h2><?= e(t('Pack Sizes Built for Both Shelves and Kitchens', 'Συσκευασίες για το Ράφι και την Επαγγελματική Κουζίνα')) ?></h2>
                     <p>
                         <?= e(t(
-                            'Order retail jars and bottles (190 ml–1 kg), catering cans and jars (1.4 kg–5 kg), or bulk tins, buckets, and barrels (7 kg–20 kg on selected lines) directly from our Meneou team.',
-                            'Διαθέτουμε συσκευασίες λιανικής (190 ml–1 kg), επαγγελματικά βάζα και κονσέρβες (1.4 kg–5 kg) και μεγάλους περιέκτες εστίασης (7 kg–20 kg σε επιλεγμένους κωδικούς) απευθείας από το Μενεού.'
+                            'Order retail jars and bottles (190 ml–1 kg), catering cans and jars (1.4 kg–5 kg), or bulk tins, buckets, and barrels (7 kg–20 kg on selected lines) directly from our Kiti team.',
+                            'Διαθέτουμε συσκευασίες λιανικής (190 ml–1 kg), επαγγελματικά βάζα και κονσέρβες (1.4 kg–5 kg) και μεγάλους περιέκτες εστίασης (7 kg–20 kg σε επιλεγμένους κωδικούς) απευθείας από το Κίτι.'
                         )) ?>
                     </p>
 

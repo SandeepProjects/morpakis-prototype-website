@@ -34,9 +34,9 @@ define('COMPANY_INCORPORATED_DATE_EN', '13 July 1977');
 define('COMPANY_INCORPORATED_DATE_EL', '13 Ιουλίου 1977');
 define('COMPANY_PHONE', '+357 24 422749');
 define('COMPANY_FAX', '+357 24 424722');
-define('COMPANY_EMAIL', 'ch.morphakis@cytanet.com.cy');
-define('COMPANY_ADDRESS_EN', '7000 Meneou, Larnaca, Cyprus');
-define('COMPANY_ADDRESS_EL', '7000 Μενεού, Λάρνακα, Κύπρος');
+define('COMPANY_EMAIL', 'ch.morpakis@cytanet.com.cy');
+define('COMPANY_ADDRESS_EN', '7550 Kiti, Larnaca, Cyprus');
+define('COMPANY_ADDRESS_EL', '7550 Κίτι, Λάρνακα, Κύπρος');
 
 // Canonical Site Base URL & Staging Detection
 // Set MORPHAKIS_SITE_URL in server environment once final domain is confirmed.

@@ -24,8 +24,8 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                     </a>
                     <p>
                         <?= e(t(
-                            'Producing traditional Cypriot pickles, olives, jams, canned foods, sauces, and table sweets since 1957. Family-owned food production in Meneou, Larnaca.',
-                            'Παρασκευάζουμε παραδοσιακά κυπριακά τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού από το 1957. Οικογενειακή παραγωγή στο Μενεού Λάρνακας.'
+                            'Producing traditional Cypriot pickles, olives, jams, canned foods, sauces, and table sweets since 1957. Family-owned food production in Kiti, Larnaca.',
+                            'Παρασκευάζουμε παραδοσιακά κυπριακά τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού από το 1957. Οικογενειακή παραγωγή στο Κίτι Λάρνακας.'
                         )) ?>
                     </p>
                     <div class="footer-legal-meta">
@@ -123,7 +123,7 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                 <div>
                     &copy; <?= date('Y') ?> <?= e($footerLegalName) ?>. <?= e(t('All rights reserved.', 'Με επιφύλαξη παντός δικαιώματος.')) ?>
                     <span class="footer-bottom-loc">
-                        · <?= e(t('Meneou, Larnaca · Since 1957', 'Μενεού, Λάρνακα · Από το 1957')) ?>
+                        · <?= e(t('Kiti, Larnaca · Since 1957', 'Κίτι, Λάρνακα · Από το 1957')) ?>
                     </span>
                 </div>
                 <div class="footer-legal-links">
@@ -155,8 +155,8 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                 'email' => COMPANY_EMAIL,
                 'address' => [
                     '@type' => 'PostalAddress',
-                    'addressLocality' => 'Meneou, Larnaca',
-                    'postalCode' => '7000',
+                    'addressLocality' => 'Kiti, Larnaca',
+                    'postalCode' => '7550',
                     'addressCountry' => 'CY',
                 ],
             ],

@@ -7,7 +7,7 @@ Repository: [https://github.com/SandeepProjects/morpakis-prototype-website](http
 
 ## Heritage & Source of Truth
 
-- **Heritage**: Family food-production and pickling experience since **1957** (over 50–60 years of heritage and two generations of family tradition in Meneou, Larnaca).
+- **Heritage**: Family food-production and pickling experience since **1957** (over 50–60 years of heritage and two generations of family tradition in Kiti, Larnaca).
 - **Company Incorporation**: 13 July 1977 (Registration HE 9720).
 - **Source of Truth**: All product data, bilingual terminology, pack sizes, barcodes, and product photography are extracted directly from the five official client catalogues:
   1. *Canned Foods Catalogue* (`CANNED FOODS CATALOGUE.pdf`)

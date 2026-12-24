@@ -13,8 +13,8 @@ $counts = get_category_counts();
 
 $pageTitle = t('Quality & Production', 'Ποιότητα & Παραγωγή') . ' | ' . SITE_NAME;
 $pageDescription = t(
-    'Learn about Morphakis production in Meneou, Larnaca since 1957: five product ranges, retail and catering pack formats, and technical specification requests.',
-    'Πληροφορίες για την παραγωγή της Μορφάκης στο Μενεού Λάρνακας από το 1957: πέντε σειρές προϊόντων, συσκευασίες λιανικής και εστίασης και αίτημα τεχνικών προδιαγραφών.'
+    'Learn about Morphakis production in Kiti, Larnaca since 1957: five product ranges, retail and catering pack formats, and technical specification requests.',
+    'Πληροφορίες για την παραγωγή της Μορφάκης στο Κίτι Λάρνακας από το 1957: πέντε σειρές προϊόντων, συσκευασίες λιανικής και εστίασης και αίτημα τεχνικών προδιαγραφών.'
 );
 $activeNav = 'quality';
 
@@ -35,8 +35,8 @@ require_once __DIR__ . '/../includes/header.php';
         </h1>
         <p class="page-hero-lead">
             <?= e(t(
-                'Charalampos Morphakis Limited produces ' . $counts['all'] . ' distinct food products in Meneou, Larnaca. Review our production standards or request official SKU specification sheets.',
-                'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει ' . $counts['all'] . ' προϊόντα στο Μενεού Λάρνακας. Δείτε τις αρχές παραγωγής μας ή ζητήστε απευθείας τεχνικές προδιαγραφές.'
+                'Charalampos Morphakis Limited produces ' . $counts['all'] . ' distinct food products in Kiti, Larnaca. Review our production standards or request official SKU specification sheets.',
+                'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει ' . $counts['all'] . ' προϊόντα στο Κίτι Λάρνακας. Δείτε τις αρχές παραγωγής μας ή ζητήστε απευθείας τεχνικές προδιαγραφές.'
             )) ?>
         </p>
     </div>
@@ -50,7 +50,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="feature-icon feature-icon--olive">
                     <img src="<?= asset('/assets/icons/location.svg') ?>" width="22" height="22" alt="" aria-hidden="true">
                 </div>
-                <h2><?= e(t('Meneou, Larnaca Production', 'Παραγωγή στο Μενεού Λάρνακας')) ?></h2>
+                <h2><?= e(t('Kiti, Larnaca Production', 'Παραγωγή στο Κίτι Λάρνακας')) ?></h2>
                 <p><?= e(t(
                     'Situated in an active agricultural district of Larnaca, our facility has produced pickles, olives, jams, canned vegetables, sauces, and table sweets for more than two generations.',
                     'Με έδρα μια αγροτική περιοχή της επαρχίας Λάρνακας, η μονάδα μας παράγει τουρσιά, ελιές, μαρμελάδες, κονσέρβες, σάλτσες και γλυκά του κουταλιού επί δύο γενιές.'
@@ -118,8 +118,8 @@ require_once __DIR__ . '/../includes/header.php';
             <h2><?= e(t('Ask Us for Product Specifications', 'Ζητήστε Προδιαγραφές Προϊόντων')) ?></h2>
             <p>
                 <?= e(t(
-                    'Tell us which products and pack sizes you are evaluating, and our office in Meneou will respond with current availability and specification details.',
-                    'Ενημερώστε μας για τα προϊόντα και τις συσκευασίες που σας ενδιαφέρουν και το γραφείο μας στο Μενεού θα σας δώσει τις τρέχουσες πληροφορίες.'
+                    'Tell us which products and pack sizes you are evaluating, and our office in Kiti will respond with current availability and specification details.',
+                    'Ενημερώστε μας για τα προϊόντα και τις συσκευασίες που σας ενδιαφέρουν και το γραφείο μας στο Κίτι θα σας δώσει τις τρέχουσες πληροφορίες.'
                 )) ?>
             </p>
             <div class="cta-row cta-row--center">

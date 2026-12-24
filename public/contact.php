@@ -10,8 +10,8 @@ require_once __DIR__ . '/../includes/config.php';
 
 $pageTitle = t('Contact Us', 'Επικοινωνία') . ' | ' . SITE_NAME;
 $pageDescription = t(
-    'Contact Charalampos Morphakis Limited in Meneou, Larnaca, Cyprus. Telephone ' . COMPANY_PHONE . ', fax ' . COMPANY_FAX . ', email ' . COMPANY_EMAIL . '.',
-    'Επικοινωνήστε με τη Χαράλαμπος Μορφάκης Λίμιτεδ στο Μενεού Λάρνακας. Τηλέφωνο ' . COMPANY_PHONE . ', φαξ ' . COMPANY_FAX . ', email ' . COMPANY_EMAIL . '.'
+    'Contact Charalampos Morphakis Limited in Kiti, Larnaca, Cyprus. Telephone ' . COMPANY_PHONE . ', fax ' . COMPANY_FAX . ', email ' . COMPANY_EMAIL . '.',
+    'Επικοινωνήστε με τη Χαράλαμπος Μορφάκης Λίμιτεδ στο Κίτι Λάρνακας. Τηλέφωνο ' . COMPANY_PHONE . ', φαξ ' . COMPANY_FAX . ', email ' . COMPANY_EMAIL . '.'
 );
 $activeNav = 'contact';
 
@@ -49,8 +49,8 @@ require_once __DIR__ . '/../includes/header.php';
         </h1>
         <p class="page-hero-lead">
             <?= e(t(
-                'Questions about our products, pack sizes, or local stockists? Send a message or contact our office in Meneou, Larnaca directly.',
-                'Έχετε ερώτηση για τα προϊόντα, τις συσκευασίες ή τα σημεία διάθεσης; Στείλτε μας μήνυμα ή επικοινωνήστε απευθείας με το γραφείο μας στο Μενεού.'
+                'Questions about our products, pack sizes, or local stockists? Send a message or contact our office in Kiti, Larnaca directly.',
+                'Έχετε ερώτηση για τα προϊόντα, τις συσκευασίες ή τα σημεία διάθεσης; Στείλτε μας μήνυμα ή επικοινωνήστε απευθείας με το γραφείο μας στο Κίτι.'
             )) ?>
         </p>
     </div>
@@ -122,8 +122,8 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                     <p class="contact-visit-copy">
                         <?= e(t(
-                            'Please call or email in advance before visiting our facility in Meneou to confirm office hours and directions.',
-                            'Παρακαλούμε επικοινωνήστε τηλεφωνικά ή μέσω email πριν επισκεφθείτε τις εγκαταστάσεις μας στο Μενεού για επιβεβαίωση ωρών και οδηγιών πρόσβασης.'
+                            'Please call or email in advance before visiting our facility in Kiti to confirm office hours and directions.',
+                            'Παρακαλούμε επικοινωνήστε τηλεφωνικά ή μέσω email πριν επισκεφθείτε τις εγκαταστάσεις μας στο Κίτι για επιβεβαίωση ωρών και οδηγιών πρόσβασης.'
                         )) ?>
                     </p>
                     <div class="contact-reg-note">

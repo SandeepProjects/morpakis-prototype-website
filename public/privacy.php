@@ -42,8 +42,8 @@ require_once __DIR__ . '/../includes/header.php';
                 <h2>1. <?= e(t('Data Controller', 'Υπεύθυνος Επεξεργασίας')) ?></h2>
                 <p>
                     <?= e(t(
-                        'The data controller responsible for personal data collected through this website is Charalampos Morphakis Limited (Registration No. HE 9720), 7000 Meneou, Larnaca, Cyprus. Contact email: ' . COMPANY_EMAIL . ', telephone: ' . COMPANY_PHONE . '.',
-                        'Υπεύθυνος επεξεργασίας για τα προσωπικά δεδομένα που συλλέγονται μέσω της παρούσας ιστοσελίδας είναι η εταιρεία Χαράλαμπος Μορφάκης Λίμιτεδ (Αρ. Εγγραφής HE 9720), 7000 Μενεού, Λάρνακα, Κύπρος. Email: ' . COMPANY_EMAIL . ', τηλέφωνο: ' . COMPANY_PHONE . '.'
+                        'The data controller responsible for personal data collected through this website is Charalampos Morphakis Limited (Registration No. HE 9720), 7550 Kiti, Larnaca, Cyprus. Contact email: ' . COMPANY_EMAIL . ', telephone: ' . COMPANY_PHONE . '.',
+                        'Υπεύθυνος επεξεργασίας για τα προσωπικά δεδομένα που συλλέγονται μέσω της παρούσας ιστοσελίδας είναι η εταιρεία Χαράλαμπος Μορφάκης Λίμιτεδ (Αρ. Εγγραφής HE 9720), 7550 Κίτι, Λάρνακα, Κύπρος. Email: ' . COMPANY_EMAIL . ', τηλέφωνο: ' . COMPANY_PHONE . '.'
                     )) ?>
                 </p>
             </div>

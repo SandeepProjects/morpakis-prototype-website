@@ -1,15 +1,15 @@
 # Morphakis — Charalampos Morphakis Limited
 
-> Traditional Cypriot pickles, olives, capers, fruit jams, Cyprus table sweets, canned foods, and sauces produced in Meneou, Larnaca since 1957.
+> Traditional Cypriot pickles, olives, capers, fruit jams, Cyprus table sweets, canned foods, and sauces produced in Kiti, Larnaca since 1957.
 
 ## Company Identity
 - Brand: Morphakis (Μορφάκης)
 - Legal Name: Charalampos Morphakis Limited (Χαράλαμπος Μορφάκης Λίμιτεδ)
 - Registration No.: HE 9720 (incorporated 13 July 1977; family enterprise active since 1957)
-- Location: 7000 Meneou, Larnaca, Cyprus
+- Location: 7550 Kiti, Larnaca, Cyprus
 - Telephone: +357 24 422749
 - Fax: +357 24 424722
-- Email: ch.morphakis@cytanet.com.cy
+- Email: ch.morpakis@cytanet.com.cy
 - Languages: English (`en`) and Greek (`el`)
 
 ## Product Catalogue (79 SKUs across 5 Categories)

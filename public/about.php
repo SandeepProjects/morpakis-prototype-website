@@ -12,8 +12,8 @@ $counts = get_category_counts();
 
 $pageTitle = t('Our Story Since 1957', 'Η Ιστορία μας από το 1957') . ' | ' . SITE_NAME;
 $pageDescription = t(
-    'Learn about Charalampos Morphakis Limited: family food production, pickling, jams, canned foods, sauces, and Cyprus table sweets since 1957 in Meneou, Larnaca.',
-    'Μάθετε για τη Χαράλαμπος Μορφάκης Λίμιτεδ: οικογενειακή παραγωγή τουρσιών, μαρμελάδων, κονσερβών, σαλτσών και γλυκών κουταλιού από το 1957 στο Μενεού Λάρνακας.'
+    'Learn about Charalampos Morphakis Limited: family food production, pickling, jams, canned foods, sauces, and Cyprus table sweets since 1957 in Kiti, Larnaca.',
+    'Μάθετε για τη Χαράλαμπος Μορφάκης Λίμιτεδ: οικογενειακή παραγωγή τουρσιών, μαρμελάδων, κονσερβών, σαλτσών και γλυκών κουταλιού από το 1957 στο Κίτι Λάρνακας.'
 );
 $activeNav = 'about';
 
@@ -34,8 +34,8 @@ require_once __DIR__ . '/../includes/header.php';
         </h1>
         <p class="page-hero-lead">
             <?= e(t(
-                'Charalampos Morphakis Limited is a family-run Cypriot food producer based in Meneou, Larnaca District, continuing two generations of food pickling and preserving experience.',
-                'Η Χαράλαμπος Μορφάκης Λίμιτεδ είναι οικογενειακή κυπριακή επιχείρηση τροφίμων με έδρα το Μενεού Λάρνακας, που συνεχίζει την παράδοση δύο γενεών στα τουρσιά, τις μαρμελάδες και τα παραδοσιακά γλυκά.'
+                'Charalampos Morphakis Limited is a family-run Cypriot food producer based in Kiti, Larnaca District, continuing two generations of food pickling and preserving experience.',
+                'Η Χαράλαμπος Μορφάκης Λίμιτεδ είναι οικογενειακή κυπριακή επιχείρηση τροφίμων με έδρα το Κίτι Λάρνακας, που συνεχίζει την παράδοση δύο γενεών στα τουρσιά, τις μαρμελάδες και τα παραδοσιακά γλυκά.'
             )) ?>
         </p>
     </div>
@@ -47,12 +47,12 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="heritage-grid heritage-grid--spaced">
             <div>
                 <h2 class="editorial-heading">
-                    <?= e(t('Based in Meneou, Larnaca District', 'Με Έδρα το Μενεού, Επαρχία Λάρνακας')) ?>
+                    <?= e(t('Based in Kiti, Larnaca District', 'Με Έδρα το Κίτι, Επαρχία Λάρνακας')) ?>
                 </h2>
                 <p class="editorial-copy">
                     <?= e(t(
-                        'Our food production began in 1957. Operating from the agricultural district of Meneou in Larnaca, our recipes are shaped around the everyday Cypriot kitchen and meze table.',
-                        'Η πορεία μας στην παραγωγή και συντήρηση τροφίμων ξεκίνησε το 1957. Από την αγροτική περιοχή του Μενεού στη Λάρνακα, οι συνταγές μας ακολουθούν την κυπριακή κουζίνα και το καθημερινό τραπέζι.'
+                        'Our food production began in 1957. Operating from the agricultural district of Kiti in Larnaca, our recipes are shaped around the everyday Cypriot kitchen and meze table.',
+                        'Η πορεία μας στην παραγωγή και συντήρηση τροφίμων ξεκίνησε το 1957. Από την αγροτική περιοχή του Κιτίου στη Λάρνακα, οι συνταγές μας ακολουθούν την κυπριακή κουζίνα και το καθημερινό τραπέζι.'
                     )) ?>
                 </p>
                 <p class="editorial-copy">
@@ -85,7 +85,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
                 <div class="jar-vignette-caption">
-                    <?= e(t('Signature Morphakis pickles & olives produced in Meneou', 'Χαρακτηριστικά τουρσιά και ελιές Μορφάκης από το Μενεού')) ?>
+                    <?= e(t('Signature Morphakis pickles & olives produced in Kiti', 'Χαρακτηριστικά τουρσιά και ελιές Μορφάκης από το Κίτι')) ?>
                 </div>
             </div>
         </div>
@@ -125,7 +125,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="milestone-date milestone-date--gold"><?= e(t('Today', 'Σήμερα')) ?></div>
                     <div class="milestone-title"><?= e(t('Five Core Product Ranges', 'Πέντε Σειρές Προϊόντων')) ?></div>
                     <div class="milestone-desc">
-                        <?= e(t('Offering ' . $counts['all'] . ' distinct catalogue items in retail and foodservice pack sizes from Meneou, Larnaca.', 'Παραγωγή ' . $counts['all'] . ' προϊόντων σε συσκευασίες λιανικής και εστίασης από το Μενεού Λάρνακας.')) ?>
+                        <?= e(t('Offering ' . $counts['all'] . ' distinct catalogue items in retail and foodservice pack sizes from Kiti, Larnaca.', 'Παραγωγή ' . $counts['all'] . ' προϊόντων σε συσκευασίες λιανικής και εστίασης από το Κίτι Λάρνακας.')) ?>
                     </div>
                 </div>
             </div>
@@ -171,8 +171,8 @@ require_once __DIR__ . '/../includes/header.php';
                 </p>
                 <p class="editorial-copy">
                     <?= e(t(
-                        'For specific SKU details, bulk catering formats, or company history enquiries, contact our office in Meneou directly.',
-                        'Για πληροφορίες κωδικών, συσκευασίες εστίασης ή εταιρικές ερωτήσεις, επικοινωνήστε απευθείας με το γραφείο μας στο Μενεού.'
+                        'For specific SKU details, bulk catering formats, or company history enquiries, contact our office in Kiti directly.',
+                        'Για πληροφορίες κωδικών, συσκευασίες εστίασης ή εταιρικές ερωτήσεις, επικοινωνήστε απευθείας με το γραφείο μας στο Κίτι.'
                     )) ?>
                 </p>
             </div>

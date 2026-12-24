@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <input type="search"
                        id="productSearchInput"
                        class="filter-search-input"
-                       placeholder="<?= e(t('Search product name or size (e.g. Gherkins, ελιες, 340g, 2.5 kg)...', 'Αναζήτηση προϊόντος ή μεγέθους (π.χ. Αγγουράκια, ελιες, 340g)...')) ?>"
+                       placeholder="<?= e(t('Search products, ελιές, 340g...', 'Αναζήτηση προϊόντος, 340g...')) ?>"
                        aria-label="<?= e(t('Search products', 'Αναζήτηση προϊόντων')) ?>">
                 <button type="button"
                         id="clearSearchBtn"
@@ -133,6 +133,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <!-- Product Grid -->
+        <h2 class="visually-hidden"><?= e(t('Product Catalogue Results', 'Αποτελέσματα Καταλόγου Προϊόντων')) ?></h2>
         <div class="product-grid" id="productsCatalogGrid">
             <?php
             foreach ($allProducts as $product) {
@@ -217,18 +218,19 @@ require_once __DIR__ . '/../includes/header.php';
 </section>
 
 <!-- ItemList & BreadcrumbList Schema.org -->
+<?php $_langSuffix = CURRENT_LANG === 'el' ? '&lang=el' : ''; $_langQuery = CURRENT_LANG === 'el' ? '?lang=el' : ''; ?>
 <script type="application/ld+json">
 <?= json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'ItemList',
-    'name' => 'Morphakis Product Catalogue',
+    'name' => t('Morphakis Product Catalogue', 'Κατάλογος Προϊόντων Μορφάκης'),
     'numberOfItems' => count($allProducts),
     'itemListElement' => array_map(
         static fn($p, $idx) => [
             '@type' => 'ListItem',
             'position' => $idx + 1,
-            'name' => $p['name_en'],
-            'url' => abs_url('/product.php?slug=' . urlencode($p['slug'])),
+            'name' => CURRENT_LANG === 'el' ? ($p['name_el'] ?: $p['name_en']) : $p['name_en'],
+            'url' => abs_url('/product.php?slug=' . urlencode($p['slug']) . $_langSuffix),
         ],
         $allProducts,
         array_keys($allProducts)
@@ -237,8 +239,8 @@ require_once __DIR__ . '/../includes/header.php';
 </script>
 <script type="application/ld+json">
 <?= render_breadcrumb_schema([
-    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php'],
-    ['name' => t('Products', 'Προϊόντα'), 'url' => '/products.php'],
+    ['name' => t('Home', 'Αρχική'), 'url' => '/index.php' . $_langQuery],
+    ['name' => t('Products', 'Προϊόντα'), 'url' => '/products.php' . $_langQuery],
 ]) ?>
 </script>
 
