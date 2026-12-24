@@ -45,6 +45,12 @@ $_searchBlob = normalize_search_text(implode(' ', [
 
 // Support server-rendered category filtering when ?category= is passed
 $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' && $_cardCat !== $requestedCategory;
+$_eagerThreshold = isset($_cardEagerLimit) ? (int)$_cardEagerLimit : 0;
+$_isEagerCard = !$_isHiddenInitially && $_eagerThreshold > 0 && (($_visibleCardIndex ?? 99) < $_eagerThreshold);
+$_isPrimaryLcpCard = $_isEagerCard && (($_visibleCardIndex ?? 99) === 0);
+if (!$_isHiddenInitially && isset($_visibleCardIndex)) {
+    $_visibleCardIndex++;
+}
 ?>
 <article class="product-card product-card-item<?= $_isHiddenInitially ? ' is-hidden' : '' ?>"
          data-category="<?= e($_cardCat) ?>"
@@ -54,11 +60,12 @@ $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' 
         <a href="<?= url('/product.php?slug=' . urlencode($_cardSlug)) ?>"
            aria-label="<?= e($_cardName . ' — ' . t('View product details', 'Δείτε λεπτομέρειες προϊόντος')) ?>">
             <picture>
-                <source srcset="<?= asset($_cardImage) ?>" type="image/webp">
+                <source srcset="<?= e(product_thumb_srcset($_cardImage)) ?>"
+                        sizes="(max-width: 639px) 220px, (max-width: 1023px) 240px, 210px"
+                        type="image/webp">
                 <img src="<?= asset($_cardImageFallback) ?>"
                      alt="<?= e($_cardName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
-                     loading="lazy"
-                     decoding="async"
+                     <?= $_isEagerCard ? ($_isPrimaryLcpCard ? 'fetchpriority="high" decoding="sync"' : 'decoding="sync"') : 'loading="lazy" decoding="async"' ?>
                      width="200"
                      height="200">
             </picture>

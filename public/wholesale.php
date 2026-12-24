@@ -173,19 +173,41 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <div class="production-photo-frame">
-                    <!-- REPLACE: real photo from client -->
-                    <picture>
-                        <source srcset="<?= asset('/assets/production/concept-cartons-closeup-800w.webp') ?> 800w, <?= asset('/assets/production/concept-cartons-closeup.webp') ?> 1600w"
-                                sizes="(max-width: 1023px) 100vw, 46vw"
-                                type="image/webp">
-                        <img src="<?= asset('/assets/production/concept-cartons-closeup.webp') ?>"
-                             alt="<?= e(t('Stacked kraft shipping cartons beside glass jars of pickles and a catering tin on a steel table', 'Στοιβαγμένα χαρτοκιβώτια δίπλα σε γυάλινα βάζα τουρσί και επαγγελματική κονσέρβα')) ?>"
-                             width="1600"
-                             height="1066"
-                             loading="lazy"
-                             decoding="async">
-                    </picture>
+                <div class="cartons-stage">
+                    <div class="production-photo-frame">
+                        <!-- REPLACE: real photo from client -->
+                        <picture>
+                            <source srcset="<?= asset('/assets/production/concept-cartons-closeup-800w.webp') ?> 800w, <?= asset('/assets/production/concept-cartons-closeup.webp') ?> 1600w"
+                                    sizes="(max-width: 1023px) 100vw, 46vw"
+                                    type="image/webp">
+                            <img src="<?= asset('/assets/production/concept-cartons-closeup.webp') ?>"
+                                 alt="<?= e(t('Stacked plain kraft cartons with blank red panels on a brushed steel packing table', 'Στοιβαγμένα χαρτοκιβώτια με κόκκινο πλαίσιο σε ανοξείδωτο τραπέζι συσκευασίας')) ?>"
+                                 width="1600"
+                                 height="1066"
+                                 loading="lazy"
+                                 decoding="async">
+                        </picture>
+                    </div>
+                    <div class="cartons-products-row" aria-label="<?= e(t('Representative Morphakis jars and canned packs', 'Ενδεικτικά βάζα και κονσέρβες Μορφάκης')) ?>">
+                        <a href="<?= url('/product.php?slug=hummus-tahini') ?>" class="cartons-product-cutout" title="<?= e(t('Hummus with Tahini', 'Χούμμοι με Ταχίνι')) ?>">
+                            <picture>
+                                <source srcset="<?= e(product_thumb_srcset('/assets/products/hummus-tahini.webp')) ?>" sizes="120px" type="image/webp">
+                                <img src="<?= asset('/assets/products/hummus-tahini.png') ?>" alt="<?= e(t('Hummus with Tahini tin', 'Κονσέρβα Χούμμοι με Ταχίνι Μορφάκης')) ?>" width="120" height="120" loading="lazy" decoding="async">
+                            </picture>
+                        </a>
+                        <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="cartons-product-cutout" title="<?= e(t('Stuffed Green Olives with Pimento', 'Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>">
+                            <picture>
+                                <source srcset="<?= e(product_thumb_srcset('/assets/products/pimento-stuffed-olives.webp')) ?>" sizes="120px" type="image/webp">
+                                <img src="<?= asset('/assets/products/pimento-stuffed-olives.png') ?>" alt="<?= e(t('Stuffed Green Olives jar', 'Βάζο Ελιές Γεμιστές Μορφάκης')) ?>" width="120" height="120" loading="lazy" decoding="async">
+                            </picture>
+                        </a>
+                        <a href="<?= url('/product.php?slug=pickled-gherkins') ?>" class="cartons-product-cutout" title="<?= e(t('Pickled Gherkins', 'Αγγουράκια Ξυδάτα')) ?>">
+                            <picture>
+                                <source srcset="<?= e(product_thumb_srcset('/assets/products/pickled-gherkins.webp')) ?>" sizes="120px" type="image/webp">
+                                <img src="<?= asset('/assets/products/pickled-gherkins.png') ?>" alt="<?= e(t('Pickled Gherkins jar', 'Βάζο Αγγουράκια Ξυδάτα Μορφάκης')) ?>" width="120" height="120" loading="lazy" decoding="async">
+                            </picture>
+                        </a>
+                    </div>
                 </div>
             </div>
 

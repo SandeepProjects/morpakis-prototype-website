@@ -62,7 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
             <!-- Left: Contact Details -->
             <div>
                 <h2 class="contact-column-title">
-                    <?= e(t('Company Office', 'Στοιχεία Επικοινωνίας')) ?>
+                    <?= e(t('Company office', 'Στοιχεία επικοινωνίας')) ?>
                 </h2>
 
                 <div class="contact-details-list">
@@ -106,7 +106,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <img src="<?= asset('/assets/icons/mail.svg') ?>" width="20" height="20" alt="" aria-hidden="true">
                         </div>
                         <div>
-                            <strong class="contact-detail-label"><?= e(t('Email Address', 'Ηλεκτρονικό Ταχυδρομείο')) ?></strong>
+                            <strong class="contact-detail-label"><?= e(t('Email address', 'Ηλεκτρονικό ταχυδρομείο')) ?></strong>
                             <a href="mailto:<?= COMPANY_EMAIL ?>" class="contact-detail-value">
                                 <?= COMPANY_EMAIL ?>
                             </a>
@@ -117,7 +117,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="contact-visit-card">
                     <div class="contact-visit-head">
                         <img src="<?= asset('/assets/icons/clock.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                        <span><?= e(t('Visits & Collections', 'Επισκέψεις & Παραλαβές')) ?></span>
+                        <span><?= e(t('Visits & collections', 'Επισκέψεις & παραλαβές')) ?></span>
                     </div>
                     <p class="contact-visit-copy">
                         <?= e(t(
@@ -134,7 +134,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="contact-visit-card">
                     <div class="contact-visit-head">
                         <img src="<?= asset('/assets/icons/file-text.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                        <span><?= e(t('Need Wholesale Terms or PDFs?', 'Χρειάζεστε Όρους Χονδρικής ή PDF;')) ?></span>
+                        <span><?= e(t('Need wholesale terms or PDFs?', 'Χρειάζεστε όρους χονδρικής ή PDF;')) ?></span>
                     </div>
                     <p class="contact-visit-copy">
                         <?= e(t(

@@ -29,7 +29,7 @@ if (!$product) {
                 <img src="<?= asset('/assets/icons/search.svg') ?>" width="28" height="28" alt="" aria-hidden="true">
             </div>
             <h1 class="not-found-title">
-                <?= e(t('Product Not Found', 'Το προϊόν δεν βρέθηκε')) ?>
+                <?= e(t('Product not found', 'Το προϊόν δεν βρέθηκε')) ?>
             </h1>
             <p class="not-found-desc">
                 <?= e(t(
@@ -210,7 +210,7 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 
                 <div>
                     <h2 class="product-desc-heading">
-                        <?= e(t('Product Description', 'Περιγραφή Προϊόντος')) ?>
+                        <?= e(t('Product description', 'Περιγραφή προϊόντος')) ?>
                     </h2>
                     <p class="editorial-copy">
                         <?= nl2br(e($pDesc)) ?>

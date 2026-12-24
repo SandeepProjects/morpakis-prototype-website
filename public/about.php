@@ -46,7 +46,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="heritage-grid heritage-grid--spaced">
             <div>
                 <h2 class="editorial-heading">
-                    <?= e(t('Based in Kiti, Larnaca District', 'Με Έδρα το Κίτι, Επαρχία Λάρνακας')) ?>
+                    <?= e(t('Based in Kiti, Larnaca district', 'Με έδρα το Κίτι, επαρχία Λάρνακας')) ?>
                 </h2>
                 <p class="editorial-copy">
                     <?= e(t(
@@ -93,7 +93,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="history-panel">
             <div class="history-panel-head">
                 <img src="<?= asset('/assets/icons/file-text.svg') ?>" width="24" height="24" alt="" aria-hidden="true">
-                <h2><?= e(t('Company History & Legal Identity', 'Εταιρική Ιστορία & Νομική Ταυτότητα')) ?></h2>
+                <h2><?= e(t('Company history & legal identity', 'Εταιρική ιστορία & νομική ταυτότητα')) ?></h2>
             </div>
 
             <p class="editorial-copy">
@@ -105,24 +105,24 @@ require_once __DIR__ . '/../includes/header.php';
 
             <div class="milestone-grid">
                 <div class="milestone-card">
-                    <div class="milestone-date milestone-date--crimson">1957</div>
-                    <div class="milestone-title"><?= e(t('Family Production Begins', 'Έναρξη Παραγωγής')) ?></div>
+                    <div class="milestone-date">1957</div>
+                    <div class="milestone-title"><?= e(t('Family production begins', 'Έναρξη παραγωγής')) ?></div>
                     <div class="milestone-desc">
                         <?= e(t('Family-run food preserving and pickling begins in Cyprus, including traditional piccalilli mustard pickles.', 'Ξεκινά η οικογενειακή παραγωγή τουρσιών και συντηρημένων τροφίμων, συμπεριλαμβανομένων των πικλών μουστάρδας.')) ?>
                     </div>
                 </div>
 
                 <div class="milestone-card">
-                    <div class="milestone-date milestone-date--olive"><?= e(t(COMPANY_INCORPORATED_DATE_EN, COMPANY_INCORPORATED_DATE_EL)) ?></div>
-                    <div class="milestone-title"><?= e(t('Corporate Registration', 'Επίσημη Εγγραφή HE 9720')) ?></div>
+                    <div class="milestone-date"><?= e(t(COMPANY_INCORPORATED_DATE_EN, COMPANY_INCORPORATED_DATE_EL)) ?></div>
+                    <div class="milestone-title"><?= e(t('Corporate registration', 'Επίσημη εγγραφή HE 9720')) ?></div>
                     <div class="milestone-desc">
                         <?= e(t('Charalampos Morphakis Limited incorporated under registration number HE 9720.', 'Σύσταση της Χαράλαμπος Μορφάκης Λίμιτεδ με αριθμό εγγραφής HE 9720.')) ?>
                     </div>
                 </div>
 
                 <div class="milestone-card">
-                    <div class="milestone-date milestone-date--gold"><?= e(t('Today', 'Σήμερα')) ?></div>
-                    <div class="milestone-title"><?= e(t('Five Core Product Ranges', 'Πέντε Σειρές Προϊόντων')) ?></div>
+                    <div class="milestone-date"><?= e(t('Today', 'Σήμερα')) ?></div>
+                    <div class="milestone-title"><?= e(t('Five core product ranges', 'Πέντε σειρές προϊόντων')) ?></div>
                     <div class="milestone-desc">
                         <?= e(t('Offering ' . $counts['all'] . ' distinct catalogue items in retail and foodservice pack sizes from Kiti, Larnaca.', 'Παραγωγή ' . $counts['all'] . ' προϊόντων σε συσκευασίες λιανικής και εστίασης από το Κίτι Λάρνακας.')) ?>
                     </div>
@@ -160,7 +160,7 @@ require_once __DIR__ . '/../includes/header.php';
 
             <div>
                 <h2 class="editorial-heading">
-                    <?= e(t('From Everyday Pantries to Hospitality Tables', 'Από το Καθημερινό Τραπέζι στη Φιλοξενία')) ?>
+                    <?= e(t('From everyday pantries to hospitality tables', 'Από το καθημερινό τραπέζι στη φιλοξενία')) ?>
                 </h2>
                 <p class="editorial-copy">
                     <?= e(t(

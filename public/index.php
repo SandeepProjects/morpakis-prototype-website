@@ -97,12 +97,15 @@ foreach ($shelfSlugs as $sSlug) {
                        role="listitem"
                        title="<?= e($spName) ?>">
                         <picture>
-                            <source srcset="<?= asset($sp['image']) ?>" type="image/webp">
+                            <source srcset="<?= e(product_thumb_srcset($sp['image'])) ?>"
+                                    sizes="(max-width: 639px) 120px, 180px"
+                                    type="image/webp">
                             <img src="<?= asset($sp['image_fallback']) ?>"
                                  alt="<?= e($spName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
                                  width="200"
                                  height="200"
-                                 <?= $idx < 3 ? 'fetchpriority="high" decoding="sync"' : 'decoding="async"' ?>>
+                                 fetchpriority="high"
+                                 decoding="sync">
                         </picture>
                     </a>
                 <?php endforeach; ?>
@@ -131,7 +134,7 @@ foreach ($shelfSlugs as $sSlug) {
             <a href="<?= url('/products.php?category=pickles') ?>" class="category-card">
                 <div class="category-jar-stage">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/pickled-gherkins.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/pickled-gherkins.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/pickled-gherkins.png') ?>" alt="" width="110" height="110" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -148,7 +151,7 @@ foreach ($shelfSlugs as $sSlug) {
             <a href="<?= url('/products.php?category=jams') ?>" class="category-card">
                 <div class="category-jar-stage">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/strawberry-jam.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/strawberry-jam.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/strawberry-jam.png') ?>" alt="" width="110" height="110" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -165,7 +168,7 @@ foreach ($shelfSlugs as $sSlug) {
             <a href="<?= url('/products.php?category=sweets') ?>" class="category-card">
                 <div class="category-jar-stage">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/walnuts-table-sweet.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/walnuts-table-sweet.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/walnuts-table-sweet.png') ?>" alt="" width="110" height="110" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -182,7 +185,7 @@ foreach ($shelfSlugs as $sSlug) {
             <a href="<?= url('/products.php?category=canned') ?>" class="category-card">
                 <div class="category-jar-stage">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/hummus-tahini.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/hummus-tahini.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/hummus-tahini.png') ?>" alt="" width="110" height="110" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -199,7 +202,7 @@ foreach ($shelfSlugs as $sSlug) {
             <a href="<?= url('/products.php?category=sauces') ?>" class="category-card">
                 <div class="category-jar-stage">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/mint-sauce-concentrated.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/mint-sauce-concentrated.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/mint-sauce-concentrated.png') ?>" alt="" width="110" height="110" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -385,7 +388,7 @@ foreach ($shelfSlugs as $sSlug) {
             <div class="feature-card feature-card--white">
                 <div class="serving-card-media">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/pickled-gherkins.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/pickled-gherkins.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/pickled-gherkins.png') ?>" alt="<?= e(t('Pickled Gherkins', 'Αγγουράκια Ξυδάτα')) ?>" width="120" height="120" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -403,7 +406,7 @@ foreach ($shelfSlugs as $sSlug) {
             <div class="feature-card feature-card--white">
                 <div class="serving-card-media">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/pimento-stuffed-olives.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/pimento-stuffed-olives.png') ?>" alt="<?= e(t('Stuffed Green Olives', 'Ελιές Πράσινες Γεμιστές')) ?>" width="120" height="120" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -421,7 +424,7 @@ foreach ($shelfSlugs as $sSlug) {
             <div class="feature-card feature-card--white">
                 <div class="serving-card-media">
                     <picture>
-                        <source srcset="<?= asset('/assets/products/walnuts-table-sweet.webp') ?>" type="image/webp">
+                        <source srcset="<?= e(product_thumb_srcset('/assets/products/walnuts-table-sweet.webp')) ?>" sizes="(max-width: 639px) 160px, 180px" type="image/webp">
                         <img src="<?= asset('/assets/products/walnuts-table-sweet.png') ?>" alt="<?= e(t('Walnuts Table Sweet', 'Γλυκό του Κουταλιού Καρυδάκι')) ?>" width="120" height="120" loading="lazy" decoding="async">
                     </picture>
                 </div>

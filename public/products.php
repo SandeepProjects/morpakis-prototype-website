@@ -136,9 +136,12 @@ require_once __DIR__ . '/../includes/header.php';
         <h2 class="visually-hidden"><?= e(t('Product Catalogue Results', 'Αποτελέσματα Καταλόγου Προϊόντων')) ?></h2>
         <div class="product-grid" id="productsCatalogGrid">
             <?php
+            $_visibleCardIndex = 0;
+            $_cardEagerLimit = 4;
             foreach ($allProducts as $product) {
                 require __DIR__ . '/../includes/product-card.php';
             }
+            unset($_visibleCardIndex, $_cardEagerLimit);
             ?>
         </div>
 

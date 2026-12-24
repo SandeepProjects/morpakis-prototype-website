@@ -26,10 +26,10 @@ require_once __DIR__ . '/../includes/header.php';
             <span class="breadcrumbs-current"><?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?></span>
         </nav>
         <h1 class="page-hero-title">
-            <?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?>
+            <?= e(t('Privacy policy', 'Πολιτική απορρήτου')) ?>
         </h1>
         <p class="page-hero-lead">
-            <?= e(t('Last Updated: December 2026', 'Τελευταία Ενημέρωση: Δεκέμβριος 2026')) ?>
+            <?= e(t('Last updated: December 2026', 'Τελευταία ενημέρωση: Δεκέμβριος 2026')) ?>
         </p>
     </div>
 </div>
@@ -38,7 +38,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="container container-narrow">
         <div class="legal-stack">
             <div>
-                <h2>1. <?= e(t('Data Controller', 'Υπεύθυνος Επεξεργασίας')) ?></h2>
+                <h2>1. <?= e(t('Data controller', 'Υπεύθυνος επεξεργασίας')) ?></h2>
                 <p>
                     <?= e(t(
                         'The data controller responsible for personal data collected through this website is Charalampos Morphakis Limited (Registration No. HE 9720), 7550 Kiti, Larnaca, Cyprus. Contact email: ' . COMPANY_EMAIL . ', telephone: ' . COMPANY_PHONE . '.',
@@ -48,7 +48,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>2. <?= e(t('Information You Submit via Forms', 'Δεδομένα που Υποβάλλετε μέσω των Φορμών')) ?></h2>
+                <h2>2. <?= e(t('Information you submit via forms', 'Δεδομένα που υποβάλλετε μέσω των φορμών')) ?></h2>
                 <p>
                     <?= e(t(
                         'When you submit the Contact or Wholesale Enquiry form, we collect only the details you provide: your name, email address, optional telephone number, company name (for wholesale enquiries), enquiry category, product interest, optional destination country, pack preference, estimated quantity, preferred reply method, and message text. We also record a submission timestamp, selected website language, reference code, and a keyed cryptographic hash of your IP address for spam and abuse protection.',
@@ -58,7 +58,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>3. <?= e(t('Purpose, Storage & Email Delivery', 'Σκοπός, Αποθήκευση & Αποστολή')) ?></h2>
+                <h2>3. <?= e(t('Purpose, storage & email delivery', 'Σκοπός, αποθήκευση & αποστολή')) ?></h2>
                 <p>
                     <?= e(t(
                         'Your enquiry is transmitted to our company email inbox and stored in a protected server enquiry log so no message is lost if email delivery encounters a temporary delay. We process these details solely to respond to your enquiry or trade request and to maintain business records (GDPR Article 6(1)(b) and 6(1)(f)). We do not sell or share your personal data with third-party marketers.',
@@ -68,17 +68,17 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>4. <?= e(t('Essential Session Cookie & Self-Hosted Web Fonts', 'Απαραίτητο Cookie Συνεδρίας & Τοπικές Γραμματοσειρές')) ?></h2>
+                <h2>4. <?= e(t('Essential session cookie & self-hosted web fonts', 'Απαραίτητο cookie συνεδρίας & τοπικές γραμματοσειρές')) ?></h2>
                 <p>
                     <?= e(t(
-                        'This website sets one essential PHP session cookie (PHPSESSID) strictly required to store your selected language (English or Greek), protect forms against Cross-Site Request Forgery (CSRF), enforce anti-spam submission timing, and retain validation feedback across redirects. No advertising, analytics, or third-party tracking cookies are set. All web fonts (Manrope and Playfair Display) are self-hosted directly on this website so your browser makes zero third-party requests to external font servers.',
-                        'Η ιστοσελίδα χρησιμοποιεί ένα απολύτως απαραίτητο cookie συνεδρίας (PHPSESSID) μόνο για την αποθήκευση της επιλεγμένης γλώσσας (Αγγλικά ή Ελληνικά), την προστασία των φορμών (CSRF), τον έλεγχο χρόνου υποβολής και τη διατήρηση μηνυμάτων επικύρωσης. Δεν χρησιμοποιούνται διαφημιστικά cookies ή τρίτοι ιχνηλάτες. Όλες οι γραμματοσειρές (Manrope και Playfair Display) φιλοξενούνται τοπικά στον διακομιστή μας, χωρίς αιτήματα σε εξωτερικούς παρόχους.'
+                        'This website sets one essential PHP session cookie (PHPSESSID) strictly required to store your selected language (English or Greek), protect forms against Cross-Site Request Forgery (CSRF), enforce anti-spam submission timing, and retain validation feedback across redirects. No advertising, analytics, or third-party tracking cookies are set. All web fonts (Manrope, Fraunces, EB Garamond, and JetBrains Mono) are self-hosted directly on this website so your browser makes zero third-party requests to external font servers.',
+                        'Η ιστοσελίδα χρησιμοποιεί ένα απολύτως απαραίτητο cookie συνεδρίας (PHPSESSID) μόνο για την αποθήκευση της επιλεγμένης γλώσσας (Αγγλικά ή Ελληνικά), την προστασία των φορμών (CSRF), τον έλεγχο χρόνου υποβολής και τη διατήρηση μηνυμάτων επικύρωσης. Δεν χρησιμοποιούνται διαφημιστικά cookies ή τρίτοι ιχνηλάτες. Όλες οι γραμματοσειρές (Manrope, Fraunces, EB Garamond και JetBrains Mono) φιλοξενούνται τοπικά στον διακομιστή μας, χωρίς αιτήματα σε εξωτερικούς παρόχους.'
                     )) ?>
                 </p>
             </div>
 
             <div>
-                <h2>5. <?= e(t('Retention & Security', 'Διάρκεια Διατήρησης & Ασφάλεια')) ?></h2>
+                <h2>5. <?= e(t('Retention & security', 'Διάρκεια διατήρησης & ασφάλεια')) ?></h2>
                 <p>
                     <?= e(t(
                         'Enquiry records are retained only as long as reasonably necessary to handle your enquiry and any resulting commercial correspondence, or as required by Cyprus law. Access to server enquiry logs is restricted to authorised personnel.',
@@ -88,7 +88,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>6. <?= e(t('Your Rights Under GDPR', 'Τα Δικαιώματά σας βάσει GDPR')) ?></h2>
+                <h2>6. <?= e(t('Your rights under GDPR', 'Τα δικαιώματά σας βάσει GDPR')) ?></h2>
                 <p>
                     <?= e(t(
                         'Under Regulation (EU) 2016/679 (GDPR), you have the right to request access to, rectification of, or erasure of your personal data, and to restrict or object to processing. To exercise these rights, please email ' . COMPANY_EMAIL . '. You also have the right to lodge a complaint with the Office of the Commissioner for Personal Data Protection in the Republic of Cyprus.',

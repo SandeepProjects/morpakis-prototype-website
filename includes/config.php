@@ -400,3 +400,17 @@ function get_catalogue_pdfs(): array
 
     return $pdfs;
 }
+
+/**
+ * Return responsive srcset combining the 320w WebP thumbnail and 500w WebP cut-out when available.
+ */
+function product_thumb_srcset(string $webpPath): string
+{
+    if (str_starts_with($webpPath, '/assets/products/') && str_ends_with($webpPath, '.webp')) {
+        $thumbPath = '/assets/products/thumbs/' . basename($webpPath);
+        if (is_file(__DIR__ . '/../public' . $thumbPath)) {
+            return asset($thumbPath) . ' 320w, ' . asset($webpPath) . ' 500w';
+        }
+    }
+    return asset($webpPath);
+}

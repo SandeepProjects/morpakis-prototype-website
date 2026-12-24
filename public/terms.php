@@ -26,7 +26,7 @@ require_once __DIR__ . '/../includes/header.php';
             <span class="breadcrumbs-current"><?= e(t('Terms of Use', 'Όροι Χρήσης')) ?></span>
         </nav>
         <h1 class="page-hero-title">
-            <?= e(t('Terms of Use', 'Όροι Χρήσης')) ?>
+            <?= e(t('Terms of use', 'Όροι χρήσης')) ?>
         </h1>
         <p class="page-hero-lead">
             <?= e(t(COMPANY_LEGAL_NAME_EN . ', Registration No. ' . COMPANY_REG_NO . ' — Last updated: December 2026', COMPANY_LEGAL_NAME_EL . ', Αρ. Εγγραφής ' . COMPANY_REG_NO . ' — Τελευταία ενημέρωση: Δεκέμβριος 2026')) ?>
@@ -38,7 +38,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="container container-narrow">
         <div class="legal-stack">
             <div>
-                <h2>1. <?= e(t('Website Purpose & Information Only', 'Σκοπός Ιστοσελίδας')) ?></h2>
+                <h2>1. <?= e(t('Website purpose & information only', 'Σκοπός ιστοσελίδας')) ?></h2>
                 <p>
                     <?= e(t(
                         'This website is operated by Charalampos Morphakis Limited (' . COMPANY_REG_NO . ') to present our product range and facilitate general and trade enquiries. No online sales, checkout, or binding price offers take place on this site.',
@@ -48,7 +48,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>2. <?= e(t('Intellectual Property', 'Πνευματική Ιδιοκτησία')) ?></h2>
+                <h2>2. <?= e(t('Intellectual property', 'Πνευματική ιδιοκτησία')) ?></h2>
                 <p>
                     <?= e(t(
                         'All Morphakis brand marks, logos, product label artwork, catalogue PDFs, and photography displayed on this website belong to Charalampos Morphakis Limited or are used with permission. Reproduction or commercial redistribution without written consent is not permitted.',
@@ -58,7 +58,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>3. <?= e(t('Product Information & Trade Enquiries', 'Στοιχεία Προϊόντων & Εμπορικά Αιτήματα')) ?></h2>
+                <h2>3. <?= e(t('Product information & trade enquiries', 'Στοιχεία προϊόντων & εμπορικά αιτήματα')) ?></h2>
                 <p>
                     <?= e(t(
                         'Product names, descriptions, and pack sizes are provided for general reference based on our product catalogues and may change subject to seasonal availability and packaging updates. Submitting an enquiry does not create a binding supply contract; commercial terms are agreed separately in writing with our office.',
@@ -68,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>4. <?= e(t('Permitted Use & Liability', 'Αποδεκτή Χρήση & Ευθύνη')) ?></h2>
+                <h2>4. <?= e(t('Permitted use & liability', 'Αποδεκτή χρήση & ευθύνη')) ?></h2>
                 <p>
                     <?= e(t(
                         'You agree not to misuse the website forms, submit automated spam, or attempt to disrupt server availability. While we take reasonable care to keep information accurate and available, this website is provided as-is without warranties of uninterrupted operation.',
@@ -78,7 +78,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div>
-                <h2>5. <?= e(t('Governing Law & Contact', 'Εφαρμοστέο Δίκαιο & Επικοινωνία')) ?></h2>
+                <h2>5. <?= e(t('Governing law & contact', 'Εφαρμοστέο δίκαιο & επικοινωνία')) ?></h2>
                 <p>
                     <?= e(t(
                         'These terms are governed by the laws of the Republic of Cyprus, and the Courts of the Republic of Cyprus have exclusive jurisdiction. Questions regarding these terms or intellectual property may be sent to ' . COMPANY_EMAIL . '.',
