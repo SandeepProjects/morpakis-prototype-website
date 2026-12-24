@@ -6,12 +6,140 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('has-js');
   initMobileDrawer();
+  initHeroShowcase();
   initProductFilters();
   initNavigationFeedback();
   initScrollReveals();
   initFormSubmitGuards();
   initSubmissionConfirmation();
 });
+
+/**
+ * Interactive Hero Multi-Product Showcase (tablist + prev/next + gentle auto-rotate)
+ */
+function initHeroShowcase() {
+  const showcase = document.getElementById('heroShowcase');
+  if (!showcase) return;
+
+  const tabs = Array.from(showcase.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(showcase.querySelectorAll('[role="tabpanel"]'));
+  const prevBtn = document.getElementById('heroPrevBtn');
+  const nextBtn = document.getElementById('heroNextBtn');
+  const counterEl = document.getElementById('heroShowcaseCounter');
+
+  if (!tabs.length || tabs.length !== panels.length) return;
+
+  let activeIndex = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+  let autoTimer = null;
+  let userInteracted = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showSlide(nextIdx, options = {}) {
+    const wrapped = ((nextIdx % tabs.length) + tabs.length) % tabs.length;
+    if (wrapped === activeIndex) return;
+
+    tabs.forEach((tab, idx) => {
+      const selected = idx === wrapped;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+    });
+
+    panels.forEach((panel, idx) => {
+      const selected = idx === wrapped;
+      panel.hidden = !selected;
+      panel.classList.toggle('is-active', selected);
+      panel.classList.remove('is-entering');
+      if (selected && !reducedMotion) {
+        void panel.offsetWidth;
+        panel.classList.add('is-entering');
+      }
+    });
+
+    activeIndex = wrapped;
+    if (counterEl) {
+      counterEl.textContent = `${wrapped + 1} / ${tabs.length}`;
+    }
+    if (options.focusTab) {
+      tabs[wrapped].focus();
+    }
+  }
+
+  function stopAutoRotate() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function startAutoRotate() {
+    if (reducedMotion || userInteracted || document.hidden) return;
+    stopAutoRotate();
+    autoTimer = setInterval(() => {
+      showSlide(activeIndex + 1);
+    }, 5500);
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      userInteracted = true;
+      stopAutoRotate();
+      showSlide(idx);
+    });
+
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        userInteracted = true;
+        stopAutoRotate();
+        showSlide(idx + 1, { focusTab: true });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        userInteracted = true;
+        stopAutoRotate();
+        showSlide(idx - 1, { focusTab: true });
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        userInteracted = true;
+        stopAutoRotate();
+        showSlide(0, { focusTab: true });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        userInteracted = true;
+        stopAutoRotate();
+        showSlide(tabs.length - 1, { focusTab: true });
+      }
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      userInteracted = true;
+      stopAutoRotate();
+      showSlide(activeIndex - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      userInteracted = true;
+      stopAutoRotate();
+      showSlide(activeIndex + 1);
+    });
+  }
+
+  showcase.addEventListener('mouseenter', stopAutoRotate);
+  showcase.addEventListener('mouseleave', startAutoRotate);
+  showcase.addEventListener('focusin', stopAutoRotate);
+  showcase.addEventListener('focusout', () => {
+    if (!showcase.contains(document.activeElement)) startAutoRotate();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoRotate();
+    else startAutoRotate();
+  });
+
+  startAutoRotate();
+}
 
 /**
  * Normalize text for case-insensitive and Greek-tonos-insensitive search

@@ -79,8 +79,8 @@ $primaryFontFile = CURRENT_LANG === 'el'
     <?php if (!empty($pagePreloadHero)): ?>
     <link rel="preload"
           as="image"
-          href="<?= asset('/assets/lifestyle/cyprus-heritage-1960-800w.webp') ?>"
-          imagesrcset="<?= asset('/assets/lifestyle/cyprus-heritage-1960-800w.webp') ?> 900w, <?= asset('/assets/lifestyle/cyprus-heritage-1960.webp') ?> 1376w"
+          href="<?= asset('/assets/lifestyle/cyprus-scenery-hero-800w.webp') ?>"
+          imagesrcset="<?= asset('/assets/lifestyle/cyprus-scenery-hero-800w.webp') ?> 900w, <?= asset('/assets/lifestyle/cyprus-scenery-hero.webp') ?> 1344w"
           imagesizes="100vw"
           fetchpriority="high">
     <?php endif; ?>

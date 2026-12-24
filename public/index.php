@@ -43,18 +43,46 @@ if (count($featuredProducts) < 8) {
 }
 ?>
 
+<?php
+$heroSlugs = [
+    'kiwi-jam',
+    'mango-chutney',
+    'pickled-quail-eggs',
+    'walnuts-table-sweet',
+    'artichoke-bottoms-brine',
+];
+$heroShowcaseProducts = [];
+$heroCategoryNames = [
+    'pickles' => t('Pickled Products', 'Τουρσιά & Ελιές'),
+    'jams' => t('Jams & Marmalades', 'Μαρμελάδες'),
+    'sweets' => t('Table Sweets', 'Γλυκά Κουταλιού'),
+    'canned' => t('Canned Foods', 'Κονσέρβες'),
+    'sauces' => t('Sauces & Condiments', 'Σάλτσες'),
+];
+foreach ($heroSlugs as $hSlug) {
+    $foundHero = find_product_by_slug($hSlug);
+    if ($foundHero) {
+        $heroShowcaseProducts[] = $foundHero;
+    }
+}
+if (empty($heroShowcaseProducts)) {
+    $heroShowcaseProducts = array_slice($featuredProducts, 0, 5);
+}
+$heroTotal = count($heroShowcaseProducts);
+?>
+
 <!-- Hero Section -->
 <section class="hero" aria-label="<?= e(t('Welcome to Morphakis', 'Καλωσορίσατε στη Μορφάκης')) ?>">
     <picture>
-        <source srcset="<?= asset('/assets/lifestyle/cyprus-heritage-1960-800w.webp') ?> 900w, <?= asset('/assets/lifestyle/cyprus-heritage-1960.webp') ?> 1376w"
+        <source srcset="<?= asset('/assets/lifestyle/cyprus-scenery-hero-800w.webp') ?> 900w, <?= asset('/assets/lifestyle/cyprus-scenery-hero.webp') ?> 1344w"
                 sizes="100vw"
                 type="image/webp">
-        <img src="<?= asset('/assets/lifestyle/cyprus-heritage-1960.jpg') ?>"
+        <img src="<?= asset('/assets/lifestyle/cyprus-scenery-hero.jpg') ?>"
              alt=""
              aria-hidden="true"
              class="hero-bg-img"
-             width="1376"
-             height="768"
+             width="1344"
+             height="756"
              fetchpriority="high"
              decoding="sync">
     </picture>
@@ -120,37 +148,101 @@ if (count($featuredProducts) < 8) {
             </div>
         </div>
 
-        <!-- Hero Showcase: Featured Product Card -->
+        <!-- Hero Showcase: Interactive Multi-Product Stage Across All 5 Ranges -->
         <div class="hero-showcase">
-            <div class="hero-card-featured">
-                <div class="hero-product-stage">
-                    <picture>
-                        <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
-                        <img src="<?= asset('/assets/products/pimento-stuffed-olives.png') ?>"
-                             alt="<?= e(t('Morphakis Stuffed Green Olives with Pimento', 'Μορφάκης Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>"
-                             class="hero-main-jar"
-                             width="230"
-                             height="230"
-                             decoding="sync">
-                    </picture>
+            <div class="hero-card-featured" id="heroShowcase" data-total="<?= $heroTotal ?>">
+                <div class="hero-showcase-head">
+                    <span class="hero-showcase-label">
+                        <?= e(t('Catalogue Highlights', 'Επιλογές Καταλόγου')) ?>
+                    </span>
+                    <div class="hero-showcase-controls">
+                        <button type="button"
+                                class="hero-nav-btn"
+                                id="heroPrevBtn"
+                                aria-label="<?= e(t('Previous highlighted product', 'Προηγούμενο προϊόν')) ?>">
+                            ←
+                        </button>
+                        <span class="hero-counter" id="heroShowcaseCounter" aria-live="polite">1 / <?= $heroTotal ?></span>
+                        <button type="button"
+                                class="hero-nav-btn"
+                                id="heroNextBtn"
+                                aria-label="<?= e(t('Next highlighted product', 'Επόμενο προϊόν')) ?>">
+                            →
+                        </button>
+                    </div>
                 </div>
 
-                <div class="hero-product-info">
-                    <div class="hero-recipe-tag">
-                        <?= e(t('Pickled Products · Retail & Catering', 'Τουρσιά & Ελιές · Λιανική & Εστίαση')) ?>
-                    </div>
-                    <h2 class="hero-product-title">
-                        <?= e(t('Stuffed Green Olives with Pimento', 'Ελιές Πράσινες Γεμιστές με Πιπεριά')) ?>
-                    </h2>
-                    <p class="hero-product-desc">
-                        <?= e(t(
-                            'Whole green olives stuffed with red pimento in brine — 200g, 1 kg, and 2.5 kg jars.',
-                            'Πράσινες επιτραπέζιες ελιές γεμιστές με κόκκινη πιπεριά σε άλμη — 200g, 1 kg και 2.5 kg.'
-                        )) ?>
-                    </p>
-                    <a href="<?= url('/product.php?slug=pimento-stuffed-olives') ?>" class="btn btn-secondary btn-sm btn-block">
-                        <?= e(t('View Pack Sizes & Details', 'Συσκευασίες & Λεπτομέρειες')) ?> →
-                    </a>
+                <div class="hero-panels">
+                    <?php foreach ($heroShowcaseProducts as $idx => $hp):
+                        $hpName = CURRENT_LANG === 'el' ? ($hp['name_el'] ?: $hp['name_en']) : $hp['name_en'];
+                        $hpDesc = CURRENT_LANG === 'el' ? ($hp['short_desc_el'] ?: $hp['short_desc_en']) : $hp['short_desc_en'];
+                        $hpCatLabel = $heroCategoryNames[$hp['category']] ?? ucfirst((string)$hp['category']);
+                        $hpSizes = implode(' · ', array_map('format_pack_size', array_slice($hp['pack_sizes'], 0, 3)));
+                        $isFirst = $idx === 0;
+                    ?>
+                        <div class="hero-panel<?= $isFirst ? ' is-active' : '' ?>"
+                             id="heroPanel-<?= $idx ?>"
+                             role="tabpanel"
+                             aria-labelledby="heroTab-<?= $idx ?>"
+                             <?= $isFirst ? '' : 'hidden' ?>>
+                            <div class="hero-product-stage">
+                                <picture>
+                                    <source srcset="<?= asset($hp['image']) ?>" type="image/webp">
+                                    <img src="<?= asset($hp['image_fallback']) ?>"
+                                         alt="<?= e($hpName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
+                                         class="hero-main-jar"
+                                         width="210"
+                                         height="210"
+                                         fetchpriority="<?= $isFirst ? 'high' : 'low' ?>"
+                                         <?= $isFirst ? 'decoding="sync"' : 'loading="lazy" decoding="async"' ?>>
+                                </picture>
+                            </div>
+
+                            <div class="hero-product-info">
+                                <div class="hero-recipe-tag">
+                                    <?= e($hpCatLabel . ($hpSizes !== '' ? ' · ' . $hpSizes : '')) ?>
+                                </div>
+                                <h2 class="hero-product-title">
+                                    <?= e($hpName) ?>
+                                </h2>
+                                <p class="hero-product-desc">
+                                    <?= e($hpDesc) ?>
+                                </p>
+                                <a href="<?= url('/product.php?slug=' . urlencode($hp['slug'])) ?>" class="btn btn-secondary btn-sm btn-block">
+                                    <?= e(t('View Pack Sizes & Details', 'Συσκευασίες & Λεπτομέρειες')) ?> →
+                                </a>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="hero-thumbs-bar"
+                     role="tablist"
+                     aria-label="<?= e(t('Switch highlighted Morphakis products', 'Επιλογή προϊόντος προβολής')) ?>">
+                    <?php foreach ($heroShowcaseProducts as $idx => $hp):
+                        $hpName = CURRENT_LANG === 'el' ? ($hp['name_el'] ?: $hp['name_en']) : $hp['name_en'];
+                        $isFirst = $idx === 0;
+                    ?>
+                        <button type="button"
+                                class="hero-thumb-btn"
+                                id="heroTab-<?= $idx ?>"
+                                role="tab"
+                                aria-selected="<?= $isFirst ? 'true' : 'false' ?>"
+                                tabindex="<?= $isFirst ? '0' : '-1' ?>"
+                                data-slide="<?= $idx ?>"
+                                aria-label="<?= e($hpName) ?>">
+                            <picture>
+                                <source srcset="<?= asset($hp['image']) ?>" type="image/webp">
+                                <img src="<?= asset($hp['image_fallback']) ?>"
+                                     alt=""
+                                     aria-hidden="true"
+                                     width="36"
+                                     height="36"
+                                     loading="eager"
+                                     decoding="async">
+                            </picture>
+                        </button>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
