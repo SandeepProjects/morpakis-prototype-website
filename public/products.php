@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <input type="search"
                        id="productSearchInput"
                        class="filter-search-input"
-                       placeholder="<?= e(t('Search products, ελιές, 340 g...', 'Αναζήτηση προϊόντος, 340 g...')) ?>"
+                       placeholder="<?= e(t('Search products', 'Αναζήτηση προϊόντων')) ?>"
                        aria-label="<?= e(t('Search products', 'Αναζήτηση προϊόντων')) ?>">
                 <button type="button"
                         id="clearSearchBtn"

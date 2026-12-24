@@ -347,27 +347,19 @@ foreach ($shelfSlugs as $sSlug) {
                     </div>
                 </div>
 
-                <div class="jar-vignette">
-                    <div class="jar-vignette-stage">
-                        <div class="jar-vignette-item jar-vignette-item--side">
-                            <picture>
-                                <source srcset="<?= asset('/assets/products/tomato-ketchup.webp') ?>" type="image/webp">
-                                <img src="<?= asset('/assets/products/tomato-ketchup.png') ?>" alt="<?= e(t('Tomato Ketchup', 'Κέτσαπ Ντομάτας')) ?>" width="140" height="140" loading="lazy" decoding="async">
-                            </picture>
-                        </div>
-                        <div class="jar-vignette-item jar-vignette-item--center">
-                            <picture>
-                                <source srcset="<?= asset('/assets/products/piccalilli-pickles.webp') ?>" type="image/webp">
-                                <img src="<?= asset('/assets/products/piccalilli-pickles.png') ?>" alt="<?= e(t('Piccalilli Pickles', 'Πίκλες Μουστάρδας')) ?>" width="180" height="180" loading="lazy" decoding="async">
-                            </picture>
-                        </div>
-                        <div class="jar-vignette-item jar-vignette-item--side">
-                            <picture>
-                                <source srcset="<?= asset('/assets/products/artichoke-bottoms-brine.webp') ?>" type="image/webp">
-                                <img src="<?= asset('/assets/products/artichoke-bottoms-brine.png') ?>" alt="<?= e(t('Artichoke Bottoms in Brine', 'Αγκινάρες Πάτοι σε Άλμη')) ?>" width="140" height="140" loading="lazy" decoding="async">
-                            </picture>
-                        </div>
-                    </div>
+                <div class="production-photo-frame">
+                    <!-- REPLACE: real photo from client -->
+                    <picture>
+                        <source srcset="<?= asset('/assets/production/concept-warehouse-800w.webp') ?> 800w, <?= asset('/assets/production/concept-warehouse.webp') ?> 1600w"
+                                sizes="(max-width: 1023px) 100vw, 45vw"
+                                type="image/webp">
+                        <img src="<?= asset('/assets/production/concept-warehouse.webp') ?>"
+                             alt="<?= e(t('Warehouse pallet racks stacked with plain kraft cartons and wrapped pallets', 'Αποθηκευτικοί χώροι με παλέτες και χαρτοκιβώτια συσκευασίας')) ?>"
+                             width="1600"
+                             height="1066"
+                             loading="lazy"
+                             decoding="async">
+                    </picture>
                 </div>
             </div>
         </div>

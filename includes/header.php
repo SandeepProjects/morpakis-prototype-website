@@ -77,12 +77,12 @@ $headingFontFile = CURRENT_LANG === 'el'
     <link rel="icon" type="image/png" sizes="16x16" href="<?= asset('/assets/brand/favicon-16x16.png') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('/assets/brand/apple-touch-icon.png') ?>">
 
-    <!-- Resource Hints: Self-Hosted Fonts & LCP Assets -->
+    <!-- Stylesheets (prioritized before font preloads so FCP/LCP never waits on fonts) -->
+    <link rel="stylesheet" href="<?= asset('/css/style.min.css') ?>">
+
+    <!-- Resource Hints: Self-Hosted Fonts -->
     <link rel="preload" href="<?= asset($primaryFontFile) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= asset($headingFontFile) ?>" as="font" type="font/woff2" crossorigin>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="<?= asset('/css/style.min.css') ?>">
 </head>
 <body>
     <div id="navProgressBar" class="nav-progress-bar" aria-hidden="true"></div>

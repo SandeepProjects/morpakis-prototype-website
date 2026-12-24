@@ -70,21 +70,38 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Header -->
 <div class="page-hero">
-    <div class="container">
-        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
-            <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
-            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
-            <span class="breadcrumbs-current"><?= e(t('Wholesale', 'Χονδρική')) ?></span>
-        </nav>
-        <h1 class="page-hero-title">
-            <?= e(t('Wholesale & foodservice supply', 'Χονδρική & επαγγελματική τροφοδοσία')) ?>
-        </h1>
-        <p class="page-hero-lead">
-            <?= e(t(
-                'Supplying retail jars and bottles alongside catering and bulk packs across our five product categories. Contact our sales office in Kiti to discuss availability, pack options, and trade terms.',
-                'Διαθέτουμε συσκευασίες λιανικής καθώς και επαγγελματικές συσκευασίες εστίασης και χονδρικής στις πέντε κατηγορίες προϊόντων μας. Επικοινωνήστε με το γραφείο μας στο Κίτι για διαθεσιμότητα και εμπορικούς όρους.'
-            )) ?>
-        </p>
+    <div class="container page-hero-split">
+        <div>
+            <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
+                <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
+                <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+                <span class="breadcrumbs-current"><?= e(t('Wholesale', 'Χονδρική')) ?></span>
+            </nav>
+            <h1 class="page-hero-title">
+                <?= e(t('Wholesale & foodservice supply', 'Χονδρική & επαγγελματική τροφοδοσία')) ?>
+            </h1>
+            <p class="page-hero-lead">
+                <?= e(t(
+                    'Supplying retail jars and bottles alongside catering and bulk packs across our five product categories. Contact our sales office in Kiti to discuss availability, pack options, and trade terms.',
+                    'Διαθέτουμε συσκευασίες λιανικής καθώς και επαγγελματικές συσκευασίες εστίασης και χονδρικής στις πέντε κατηγορίες προϊόντων μας. Επικοινωνήστε με το γραφείο μας στο Κίτι για διαθεσιμότητα και εμπορικούς όρους.'
+                )) ?>
+            </p>
+        </div>
+
+        <div class="production-photo-frame">
+            <!-- REPLACE: real photo from client -->
+            <picture>
+                <source srcset="<?= asset('/assets/production/concept-warehouse-800w.webp') ?> 800w, <?= asset('/assets/production/concept-warehouse.webp') ?> 1600w"
+                        sizes="(max-width: 1023px) 100vw, 46vw"
+                        type="image/webp">
+                <img src="<?= asset('/assets/production/concept-warehouse.webp') ?>"
+                     alt="<?= e(t('Warehouse pallet racks stacked with plain kraft cartons and wrapped pallets', 'Αποθηκευτικοί χώροι με παλέτες και χαρτοκιβώτια συσκευασίας')) ?>"
+                     width="1600"
+                     height="1066"
+                     fetchpriority="high"
+                     decoding="sync">
+            </picture>
+        </div>
     </div>
 </div>
 
@@ -145,8 +162,31 @@ require_once __DIR__ . '/../includes/header.php';
 
         <!-- Packaging Formats Comparison Table (Responsive Stacked Cards below 768px) -->
         <div class="pack-table-section">
-            <div class="section-header section-header--compact">
-                <h2 class="section-title"><?= e(t('Pack sizes across our five ranges', 'Μεγέθη συσκευασίας ανά κατηγορία')) ?></h2>
+            <div class="production-split production-split--tight">
+                <div>
+                    <h2 class="section-title"><?= e(t('Pack sizes across our five ranges', 'Μεγέθη συσκευασίας ανά κατηγορία')) ?></h2>
+                    <p class="editorial-copy">
+                        <?= e(t(
+                            'Retail jars and bottles ship in outer kraft trade cartons alongside catering cans, foodservice buckets, and brine barrels across our five official catalogues.',
+                            'Τα βάζα και οι φιάλες λιανικής διατίθενται σε εξωτερικά χαρτοκιβώτια εμπορίου, παράλληλα με επαγγελματικές κονσέρβες, κουβάδες και βαρέλια εστίασης.'
+                        )) ?>
+                    </p>
+                </div>
+
+                <div class="production-photo-frame">
+                    <!-- REPLACE: real photo from client -->
+                    <picture>
+                        <source srcset="<?= asset('/assets/production/concept-cartons-closeup-800w.webp') ?> 800w, <?= asset('/assets/production/concept-cartons-closeup.webp') ?> 1600w"
+                                sizes="(max-width: 1023px) 100vw, 46vw"
+                                type="image/webp">
+                        <img src="<?= asset('/assets/production/concept-cartons-closeup.webp') ?>"
+                             alt="<?= e(t('Stacked kraft shipping cartons beside glass jars of pickles and a catering tin on a steel table', 'Στοιβαγμένα χαρτοκιβώτια δίπλα σε γυάλινα βάζα τουρσί και επαγγελματική κονσέρβα')) ?>"
+                             width="1600"
+                             height="1066"
+                             loading="lazy"
+                             decoding="async">
+                    </picture>
+                </div>
             </div>
 
             <div class="pack-table-wrap">

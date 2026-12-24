@@ -23,21 +23,38 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Header Section -->
 <div class="page-hero">
-    <div class="container">
-        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
-            <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
-            <span class="breadcrumbs-sep" aria-hidden="true">/</span>
-            <span class="breadcrumbs-current"><?= e(t('Quality', 'Ποιότητα')) ?></span>
-        </nav>
-        <h1 class="page-hero-title">
-            <?= e(t('Quality grounded in tradition since 1957', 'Ποιότητα και παράδοση από το 1957')) ?>
-        </h1>
-        <p class="page-hero-lead">
-            <?= e(t(
-                'Charalampos Morphakis Limited produces ' . $counts['all'] . ' distinct food products in Kiti, Larnaca. Review our production standards or request official SKU specification sheets.',
-                'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει ' . $counts['all'] . ' προϊόντα στο Κίτι Λάρνακας. Δείτε τις αρχές παραγωγής μας ή ζητήστε απευθείας τεχνικές προδιαγραφές.'
-            )) ?>
-        </p>
+    <div class="container page-hero-split">
+        <div>
+            <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
+                <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
+                <span class="breadcrumbs-sep" aria-hidden="true">/</span>
+                <span class="breadcrumbs-current"><?= e(t('Quality', 'Ποιότητα')) ?></span>
+            </nav>
+            <h1 class="page-hero-title">
+                <?= e(t('Quality grounded in tradition since 1957', 'Ποιότητα και παράδοση από το 1957')) ?>
+            </h1>
+            <p class="page-hero-lead">
+                <?= e(t(
+                    'Charalampos Morphakis Limited produces ' . $counts['all'] . ' distinct food products in Kiti, Larnaca. Review our production standards or request official SKU specification sheets.',
+                    'Η Χαράλαμπος Μορφάκης Λίμιτεδ παράγει ' . $counts['all'] . ' προϊόντα στο Κίτι Λάρνακας. Δείτε τις αρχές παραγωγής μας ή ζητήστε απευθείας τεχνικές προδιαγραφές.'
+                )) ?>
+            </p>
+        </div>
+
+        <div class="production-photo-frame">
+            <!-- REPLACE: real photo from client -->
+            <picture>
+                <source srcset="<?= asset('/assets/production/concept-filling-line-800w.webp') ?> 800w, <?= asset('/assets/production/concept-filling-line.webp') ?> 1600w"
+                        sizes="(max-width: 1023px) 100vw, 46vw"
+                        type="image/webp">
+                <img src="<?= asset('/assets/production/concept-filling-line.webp') ?>"
+                     alt="<?= e(t('Glass jars of green olives moving along a stainless-steel filling conveyor', 'Γυάλινα βάζα με πράσινες ελιές σε ανοξείδωτη γραμμή πλήρωσης')) ?>"
+                     width="1600"
+                     height="1066"
+                     fetchpriority="high"
+                     decoding="sync">
+            </picture>
+        </div>
     </div>
 </div>
 
@@ -109,6 +126,36 @@ require_once __DIR__ . '/../includes/header.php';
                     'Need current product specification sheets, EAN barcodes, shelf-life guidance, or documentation for a specific SKU? Ask us directly and our office will provide the latest details.',
                     'Χρειάζεστε φύλλα προδιαγραφών, κωδικούς EAN, πληροφορίες διατήρησης ή έγγραφα για συγκεκριμένο κωδικό; Επικοινωνήστε μαζί μας για τα επίσημα στοιχεία.'
                 )) ?></p>
+            </div>
+        </div>
+
+        <!-- Food-Safe Brining & Production Room Split -->
+        <div class="production-split">
+            <div class="production-photo-frame">
+                <!-- REPLACE: real photo from client -->
+                <picture>
+                    <source srcset="<?= asset('/assets/production/concept-production-room-800w.webp') ?> 800w, <?= asset('/assets/production/concept-production-room.webp') ?> 1600w"
+                            sizes="(max-width: 1023px) 100vw, 48vw"
+                            type="image/webp">
+                    <img src="<?= asset('/assets/production/concept-production-room.webp') ?>"
+                         alt="<?= e(t('Stainless-steel brining and preparation tanks in a tiled production room', 'Ανοξείδωτες δεξαμενές άλμης και προετοιμασίας σε καθαρό χώρο παραγωγής')) ?>"
+                         width="1600"
+                         height="1066"
+                         loading="lazy"
+                         decoding="async">
+                </picture>
+            </div>
+
+            <div>
+                <h2 class="editorial-heading">
+                    <?= e(t('Stainless-steel preparation & brining areas', 'Ανοξείδωτος εξοπλισμός & χώροι προετοιμασίας')) ?>
+                </h2>
+                <p class="editorial-copy">
+                    <?= e(t(
+                        'Brining, washing, sorting, filling, and sealing run across food-grade stainless steel vessels and easy-to-clean tiled production surfaces designed for consistent batch handling across retail jars and bulk foodservice containers.',
+                        'Η προετοιμασία, η εμβάπτιση σε άλμη, η πλήρωση και το κλείσιμο πραγματοποιούνται σε ανοξείδωτο εξοπλισμό τροφίμων και καθαρές επιφάνειες για σταθερή διαχείριση τόσο σε βάζα λιανικής όσο και σε συσκευασίες εστίασης.'
+                    )) ?>
+                </p>
             </div>
         </div>
 
