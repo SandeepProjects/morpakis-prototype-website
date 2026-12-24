@@ -40,6 +40,7 @@ $_searchBlob = normalize_search_text(implode(' ', [
     $product['description_en'] ?? '',
     $product['description_el'] ?? '',
     implode(' ', $_cardPackSizes),
+    implode(' ', array_map('format_pack_size', $_cardPackSizes)),
 ]));
 
 // Support server-rendered category filtering when ?category= is passed
@@ -62,12 +63,6 @@ $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' 
                      height="200">
             </picture>
         </a>
-        <?php if (!empty($product['featured'])): ?>
-            <span class="badge badge-gold product-featured-badge">
-                <img src="<?= asset('/assets/icons/star.svg') ?>" width="12" height="12" alt="" aria-hidden="true">
-                <?= e(t('Signature', 'Επιλογή')) ?>
-            </span>
-        <?php endif; ?>
     </div>
 
     <div class="product-card-body">
@@ -84,27 +79,17 @@ $_isHiddenInitially = isset($requestedCategory) && $requestedCategory !== 'all' 
         <p class="product-card-desc"><?= e($_cardShortDesc) ?></p>
 
         <?php if (!empty($_cardPackSizes)): ?>
-            <div class="product-card-sizes" aria-label="<?= e(t('Available pack sizes', 'Διαθέσιμες συσκευασίες')) ?>">
-                <?php
-                $displaySizes = array_slice($_cardPackSizes, 0, 4);
-                foreach ($displaySizes as $size):
-                ?>
-                    <span class="size-tag"><?= e(format_pack_size($size)) ?></span>
+            <div class="pack-spec-line" aria-label="<?= e(t('Available pack sizes', 'Διαθέσιμες συσκευασίες')) ?>">
+                <?php foreach ($_cardPackSizes as $size): ?>
+                    <span><?= e(format_pack_size($size)) ?></span>
                 <?php endforeach; ?>
-                <?php if (count($_cardPackSizes) > 4): ?>
-                    <span class="size-tag">+<?= count($_cardPackSizes) - 4 ?></span>
-                <?php endif; ?>
             </div>
         <?php endif; ?>
 
         <div class="product-card-footer">
-            <span class="product-size-count">
-                <?= e(count($_cardPackSizes) === 1
-                    ? t('1 pack size', '1 συσκευασία')
-                    : t(count($_cardPackSizes) . ' pack sizes', count($_cardPackSizes) . ' συσκευασίες')) ?>
-            </span>
-            <a href="<?= url('/product.php?slug=' . urlencode($_cardSlug)) ?>" class="btn btn-secondary btn-sm">
-                <?= e(t('View Specs', 'Λεπτομέρειες')) ?> →
+            <a href="<?= url('/product.php?slug=' . urlencode($_cardSlug)) ?>" class="text-link-action">
+                <span><?= e(t('View specs', 'Προδιαγραφές')) ?></span>
+                <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="14" height="14" alt="" aria-hidden="true">
             </a>
         </div>
     </div>

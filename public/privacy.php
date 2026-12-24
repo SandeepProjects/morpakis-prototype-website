@@ -25,7 +25,6 @@ require_once __DIR__ . '/../includes/header.php';
             <span class="breadcrumbs-sep" aria-hidden="true">/</span>
             <span class="breadcrumbs-current"><?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?></span>
         </nav>
-        <span class="section-eyebrow"><?= e(t('Legal & Privacy', 'Νομικά & Απόρρητο')) ?></span>
         <h1 class="page-hero-title">
             <?= e(t('Privacy Policy', 'Πολιτική Απορρήτου')) ?>
         </h1>

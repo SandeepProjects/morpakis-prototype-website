@@ -312,21 +312,22 @@ function get_category_counts(): array
 }
 
 /**
- * Format pack size consistently for current language
+ * Format pack size consistently for current language and printed spec display
  */
 function format_pack_size(string $size): string
 {
+    $formatted = preg_replace('/(\d)(g)\b/', '$1 $2', $size) ?? $size;
     if (CURRENT_LANG !== 'el') {
-        return $size;
+        return $formatted;
     }
     $replacements = [
         '8 kg drained / 20 kg net' => '8 kg στραγγισμένα / 20 kg καθ. βάρος',
         '7 kg drained / 15 kg net' => '7 kg στραγγισμένα / 15 kg καθ. βάρος',
         '12 kg drained' => '12 kg στραγγισμένα',
         '4 kg drained' => '4 kg στραγγισμένα',
-        '240g (Diabetic)' => '240g (Διαβητική)',
+        '240 g (Diabetic)' => '240 g (Διαβητική)',
     ];
-    return $replacements[$size] ?? $size;
+    return $replacements[$formatted] ?? $replacements[$size] ?? $formatted;
 }
 
 /**
@@ -353,40 +354,40 @@ function get_catalogue_pdfs(): array
             'file' => '/assets/catalogues/pickled-products.pdf',
             'title_en' => 'Pickled & Brined Products Catalogue',
             'title_el' => 'Κατάλογος Ξυδάτων & Τουρσιών',
-            'lang_note_en' => 'English & Greek · 10 pages',
-            'lang_note_el' => 'Αγγλικά & Ελληνικά · 10 σελίδες',
+            'lang_note_en' => 'English & Greek, 10 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά, 10 σελίδες',
         ],
         [
             'category' => 'jams',
             'file' => '/assets/catalogues/jams.pdf',
             'title_en' => 'Jams, Jellies & Marmalades Catalogue',
             'title_el' => 'Κατάλογος Μαρμελάδων & Ζελέ',
-            'lang_note_en' => 'English & Greek · 6 pages',
-            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+            'lang_note_en' => 'English & Greek, 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά, 6 σελίδες',
         ],
         [
             'category' => 'sweets',
             'file' => '/assets/catalogues/table-sweets.pdf',
             'title_en' => 'Cyprus Table Sweets Catalogue',
             'title_el' => 'Κατάλογος Γλυκών του Κουταλιού',
-            'lang_note_en' => 'English & Greek · 6 pages',
-            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+            'lang_note_en' => 'English & Greek, 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά, 6 σελίδες',
         ],
         [
             'category' => 'canned',
             'file' => '/assets/catalogues/canned-foods.pdf',
             'title_en' => 'Canned Fruits, Vegetables & Sauces Catalogue',
             'title_el' => 'Κατάλογος Κονσερβών Φρούτων & Λαχανικών',
-            'lang_note_en' => 'English & Greek · 6 pages',
-            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+            'lang_note_en' => 'English & Greek, 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά, 6 σελίδες',
         ],
         [
             'category' => 'sauces',
             'file' => '/assets/catalogues/sauces.pdf',
             'title_en' => 'Sauces & Fruit Chutneys Catalogue',
             'title_el' => 'Κατάλογος Σαλτσών & Τσάτνεϊ',
-            'lang_note_en' => 'English & Greek · 6 pages',
-            'lang_note_el' => 'Αγγλικά & Ελληνικά · 6 σελίδες',
+            'lang_note_en' => 'English & Greek, 6 pages',
+            'lang_note_el' => 'Αγγλικά & Ελληνικά, 6 σελίδες',
         ],
     ];
 

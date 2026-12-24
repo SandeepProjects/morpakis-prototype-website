@@ -38,16 +38,15 @@ function render_serving_chip(string $slug): string
 ?>
 
 <!-- Header -->
-<div class="page-hero page-hero--centered">
-    <div class="container container-narrow">
-        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs breadcrumbs--centered">
+<div class="page-hero">
+    <div class="container">
+        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
             <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
             <span class="breadcrumbs-sep" aria-hidden="true">/</span>
             <span class="breadcrumbs-current"><?= e(t('Serving Ideas', 'Ιδέες Σερβιρίσματος')) ?></span>
         </nav>
-        <span class="section-eyebrow"><?= e(t('Mediterranean Table Traditions', 'Μεσογειακές Γαστρονομικές Παραδόσεις')) ?></span>
         <h1 class="page-hero-title">
-            <?= e(t('Serving Ideas & Culinary Pairings', 'Ιδέες Σερβιρίσματος & Συνδυασμοί')) ?>
+            <?= e(t('Serving ideas & culinary pairings', 'Ιδέες σερβιρίσματος & συνδυασμοί')) ?>
         </h1>
         <p class="page-hero-lead">
             <?= e(t(
@@ -65,12 +64,12 @@ function render_serving_chip(string $slug): string
             <!-- Pairing 1: Souvla & Pickles -->
             <div class="pairing-grid">
                 <div>
-                    <div class="pairing-kicker pairing-kicker--crimson">
+                    <div class="pairing-kicker">
                         <img src="<?= asset('/assets/icons/utensils.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                        <span><?= e(t('The Sunday Celebration', 'Το Κυριακάτικο Τραπέζι')) ?></span>
+                        <span><?= e(t('Sunday table', 'Το κυριακάτικο τραπέζι')) ?></span>
                     </div>
                     <h2 class="editorial-heading">
-                        <?= e(t('Charcoal-Grilled Souvla & Tangy Pickles', 'Κυπριακή Σούβλα & Τραγανά Τουρσιά')) ?>
+                        <?= e(t('Charcoal-grilled souvla & tangy pickles', 'Κυπριακή σούβλα & τραγανά τουρσιά')) ?>
                     </h2>
                     <p class="editorial-copy">
                         <?= e(t(
@@ -117,29 +116,41 @@ function render_serving_chip(string $slug): string
                 </div>
             </div>
 
-            <!-- Pairing 2: Village Meze Platter (Genuine Table Photograph) -->
+            <!-- Pairing 2: Village Meze Platter -->
             <div class="pairing-grid pairing-grid-reverse">
-                <div class="heritage-image-frame">
-                    <picture>
-                        <source srcset="<?= asset('/assets/lifestyle/cyprus-meze-table-800w.webp') ?> 800w, <?= asset('/assets/lifestyle/cyprus-meze-table.webp') ?> 1376w"
-                                sizes="(max-width: 1023px) 100vw, 48vw"
-                                type="image/webp">
-                        <img src="<?= asset('/assets/lifestyle/cyprus-meze-table.jpg') ?>"
-                             alt="<?= e(t('Traditional Cypriot meze dishes on a table', 'Παραδοσιακός κυπριακός μεζές στο τραπέζι')) ?>"
-                             width="520"
-                             height="290"
-                             loading="lazy"
-                             decoding="async">
-                    </picture>
+                <div class="jar-vignette">
+                    <div class="jar-vignette-stage">
+                        <div class="jar-vignette-item jar-vignette-item--side">
+                            <picture>
+                                <source srcset="<?= asset('/assets/products/pickled-caper-leaves.webp') ?>" type="image/webp">
+                                <img src="<?= asset('/assets/products/pickled-caper-leaves.png') ?>" alt="<?= e(t('Pickled Caper Leaves', 'Καππάρι Φύλλα Ξυδάτα')) ?>" width="140" height="140" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="jar-vignette-item jar-vignette-item--center">
+                            <picture>
+                                <source srcset="<?= asset('/assets/products/pimento-stuffed-olives.webp') ?>" type="image/webp">
+                                <img src="<?= asset('/assets/products/pimento-stuffed-olives.png') ?>" alt="<?= e(t('Pimento Stuffed Olives', 'Ελιές Γεμιστές με Πιπεριά')) ?>" width="180" height="180" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="jar-vignette-item jar-vignette-item--side">
+                            <picture>
+                                <source srcset="<?= asset('/assets/products/pickled-capers.webp') ?>" type="image/webp">
+                                <img src="<?= asset('/assets/products/pickled-capers.png') ?>" alt="<?= e(t('Pickled Capers', 'Κουτρούβι Ξυδάτο')) ?>" width="140" height="140" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
+                    <div class="jar-vignette-caption">
+                        <?= e(t('Pimento stuffed olives, pickled caper leaves, and capers', 'Ελιές γεμιστές με πιπεριά, καππάρι και κουτρούβι')) ?>
+                    </div>
                 </div>
 
                 <div>
-                    <div class="pairing-kicker pairing-kicker--olive">
+                    <div class="pairing-kicker">
                         <img src="<?= asset('/assets/icons/olive.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                        <span><?= e(t('The Meze Starter', 'Η Αρχή του Μεζέ')) ?></span>
+                        <span><?= e(t('The meze starter', 'Η αρχή του μεζέ')) ?></span>
                     </div>
                     <h2 class="editorial-heading">
-                        <?= e(t('Stuffed Olives, Caper Leaves & Koutrouvi', 'Ελιές με Πιπεριά, Καππάρι & Κουτρούβι')) ?>
+                        <?= e(t('Stuffed olives, caper leaves & koutrouvi', 'Ελιές με πιπεριά, καππάρι & κουτρούβι')) ?>
                     </h2>
                     <p class="editorial-copy">
                         <?= e(t(
@@ -147,7 +158,7 @@ function render_serving_chip(string $slug): string
                             'Σερβίρετε πράσινες ελιές γεμιστές με πιπεριά, καππάρι (φύλλα και βλαστούς) και κουτρούβι με λίγο ελαιόλαδο, δίπλα σε χωριάτικο ψωμί, ντοματοσαλάτα και ψητό χαλούμι.'
                         )) ?>
                     </p>
-                    <div class="pairing-products-box pairing-products-box--olive">
+                    <div class="pairing-products-box">
                         <strong class="pairing-products-label">
                             <?= e(t('Catalogue Products Used:', 'Προϊόντα Καταλόγου:')) ?>
                         </strong>
@@ -163,12 +174,12 @@ function render_serving_chip(string $slug): string
             <!-- Pairing 3: Traditional Table Sweets & Coffee -->
             <div class="pairing-grid">
                 <div>
-                    <div class="pairing-kicker pairing-kicker--terracotta">
+                    <div class="pairing-kicker">
                         <img src="<?= asset('/assets/icons/sweet.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                        <span><?= e(t('The Hospitality Ritual', 'Το Κέρασμα της Φιλοξενίας')) ?></span>
+                        <span><?= e(t('The hospitality ritual', 'Το κέρασμα της φιλοξενίας')) ?></span>
                     </div>
                     <h2 class="editorial-heading">
-                        <?= e(t('Afternoon Table Sweets & Cypriot Coffee', 'Γλυκό του Κουταλιού & Κυπριακός Καφές')) ?>
+                        <?= e(t('Afternoon table sweets & Cypriot coffee', 'Γλυκό του κουταλιού & κυπριακός καφές')) ?>
                     </h2>
                     <p class="editorial-copy">
                         <?= e(t(
@@ -176,7 +187,7 @@ function render_serving_chip(string $slug): string
                             'Στην κυπριακή φιλοξενία, τα γλυκά του κουταλιού προσφέρονται δροσερά σε γυάλινο πιατάκι με παγωμένο νερό και κυπριακό καφέ — ή πάνω σε στραγγιστό γιαούρτι και παγωτό.'
                         )) ?>
                     </p>
-                    <div class="pairing-products-box pairing-products-box--terracotta">
+                    <div class="pairing-products-box">
                         <strong class="pairing-products-label">
                             <?= e(t('Catalogue Products Used:', 'Προϊόντα Καταλόγου:')) ?>
                         </strong>
@@ -244,12 +255,12 @@ function render_serving_chip(string $slug): string
                 </div>
 
                 <div>
-                    <div class="pairing-kicker pairing-kicker--berry">
+                    <div class="pairing-kicker">
                         <img src="<?= asset('/assets/icons/jar.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                        <span><?= e(t('Breakfast & Cheese Pairings', 'Πρωινό & Πλατό Τυριών')) ?></span>
+                        <span><?= e(t('Breakfast & cheese pairings', 'Πρωινό & πλατό τυριών')) ?></span>
                     </div>
                     <h2 class="editorial-heading">
-                        <?= e(t('Mosphilo Jelly, Bitter Orange & Fig Jam', 'Ζελές Μόσφιλο, Κιτρόμηλο & Μαρμελάδα Σύκο')) ?>
+                        <?= e(t('Mosphilo jelly, bitter orange & fig jam', 'Ζελές μόσφιλο, κιτρόμηλο & μαρμελάδα σύκο')) ?>
                     </h2>
                     <p class="editorial-copy">
                         <?= e(t(
@@ -257,7 +268,7 @@ function render_serving_chip(string $slug): string
                             'Αλείψτε μαρμελάδα κιτρόμηλο ή ζελέ μόσφιλο σε ζεστό ψωμί και χαλουμωτά, ή συνδυάστε τη μαρμελάδα σύκο με ώριμα κυπριακά τυριά και αλλαντικά.'
                         )) ?>
                     </p>
-                    <div class="pairing-products-box pairing-products-box--berry">
+                    <div class="pairing-products-box">
                         <strong class="pairing-products-label">
                             <?= e(t('Catalogue Products Used:', 'Προϊόντα Καταλόγου:')) ?>
                         </strong>

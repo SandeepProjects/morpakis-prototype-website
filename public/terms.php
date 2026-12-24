@@ -25,12 +25,11 @@ require_once __DIR__ . '/../includes/header.php';
             <span class="breadcrumbs-sep" aria-hidden="true">/</span>
             <span class="breadcrumbs-current"><?= e(t('Terms of Use', 'Όροι Χρήσης')) ?></span>
         </nav>
-        <span class="section-eyebrow"><?= e(t('Legal Information', 'Νομικές Πληροφορίες')) ?></span>
         <h1 class="page-hero-title">
             <?= e(t('Terms of Use', 'Όροι Χρήσης')) ?>
         </h1>
         <p class="page-hero-lead">
-            <?= e(t(COMPANY_LEGAL_NAME_EN . ' · Registration No. ' . COMPANY_REG_NO . ' · Last Updated: December 2026', COMPANY_LEGAL_NAME_EL . ' · Αρ. Εγγραφής ' . COMPANY_REG_NO . ' · Τελευταία Ενημέρωση: Δεκέμβριος 2026')) ?>
+            <?= e(t(COMPANY_LEGAL_NAME_EN . ', Registration No. ' . COMPANY_REG_NO . ' — Last updated: December 2026', COMPANY_LEGAL_NAME_EL . ', Αρ. Εγγραφής ' . COMPANY_REG_NO . ' — Τελευταία ενημέρωση: Δεκέμβριος 2026')) ?>
         </p>
     </div>
 </div>

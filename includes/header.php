@@ -8,7 +8,7 @@ $pageDescription = $pageDescription ?? t(
     'Charalampos Morphakis Limited produces traditional Cypriot pickles, olives, capers, jams, sauces, canned foods, and table sweets in Kiti, Larnaca since 1957.',
     'Η Χαράλαμπος Μορφάκης Λίμιτεδ παρασκευάζει παραδοσιακά κυπριακά τουρσιά, ελιές, καππάρι, μαρμελάδες, σάλτσες, κονσέρβες και γλυκά του κουταλιού στο Κίτι Λάρνακας από το 1957.'
 );
-$pageOgImage = $pageOgImage ?? abs_asset_clean('/assets/lifestyle/cyprus-meze-table.webp');
+$pageOgImage = $pageOgImage ?? abs_asset_clean('/assets/products/pimento-stuffed-olives.png');
 
 if (!isset($canonicalUrl)) {
     $reqPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/index.php'), PHP_URL_PATH) ?: '/index.php';
@@ -36,6 +36,9 @@ $elHref = abs_url(lang_switch_url('el'));
 $primaryFontFile = CURRENT_LANG === 'el'
     ? '/assets/fonts/manrope-400-normal-greek-1.woff2'
     : '/assets/fonts/manrope-400-normal-latin-3.woff2';
+$headingFontFile = CURRENT_LANG === 'el'
+    ? '/assets/fonts/eb-garamond-500-greek.woff2'
+    : '/assets/fonts/fraunces-500-latin.woff2';
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(CURRENT_LANG) ?>">
@@ -74,16 +77,9 @@ $primaryFontFile = CURRENT_LANG === 'el'
     <link rel="icon" type="image/png" sizes="16x16" href="<?= asset('/assets/brand/favicon-16x16.png') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('/assets/brand/apple-touch-icon.png') ?>">
 
-    <!-- Resource Hints: Self-Hosted Primary Font & Hero LCP Image -->
+    <!-- Resource Hints: Self-Hosted Fonts & LCP Assets -->
     <link rel="preload" href="<?= asset($primaryFontFile) ?>" as="font" type="font/woff2" crossorigin>
-    <?php if (!empty($pagePreloadHero)): ?>
-    <link rel="preload"
-          as="image"
-          href="<?= asset('/assets/lifestyle/cyprus-scenery-hero-800w.webp') ?>"
-          imagesrcset="<?= asset('/assets/lifestyle/cyprus-scenery-hero-800w.webp') ?> 900w, <?= asset('/assets/lifestyle/cyprus-scenery-hero.webp') ?> 1344w"
-          imagesizes="100vw"
-          fetchpriority="high">
-    <?php endif; ?>
+    <link rel="preload" href="<?= asset($headingFontFile) ?>" as="font" type="font/woff2" crossorigin>
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="<?= asset('/css/style.min.css') ?>">
@@ -100,7 +96,7 @@ $primaryFontFile = CURRENT_LANG === 'el'
         <div class="container topbar-content">
             <div class="topbar-heritage">
                 <img src="<?= asset('/assets/icons/location.svg') ?>" class="icon-light" width="14" height="14" alt="" aria-hidden="true">
-                <span><?= e(t('Kiti, Larnaca · Family Business Since 1957', 'Κίτι, Λάρνακα · Οικογενειακή Παράδοση από το 1957')) ?></span>
+                <span><?= e(t('Kiti, Larnaca, family business since 1957', 'Κίτι, Λάρνακα, οικογενειακή παράδοση από το 1957')) ?></span>
             </div>
             <div class="topbar-contact">
                 <a href="tel:<?= str_replace(' ', '', COMPANY_PHONE) ?>">
@@ -135,7 +131,7 @@ $primaryFontFile = CURRENT_LANG === 'el'
                     <?= e(t('Products', 'Προϊόντα')) ?>
                 </a>
                 <a href="<?= url('/about.php') ?>" class="nav-link <?= $activeNav === 'about' ? 'active' : '' ?>">
-                    <?= e(t('Our Story', 'Η Ιστορία μας')) ?>
+                    <?= e(t('Our story', 'Η ιστορία μας')) ?>
                 </a>
                 <a href="<?= url('/quality.php') ?>" class="nav-link <?= $activeNav === 'quality' ? 'active' : '' ?>">
                     <?= e(t('Quality', 'Ποιότητα')) ?>
@@ -144,7 +140,7 @@ $primaryFontFile = CURRENT_LANG === 'el'
                     <?= e(t('Wholesale', 'Χονδρική')) ?>
                 </a>
                 <a href="<?= url('/recipes.php') ?>" class="nav-link <?= $activeNav === 'recipes' ? 'active' : '' ?>">
-                    <?= e(t('Serving Ideas', 'Ιδέες Σερβιρίσματος')) ?>
+                    <?= e(t('Serving ideas', 'Ιδέες σερβιρίσματος')) ?>
                 </a>
                 <a href="<?= url('/contact.php') ?>" class="nav-link <?= $activeNav === 'contact' ? 'active' : '' ?>">
                     <?= e(t('Contact', 'Επικοινωνία')) ?>
@@ -173,7 +169,7 @@ $primaryFontFile = CURRENT_LANG === 'el'
                 </div>
 
                 <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-primary btn-sm header-trade-cta">
-                    <?= e(t('Trade Enquiry', 'Εμπορικό Αίτημα')) ?>
+                    <?= e(t('Trade enquiry', 'Αίτημα χονδρικής')) ?>
                 </a>
 
                 <button type="button"
@@ -219,28 +215,28 @@ $primaryFontFile = CURRENT_LANG === 'el'
                 <?= e(t('Home', 'Αρχική')) ?>
             </a>
             <a href="<?= url('/products.php') ?>" class="<?= $activeNav === 'products' ? 'active' : '' ?>">
-                <?= e(t('Products Range', 'Σειρά Προϊόντων')) ?>
+                <?= e(t('Browse products', 'Κατάλογος προϊόντων')) ?>
             </a>
             <a href="<?= url('/about.php') ?>" class="<?= $activeNav === 'about' ? 'active' : '' ?>">
-                <?= e(t('Our Story Since 1957', 'Η Ιστορία μας (1957)')) ?>
+                <?= e(t('Our story', 'Η ιστορία μας')) ?>
             </a>
             <a href="<?= url('/quality.php') ?>" class="<?= $activeNav === 'quality' ? 'active' : '' ?>">
-                <?= e(t('Quality & Production', 'Ποιότητα & Παραγωγή')) ?>
+                <?= e(t('Quality & production', 'Ποιότητα & παραγωγή')) ?>
             </a>
             <a href="<?= url('/wholesale.php') ?>" class="<?= $activeNav === 'wholesale' ? 'active' : '' ?>">
-                <?= e(t('Wholesale & Foodservice', 'Χονδρική & Εστίαση')) ?>
+                <?= e(t('Wholesale & foodservice', 'Χονδρική & εστίαση')) ?>
             </a>
             <a href="<?= url('/recipes.php') ?>" class="<?= $activeNav === 'recipes' ? 'active' : '' ?>">
-                <?= e(t('Serving Ideas', 'Ιδέες Σερβιρίσματος')) ?>
+                <?= e(t('Serving ideas', 'Ιδέες σερβιρίσματος')) ?>
             </a>
             <a href="<?= url('/contact.php') ?>" class="<?= $activeNav === 'contact' ? 'active' : '' ?>">
-                <?= e(t('Contact Us', 'Επικοινωνία')) ?>
+                <?= e(t('Contact', 'Επικοινωνία')) ?>
             </a>
         </nav>
 
         <div class="drawer-footer">
             <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-primary btn-block">
-                <?= e(t('Wholesale Enquiry', 'Αίτημα Χονδρικής')) ?>
+                <?= e(t('Trade enquiry', 'Αίτημα χονδρικής')) ?>
             </a>
             <div class="drawer-contact-meta">
                 <span>

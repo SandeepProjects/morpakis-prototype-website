@@ -6,140 +6,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('has-js');
   initMobileDrawer();
-  initHeroShowcase();
   initProductFilters();
   initNavigationFeedback();
-  initScrollReveals();
   initFormSubmitGuards();
   initSubmissionConfirmation();
 });
-
-/**
- * Interactive Hero Multi-Product Showcase (tablist + prev/next + gentle auto-rotate)
- */
-function initHeroShowcase() {
-  const showcase = document.getElementById('heroShowcase');
-  if (!showcase) return;
-
-  const tabs = Array.from(showcase.querySelectorAll('[role="tab"]'));
-  const panels = Array.from(showcase.querySelectorAll('[role="tabpanel"]'));
-  const prevBtn = document.getElementById('heroPrevBtn');
-  const nextBtn = document.getElementById('heroNextBtn');
-  const counterEl = document.getElementById('heroShowcaseCounter');
-
-  if (!tabs.length || tabs.length !== panels.length) return;
-
-  let activeIndex = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
-  let autoTimer = null;
-  let userInteracted = false;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function showSlide(nextIdx, options = {}) {
-    const wrapped = ((nextIdx % tabs.length) + tabs.length) % tabs.length;
-    if (wrapped === activeIndex) return;
-
-    tabs.forEach((tab, idx) => {
-      const selected = idx === wrapped;
-      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      tab.tabIndex = selected ? 0 : -1;
-    });
-
-    panels.forEach((panel, idx) => {
-      const selected = idx === wrapped;
-      panel.hidden = !selected;
-      panel.classList.toggle('is-active', selected);
-      panel.classList.remove('is-entering');
-      if (selected && !reducedMotion) {
-        void panel.offsetWidth;
-        panel.classList.add('is-entering');
-      }
-    });
-
-    activeIndex = wrapped;
-    if (counterEl) {
-      counterEl.textContent = `${wrapped + 1} / ${tabs.length}`;
-    }
-    if (options.focusTab) {
-      tabs[wrapped].focus();
-    }
-  }
-
-  function stopAutoRotate() {
-    if (autoTimer) {
-      clearInterval(autoTimer);
-      autoTimer = null;
-    }
-  }
-
-  function startAutoRotate() {
-    if (reducedMotion || userInteracted || document.hidden) return;
-    stopAutoRotate();
-    autoTimer = setInterval(() => {
-      showSlide(activeIndex + 1);
-    }, 5500);
-  }
-
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => {
-      userInteracted = true;
-      stopAutoRotate();
-      showSlide(idx);
-    });
-
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        userInteracted = true;
-        stopAutoRotate();
-        showSlide(idx + 1, { focusTab: true });
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        userInteracted = true;
-        stopAutoRotate();
-        showSlide(idx - 1, { focusTab: true });
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        userInteracted = true;
-        stopAutoRotate();
-        showSlide(0, { focusTab: true });
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        userInteracted = true;
-        stopAutoRotate();
-        showSlide(tabs.length - 1, { focusTab: true });
-      }
-    });
-  });
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      userInteracted = true;
-      stopAutoRotate();
-      showSlide(activeIndex - 1);
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      userInteracted = true;
-      stopAutoRotate();
-      showSlide(activeIndex + 1);
-    });
-  }
-
-  showcase.addEventListener('mouseenter', stopAutoRotate);
-  showcase.addEventListener('mouseleave', startAutoRotate);
-  showcase.addEventListener('focusin', stopAutoRotate);
-  showcase.addEventListener('focusout', () => {
-    if (!showcase.contains(document.activeElement)) startAutoRotate();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopAutoRotate();
-    else startAutoRotate();
-  });
-
-  startAutoRotate();
-}
 
 /**
  * Normalize text for case-insensitive and Greek-tonos-insensitive search
@@ -399,50 +270,6 @@ function initNavigationFeedback() {
 }
 
 /**
- * Smooth Scroll Reveals strictly for elements already BELOW the initial fold
- * Above-the-fold content and hero elements remain 100% visible immediately on load.
- */
-function initScrollReveals() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-
-  const targets = document.querySelectorAll(
-    '.category-card, .product-grid-featured .product-card, .feature-card, .milestone-card, .catalogue-pdf-card, .pairing-grid, .faq-item, .dark-callout, .history-panel'
-  );
-  if (!targets.length) return;
-
-  const viewportCutoff = window.innerHeight * 0.94;
-  const pending = [];
-  const delayClasses = ['', 'reveal-d2', 'reveal-d3', 'reveal-d4'];
-
-  targets.forEach((el, idx) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top > viewportCutoff) {
-      el.classList.add('reveal-pending');
-      const dc = delayClasses[idx % 4];
-      if (dc) el.classList.add(dc);
-      pending.push(el);
-    }
-  });
-
-  if (!pending.length) return;
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -24px 0px',
-  });
-
-  pending.forEach((el) => observer.observe(el));
-}
-
-/**
  * Client-side Friendly Validation + Animated Submitting Spinner Guard
  */
 function initFormSubmitGuards() {
@@ -550,7 +377,7 @@ function initSubmissionConfirmation() {
 
       try {
         await navigator.clipboard.writeText(code);
-        copyBtn.textContent = copyBtn.getAttribute('data-copied-label') || 'Copied ✓';
+        copyBtn.textContent = copyBtn.getAttribute('data-copied-label') || 'Copied';
         copyBtn.classList.add('is-copied');
         setTimeout(() => {
           copyBtn.textContent = originalText;

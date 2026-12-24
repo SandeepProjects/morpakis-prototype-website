@@ -38,7 +38,8 @@ if (!$product) {
                 )) ?>
             </p>
             <a href="<?= url('/products.php') ?>" class="btn btn-primary">
-                <?= e(t('Browse All ' . $counts['all'] . ' Products', 'Όλα τα Προϊόντα (' . $counts['all'] . ')')) ?> →
+                <?= e(t('Browse all ' . $counts['all'] . ' products', 'Όλα τα προϊόντα (' . $counts['all'] . ')')) ?>
+                <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
             </a>
             <div class="recovery-chips">
                 <a href="<?= url('/products.php?category=pickles') ?>" class="size-tag size-tag--link"><?= e(t('Pickled Products (' . $counts['pickles'] . ')', 'Τουρσιά & Ελιές (' . $counts['pickles'] . ')')) ?></a>
@@ -152,14 +153,14 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                 <?php if ($matchingPdf): ?>
                     <div class="product-catalogue-card">
                         <div class="product-catalogue-eyebrow">
-                            <?= e(t('Official Range Literature', 'Επίσημος Κατάλογος Σειράς')) ?>
+                            <?= e(t('Official range literature', 'Επίσημος κατάλογος σειράς')) ?>
                         </div>
                         <div class="product-catalogue-meta">
-                            <?= e(t($matchingPdf['title_en'], $matchingPdf['title_el'])) ?> · PDF (<?= e($matchingPdf['size_mb']) ?>)
+                            <?= e(t($matchingPdf['title_en'], $matchingPdf['title_el'])) ?> — PDF (<?= e($matchingPdf['size_mb']) ?>)
                         </div>
                         <a href="<?= url($matchingPdf['file']) ?>" download class="btn btn-secondary btn-sm btn-block">
                             <img src="<?= asset('/assets/icons/download.svg') ?>" width="15" height="15" alt="" aria-hidden="true">
-                            <?= e(t('Download ' . $catLabel . ' PDF', 'Λήψη Καταλόγου PDF')) ?>
+                            <?= e(t('Download ' . $catLabel . ' PDF', 'Λήψη καταλόγου PDF')) ?>
                         </a>
                     </div>
                 <?php endif; ?>
@@ -168,7 +169,7 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
             <!-- Right: Product Info & Pack Sizes -->
             <div class="product-info-panel">
                 <div>
-                    <span class="badge badge-crimson"><?= e($catLabel) ?></span>
+                    <div class="product-cat-label"><?= e($catLabel) ?></div>
                     <h1><?= e($pName) ?></h1>
                     <?php if (!empty($pAltName)): ?>
                         <div class="product-detail-greek"><?= e($pAltName) ?></div>
@@ -178,16 +179,13 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                 <?php if (!empty($formattedSizes)): ?>
                     <div>
                         <div class="pack-sizes-label">
-                            <?= e(t('Catalogue Pack Sizes', 'Διαθέσιμες Συσκευασίες Καταλόγου')) ?>
+                            <?= e(t('Catalogue pack sizes', 'Διαθέσιμες συσκευασίες καταλόγου')) ?>
                         </div>
-                        <ul class="pack-sizes-list">
+                        <div class="pack-spec-line pack-spec-line--detail">
                             <?php foreach ($formattedSizes as $size): ?>
-                                <li class="pack-size-chip">
-                                    <img src="<?= asset('/assets/icons/package.svg') ?>" width="15" height="15" alt="" aria-hidden="true">
-                                    <span><?= e($size) ?></span>
-                                </li>
+                                <span><?= e($size) ?></span>
                             <?php endforeach; ?>
-                        </ul>
+                        </div>
                     </div>
                 <?php endif; ?>
 
@@ -198,15 +196,15 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                     </div>
                     <div class="spec-item">
                         <strong><?= e(t('Origin & Heritage', 'Προέλευση')) ?></strong>
-                        <span><?= e(t('Kiti, Larnaca · Est. 1957', 'Κίτι, Λάρνακα · Από 1957')) ?></span>
+                        <span><?= e(t('Kiti, Larnaca (est. 1957)', 'Κίτι, Λάρνακα (από το 1957)')) ?></span>
                     </div>
                     <div class="spec-item">
-                        <strong><?= e(t('Range Format', 'Μορφή Σειράς')) ?></strong>
+                        <strong><?= e(t('Range Format', 'Μορφή σειράς')) ?></strong>
                         <span><?= e($rangeNote) ?></span>
                     </div>
                     <div class="spec-item">
                         <strong><?= e(t('Pack Formats', 'Μεγέθη')) ?></strong>
-                        <span><?= e(implode(' · ', $formattedSizes)) ?></span>
+                        <span class="pack-spec-line pack-spec-line--inline"><?= e(implode('   ', $formattedSizes)) ?></span>
                     </div>
                 </div>
 
@@ -247,9 +245,8 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 <section class="section section-cream section-bordered-top" aria-labelledby="relatedHeading">
     <div class="container">
         <div class="section-header section-header--compact">
-            <span class="section-eyebrow"><?= e(t('More in ' . $catLabel, 'Περισσότερα στην Κατηγορία')) ?></span>
             <h2 class="section-title" id="relatedHeading">
-                <?= e(t('Related Products', 'Σχετικά Προϊόντα')) ?>
+                <?= e(t('Related products', 'Σχετικά προϊόντα')) ?>
             </h2>
         </div>
 

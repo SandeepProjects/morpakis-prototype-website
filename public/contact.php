@@ -36,14 +36,13 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Header -->
-<div class="page-hero page-hero--centered">
-    <div class="container container-narrow">
-        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs breadcrumbs--centered">
+<div class="page-hero">
+    <div class="container">
+        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
             <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
             <span class="breadcrumbs-sep" aria-hidden="true">/</span>
             <span class="breadcrumbs-current"><?= e(t('Contact', 'Επικοινωνία')) ?></span>
         </nav>
-        <span class="section-eyebrow"><?= e(t('Get in Touch', 'Επικοινωνήστε Μαζί μας')) ?></span>
         <h1 class="page-hero-title">
             <?= e(t('Contact Charalampos Morphakis Ltd', 'Επικοινωνία με τη Μορφάκης Λτδ')) ?>
         </h1>
@@ -145,7 +144,8 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                     <div class="cta-row">
                         <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-secondary btn-sm">
-                            <?= e(t('Open Wholesale Form', 'Φόρμα Χονδρικής')) ?> →
+                            <?= e(t('Open wholesale form', 'Φόρμα χονδρικής')) ?>
+                            <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="15" height="15" alt="" aria-hidden="true">
                         </a>
                         <a href="<?= url('/products.php#catalogues') ?>" class="text-link-action">
                             <?= e(t('Catalogue PDFs', 'Κατάλογοι PDF')) ?>
@@ -157,7 +157,7 @@ require_once __DIR__ . '/../includes/header.php';
             <!-- Right: Interactive Contact Form -->
             <div id="contactForm" class="form-card">
                 <div class="form-card-header">
-                    <h2 class="form-card-title"><?= e(t('Send Us a Message', 'Στείλτε μας Μήνυμα')) ?></h2>
+                    <h2 class="form-card-title"><?= e(t('Send a message', 'Στείλτε μας μήνυμα')) ?></h2>
                     <p class="form-card-subtitle">
                         <?= e(t('Fill out the form below and our office will reply as soon as possible.', 'Συμπληρώστε τη φόρμα και το γραφείο μας θα σας απαντήσει το συντομότερο δυνατό.')) ?>
                     </p>
@@ -282,9 +282,10 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-block btn-lg btn-submit-animated" data-submitting-label="<?= e(t('Sending Message...', 'Αποστολή Μηνύματος...')) ?>">
+                    <button type="submit" class="btn btn-primary btn-block btn-lg btn-submit-animated" data-submitting-label="<?= e(t('Sending message...', 'Αποστολή μηνύματος...')) ?>">
                         <span class="btn-spinner" aria-hidden="true"></span>
-                        <span class="btn-label"><?= e(t('Send Message', 'Αποστολή Μηνύματος')) ?> →</span>
+                        <span class="btn-label"><?= e(t('Send message', 'Αποστολή μηνύματος')) ?></span>
+                        <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" width="16" height="16" alt="" aria-hidden="true" class="btn-arrow-icon">
                     </button>
 
                     <p class="form-help">

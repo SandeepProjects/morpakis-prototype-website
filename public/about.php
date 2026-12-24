@@ -20,17 +20,16 @@ $activeNav = 'about';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<!-- Hero Header -->
-<div class="page-hero page-hero--centered">
-    <div class="container container-narrow">
-        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs breadcrumbs--centered">
+<!-- Header -->
+<div class="page-hero">
+    <div class="container">
+        <nav aria-label="<?= e(t('Breadcrumbs', 'Πλοήγηση')) ?>" class="breadcrumbs">
             <a href="<?= url('/index.php') ?>"><?= e(t('Home', 'Αρχική')) ?></a>
             <span class="breadcrumbs-sep" aria-hidden="true">/</span>
-            <span class="breadcrumbs-current"><?= e(t('Our Story', 'Η Ιστορία μας')) ?></span>
+            <span class="breadcrumbs-current"><?= e(t('Our story', 'Η ιστορία μας')) ?></span>
         </nav>
-        <span class="section-eyebrow"><?= e(t('Family Heritage', 'Οικογενειακή Παράδοση')) ?></span>
         <h1 class="page-hero-title">
-            <?= e(t('Producing Cypriot Foods Since 1957', 'Παρασκευάζοντας Κυπριακά Προϊόντα από το 1957')) ?>
+            <?= e(t('Producing Cypriot foods since 1957', 'Παρασκευάζοντας κυπριακά προϊόντα από το 1957')) ?>
         </h1>
         <p class="page-hero-lead">
             <?= e(t(
@@ -178,12 +177,13 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <div class="cta-row cta-row--center">
+        <div class="cta-row">
             <a href="<?= url('/products.php') ?>" class="btn btn-primary">
-                <?= e(t('Browse All ' . $counts['all'] . ' Products', 'Δείτε και τα ' . $counts['all'] . ' Προϊόντα')) ?> →
+                <span><?= e(t('Browse products (' . $counts['all'] . ')', 'Όλα τα προϊόντα (' . $counts['all'] . ')')) ?></span>
+                <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" class="icon-light" width="16" height="16" alt="" aria-hidden="true">
             </a>
             <a href="<?= url('/contact.php') ?>" class="btn btn-secondary">
-                <?= e(t('Contact Morphakis Office', 'Επικοινωνία με το Γραφείο μας')) ?>
+                <?= e(t('Contact', 'Επικοινωνία')) ?>
             </a>
         </div>
     </div>

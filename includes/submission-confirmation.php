@@ -58,9 +58,9 @@ $_anotherAnchor = $_subType === 'wholesale' ? '#wholesaleFormElement' : '#contac
         </svg>
     </div>
 
-    <div class="confirmation-badge-row">
-        <span class="badge <?= $_subIsStaged ? 'badge-gold' : 'badge-olive' ?>">
-            <?= e($_subIsStaged ? t('Staging Preview Mode', 'Δοκιμαστική Προεπισκόπηση') : t('Confirmed & Logged', 'Επιβεβαιωμένη Αποστολή')) ?>
+    <div class="confirmation-status-row">
+        <span class="confirmation-status-label">
+            <?= e($_subIsStaged ? t('Staging preview mode', 'Δοκιμαστική προεπισκόπηση') : t('Confirmed & logged', 'Επιβεβαιωμένη αποστολή')) ?>
         </span>
     </div>
 
@@ -71,13 +71,13 @@ $_anotherAnchor = $_subType === 'wholesale' ? '#wholesaleFormElement' : '#contac
 
     <?php if ($_subRef !== ''): ?>
         <div class="confirmation-ref-bar">
-            <span class="confirmation-ref-label"><?= e(t('Reference Code', 'Κωδικός Αναφοράς')) ?></span>
+            <span class="confirmation-ref-label"><?= e(t('Reference code', 'Κωδικός αναφοράς')) ?></span>
             <code class="confirmation-ref-code" id="confirmationRefCode"><?= e($_subRef) ?></code>
             <button type="button"
                     class="btn btn-secondary btn-sm confirmation-copy-btn"
                     data-copy-target="confirmationRefCode"
-                    data-copied-label="<?= e(t('Copied ✓', 'Αντιγράφηκε ✓')) ?>">
-                <?= e(t('Copy Code', 'Αντιγραφή')) ?>
+                    data-copied-label="<?= e(t('Copied', 'Αντιγράφηκε')) ?>">
+                <?= e(t('Copy code', 'Αντιγραφή')) ?>
             </button>
         </div>
     <?php endif; ?>
@@ -86,32 +86,33 @@ $_anotherAnchor = $_subType === 'wholesale' ? '#wholesaleFormElement' : '#contac
         <li class="confirmation-step confirmation-step--done">
             <span class="step-marker" aria-hidden="true">1</span>
             <div>
-                <strong><?= e(t('Enquiry Recorded', 'Καταχώρηση Αιτήματος')) ?></strong>
+                <strong><?= e(t('Enquiry recorded', 'Καταχώρηση αιτήματος')) ?></strong>
                 <span><?= e(t('Saved with reference ' . $_subRef, 'Αποθηκεύτηκε με κωδικό ' . $_subRef)) ?></span>
             </div>
         </li>
         <li class="confirmation-step">
             <span class="step-marker" aria-hidden="true">2</span>
             <div>
-                <strong><?= e(t('Office Review', 'Έλεγχος Αιτήματος')) ?></strong>
+                <strong><?= e(t('Office review', 'Έλεγχος αιτήματος')) ?></strong>
                 <span><?= e(t('Morphakis team in Kiti', 'Ομάδα Μορφάκης, Κίτι')) ?></span>
             </div>
         </li>
         <li class="confirmation-step">
             <span class="step-marker" aria-hidden="true">3</span>
             <div>
-                <strong><?= e(t('Direct Response', 'Άμεση Απάντηση')) ?></strong>
+                <strong><?= e(t('Direct response', 'Άμεση απάντηση')) ?></strong>
                 <span><?= e(t('Or call ' . COMPANY_PHONE, 'Ή καλέστε στο ' . COMPANY_PHONE)) ?></span>
             </div>
         </li>
     </ol>
 
-    <div class="cta-row cta-row--center confirmation-actions">
+    <div class="cta-row confirmation-actions">
         <a href="<?= e($_anotherAnchor) ?>" class="btn btn-secondary btn-sm js-focus-form">
-            <?= e(t('Send Another Enquiry', 'Αποστολή Νέου Αιτήματος')) ?>
+            <?= e(t('Send another enquiry', 'Αποστολή νέου αιτήματος')) ?>
         </a>
         <a href="<?= url('/products.php') ?>" class="btn btn-primary btn-sm">
-            <?= e(t('Browse Product Catalogue', 'Περιήγηση στον Κατάλογο')) ?> →
+            <span><?= e(t('Browse products', 'Κατάλογος προϊόντων')) ?></span>
+            <img src="<?= asset('/assets/icons/arrow-right.svg') ?>" class="icon-light" width="15" height="15" alt="" aria-hidden="true">
         </a>
     </div>
 </div>

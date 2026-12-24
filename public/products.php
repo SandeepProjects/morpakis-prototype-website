@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <input type="search"
                        id="productSearchInput"
                        class="filter-search-input"
-                       placeholder="<?= e(t('Search products, ελιές, 340g...', 'Αναζήτηση προϊόντος, 340g...')) ?>"
+                       placeholder="<?= e(t('Search products, ελιές, 340 g...', 'Αναζήτηση προϊόντος, 340 g...')) ?>"
                        aria-label="<?= e(t('Search products', 'Αναζήτηση προϊόντων')) ?>">
                 <button type="button"
                         id="clearSearchBtn"
@@ -161,9 +161,8 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section section-cream section-bordered-top" id="catalogues" aria-labelledby="cataloguesHeading">
     <div class="container">
         <div class="section-header section-header--compact">
-            <span class="section-eyebrow"><?= e(t('Official Literature', 'Επίσημοι Κατάλογοι')) ?></span>
             <h2 class="section-title" id="cataloguesHeading">
-                <?= e(t('Download Product Catalogues (PDF)', 'Λήψη Καταλόγων Προϊόντων (PDF)')) ?>
+                <?= e(t('Download product catalogues (PDF)', 'Λήψη καταλόγων προϊόντων (PDF)')) ?>
             </h2>
             <p class="section-subtitle">
                 <?= e(t(
@@ -179,7 +178,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div>
                         <div class="pdf-meta-tag">
                             <img src="<?= asset('/assets/icons/file-text.svg') ?>" width="16" height="16" alt="" aria-hidden="true">
-                            <span>PDF · <?= e($pdf['size_mb']) ?></span>
+                            <span>PDF (<?= e($pdf['size_mb']) ?>)</span>
                         </div>
                         <h3><?= e(t($pdf['title_en'], $pdf['title_el'])) ?></h3>
                         <p class="pdf-lang-note"><?= e(t($pdf['lang_note_en'], $pdf['lang_note_el'])) ?></p>
@@ -196,9 +195,9 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Wholesale Inquiry Banner -->
 <section class="section section-white section-bordered-top">
-    <div class="container container-narrow">
+    <div class="container">
         <div class="section-header section-header--tight">
-            <h2 class="section-title"><?= e(t('Need Foodservice Volumes or Trade Specifications?', 'Χρειάζεστε Ποσότητες Εστίασης ή Προδιαγραφές;')) ?></h2>
+            <h2 class="section-title"><?= e(t('Need foodservice volumes or specifications?', 'Χρειάζεστε ποσότητες εστίασης ή προδιαγραφές;')) ?></h2>
             <p class="section-subtitle">
                 <?= e(t(
                     'Alongside retail jars and bottles, selected lines are packed in catering cans, jars, buckets, and barrels. Send an enquiry to confirm current stock and trade terms.',
@@ -206,12 +205,12 @@ require_once __DIR__ . '/../includes/header.php';
                 )) ?>
             </p>
         </div>
-        <div class="cta-row cta-row--center">
+        <div class="cta-row">
             <a href="<?= url('/wholesale.php#rfq') ?>" class="btn btn-primary">
-                <?= e(t('Submit Wholesale Enquiry', 'Αποστολή Αιτήματος Χονδρικής')) ?>
+                <?= e(t('Submit wholesale enquiry', 'Αποστολή αιτήματος χονδρικής')) ?>
             </a>
             <a href="<?= url('/contact.php') ?>" class="btn btn-secondary">
-                <?= e(t('Contact Our Office', 'Επικοινωνία με το Γραφείο μας')) ?>
+                <?= e(t('Contact our office', 'Επικοινωνία με το γραφείο μας')) ?>
             </a>
         </div>
     </div>
