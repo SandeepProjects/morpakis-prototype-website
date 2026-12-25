@@ -139,6 +139,9 @@ $headingFontFile = CURRENT_LANG === 'el'
                 <a href="<?= url('/wholesale.php') ?>" class="nav-link <?= $activeNav === 'wholesale' ? 'active' : '' ?>">
                     <?= e(t('Wholesale', 'Χονδρική')) ?>
                 </a>
+                <a href="<?= url('/where-to-buy.php') ?>" class="nav-link <?= $activeNav === 'where-to-buy' ? 'active' : '' ?>">
+                    <?= e(t('Where to buy', 'Σημεία πώλησης')) ?>
+                </a>
                 <a href="<?= url('/recipes.php') ?>" class="nav-link <?= $activeNav === 'recipes' ? 'active' : '' ?>">
                     <?= e(t('Serving ideas', 'Ιδέες σερβιρίσματος')) ?>
                 </a>
@@ -225,6 +228,9 @@ $headingFontFile = CURRENT_LANG === 'el'
             </a>
             <a href="<?= url('/wholesale.php') ?>" class="<?= $activeNav === 'wholesale' ? 'active' : '' ?>">
                 <?= e(t('Wholesale & foodservice', 'Χονδρική & εστίαση')) ?>
+            </a>
+            <a href="<?= url('/where-to-buy.php') ?>" class="<?= $activeNav === 'where-to-buy' ? 'active' : '' ?>">
+                <?= e(t('Where to buy', 'Σημεία πώλησης')) ?>
             </a>
             <a href="<?= url('/recipes.php') ?>" class="<?= $activeNav === 'recipes' ? 'active' : '' ?>">
                 <?= e(t('Serving ideas', 'Ιδέες σερβιρίσματος')) ?>

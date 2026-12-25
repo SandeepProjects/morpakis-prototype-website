@@ -98,11 +98,38 @@ foreach (get_catalogue_pdfs() as $pdf) {
 }
 
 // SEO Metadata
-$pageTitle = $pName . ' | ' . SITE_NAME;
-$pageDescription = $pShortDesc ?: ($pName . ' — ' . COMPANY_LEGAL_NAME_EN . ', Kiti, Larnaca.');
+$catSeoEn = [
+    'pickles' => 'Pickles',
+    'jams' => 'Jams',
+    'sweets' => 'Table Sweets',
+    'canned' => 'Canned Foods',
+    'sauces' => 'Sauces',
+];
+$catSeoEl = [
+    'pickles' => 'Τουρσιά',
+    'jams' => 'Μαρμελάδες',
+    'sweets' => 'Γλυκά Κουταλιού',
+    'canned' => 'Κονσέρβες',
+    'sauces' => 'Σάλτσες',
+];
+$formattedSizes = array_map('format_pack_size', $pPackSizes);
+$mainSize = $formattedSizes[0] ?? '';
+$catSeoWordEn = $catSeoEn[$pCat] ?? ucfirst($pCat);
+$catSeoWordEl = $catSeoEl[$pCat] ?? $catLabel;
+$cypriotAdjEl = in_array($pCat, ['jams', 'canned', 'sauces'], true) ? 'Κυπριακές' : 'Κυπριακά';
+$pageTitle = CURRENT_LANG === 'el'
+    ? trim('Μορφάκης ' . $pGreek . ' ' . $mainSize) . ' | ' . $cypriotAdjEl . ' ' . $catSeoWordEl
+    : trim('Morphakis ' . $pEnglish . ' ' . $mainSize) . ' | Cypriot ' . $catSeoWordEn;
+$pageDescription = $pDesc ?: ($pShortDesc ?: ($pName . ' — ' . COMPANY_LEGAL_NAME_EN . ', Kiti, Larnaca.'));
 $pageOgImage = abs_asset_clean($pImageFallback);
 $canonicalUrl = abs_url('/product.php?slug=' . urlencode($pSlug) . (CURRENT_LANG === 'el' ? '&lang=el' : ''));
 $activeNav = 'products';
+$pEanMap = is_array($product['ean'] ?? null) ? $product['ean'] : [];
+$hasAnyEan = !empty($pEanMap);
+$gtinValues = array_values(array_unique(array_filter(
+    array_values($pEanMap),
+    static fn($v): bool => is_string($v) && preg_match('/^\d{13}$/', $v) === 1
+)));
 
 require_once __DIR__ . '/../includes/header.php';
 
@@ -113,8 +140,6 @@ $relatedProducts = array_values(array_filter(
     static fn($p) => $p['category'] === $pCat && $p['slug'] !== $pSlug
 ));
 $relatedProducts = array_slice($relatedProducts, 0, 3);
-
-$formattedSizes = array_map('format_pack_size', $pPackSizes);
 ?>
 
 <!-- Breadcrumbs -->
@@ -133,8 +158,15 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 </div>
 
 <!-- Product Detail Section -->
-<section class="section section-white">
+<section class="section section-white product-detail-section">
     <div class="container">
+        <div class="print-spec-header" aria-hidden="true">
+            <img src="<?= asset('/assets/brand/logo-nav.png') ?>" alt="Morphakis" width="120" height="53">
+            <div class="print-spec-header-meta">
+                <strong><?= e(t('Product specification sheet', 'Τεχνικό δελτίο προϊόντος')) ?></strong>
+                <span><?= e(t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL)) ?> &middot; <?= COMPANY_REG_NO ?></span>
+            </div>
+        </div>
         <div class="product-detail-grid">
             <!-- Left: Product Visual & Official Catalogue PDF Download -->
             <div>
@@ -176,15 +208,35 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                     <?php endif; ?>
                 </div>
 
-                <?php if (!empty($formattedSizes)): ?>
-                    <div>
-                        <div class="pack-sizes-label">
-                            <?= e(t('Catalogue pack sizes', 'Διαθέσιμες συσκευασίες καταλόγου')) ?>
-                        </div>
-                        <div class="pack-spec-line pack-spec-line--detail">
-                            <?php foreach ($formattedSizes as $size): ?>
-                                <span><?= e($size) ?></span>
-                            <?php endforeach; ?>
+                <?php if (!empty($pPackSizes)): ?>
+                    <div class="product-barcodes-block">
+                        <h2 class="pack-sizes-label">
+                            <?= e(t('Pack sizes and barcodes', 'Συσκευασίες και κωδικοί EAN')) ?>
+                        </h2>
+                        <div class="product-ean-table-wrap">
+                            <table class="product-ean-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col"><?= e(t('Pack size', 'Συσκευασία')) ?></th>
+                                        <?php if ($hasAnyEan): ?>
+                                            <th scope="col"><?= e(t('EAN-13 barcode', 'Κωδικός EAN-13')) ?></th>
+                                        <?php endif; ?>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($pPackSizes as $rawSize):
+                                        $dispSize = format_pack_size((string)$rawSize);
+                                        $eanCode = (string)($pEanMap[$rawSize] ?? '');
+                                    ?>
+                                        <tr>
+                                            <td><?= e($dispSize) ?></td>
+                                            <?php if ($hasAnyEan): ?>
+                                                <td class="pack-mono"><?= $eanCode !== '' ? e($eanCode) : '' ?></td>
+                                            <?php endif; ?>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -231,11 +283,24 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
                     <a href="<?= url('/wholesale.php?product=' . urlencode($pSlug) . '#rfq') ?>" class="btn btn-primary btn-block">
                         <?= e(t('Request Wholesale Supply & Specs', 'Αίτημα Χονδρικής & Προδιαγραφών')) ?>
                     </a>
+                    <div class="product-actions-row">
+                        <a href="<?= url('/where-to-buy.php') ?>" class="btn btn-secondary">
+                            <?= e(t('Where to buy', 'Σημεία πώλησης')) ?>
+                        </a>
+                        <button type="button" class="btn btn-secondary js-print-spec">
+                            <?= e(t('Print spec sheet', 'Εκτύπωση δελτίου')) ?>
+                        </button>
+                    </div>
                     <a href="<?= url('/contact.php?product=' . urlencode($pSlug) . '#contactForm') ?>" class="btn btn-secondary btn-block">
                         <?= e(t('Ask About Availability or Stockists', 'Ερώτηση Διαθεσιμότητας & Σημείων Πώλησης')) ?>
                     </a>
                 </div>
             </div>
+        </div>
+        <div class="print-spec-footer" aria-hidden="true">
+            <div><strong><?= e(t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL)) ?></strong></div>
+            <div><?= e(t(COMPANY_ADDRESS_EN, COMPANY_ADDRESS_EL)) ?></div>
+            <div><?= e(t('Tel:', 'Τηλ:')) ?> <?= COMPANY_PHONE ?> &middot; <?= COMPANY_EMAIL ?> &middot; <?= COMPANY_REG_NO ?></div>
         </div>
     </div>
 </section>
@@ -261,16 +326,17 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
 </section>
 <?php endif; ?>
 
-<!-- Schema.org Product & BreadcrumbList Structured Data (Marketing only — no fake price/offers) -->
+<!-- Schema.org Product & BreadcrumbList Structured Data (no price, reviews, or rating) -->
 <script type="application/ld+json">
-<?= json_encode([
+<?php
+$productSchema = [
     '@context' => 'https://schema.org',
     '@type' => 'Product',
     'name' => $pName,
     'alternateName' => $pAltName,
     'url' => $canonicalUrl,
     'image' => abs_asset_clean($pImageFallback),
-    'description' => $pShortDesc ?: ($pEnglish . ' — ' . COMPANY_LEGAL_NAME_EN . ', Cyprus.'),
+    'description' => $pDesc ?: ($pShortDesc ?: ($pEnglish . ' — ' . COMPANY_LEGAL_NAME_EN . ', Cyprus.')),
     'category' => $catLabel,
     'brand' => [
         '@type' => 'Brand',
@@ -281,7 +347,12 @@ $formattedSizes = array_map('format_pack_size', $pPackSizes);
         'name' => COMPANY_LEGAL_NAME_EN,
     ],
     'countryOfOrigin' => 'Cyprus',
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?>
+];
+if (!empty($gtinValues)) {
+    $productSchema['gtin13'] = count($gtinValues) === 1 ? $gtinValues[0] : $gtinValues;
+}
+?>
+<?= json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) ?>
 </script>
 <script type="application/ld+json">
 <?php $_langQuery = CURRENT_LANG === 'el' ? '?lang=el' : ''; $_langSuffix = CURRENT_LANG === 'el' ? '&lang=el' : ''; ?>

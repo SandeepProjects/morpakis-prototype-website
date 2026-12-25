@@ -38,6 +38,11 @@ define('COMPANY_EMAIL', 'ch.morpakis@cytanet.com.cy');
 define('COMPANY_ADDRESS_EN', '7550 Kiti, Larnaca, Cyprus');
 define('COMPANY_ADDRESS_EL', '7550 Κίτι, Λάρνακα, Κύπρος');
 
+// Social & Review URLs (rendered in footer when confirmed and populated)
+define('SOCIAL_FACEBOOK', '');
+define('SOCIAL_INSTAGRAM', '');
+define('GOOGLE_REVIEWS_URL', '');
+
 // Canonical Site Base URL & Staging Detection
 // Set MORPHAKIS_SITE_URL in server environment once final domain is confirmed.
 $envSiteUrl = trim((string)(getenv('MORPHAKIS_SITE_URL') ?: ''));

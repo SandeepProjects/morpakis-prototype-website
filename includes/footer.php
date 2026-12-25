@@ -76,8 +76,14 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                         <a href="<?= url('/wholesale.php') ?>">
                             <?= e(t('Wholesale & foodservice', 'Χονδρική & εστίαση')) ?>
                         </a>
+                        <a href="<?= url('/where-to-buy.php') ?>">
+                            <?= e(t('Where to buy', 'Σημεία πώλησης')) ?>
+                        </a>
                         <a href="<?= url('/recipes.php') ?>">
                             <?= e(t('Serving ideas', 'Ιδέες σερβιρίσματος')) ?>
+                        </a>
+                        <a href="<?= url('/guides.php') ?>">
+                            <?= e(t('Guides', 'Οδηγοί')) ?>
                         </a>
                         <a href="<?= url('/contact.php') ?>">
                             <?= e(t('Contact', 'Επικοινωνία')) ?>
@@ -116,6 +122,29 @@ $footerLegalName = t(COMPANY_LEGAL_NAME_EN, COMPANY_LEGAL_NAME_EL);
                             <?= e(t('Trade enquiry', 'Αίτημα χονδρικής')) ?>
                         </a>
                     </div>
+
+                    <?php if (SOCIAL_FACEBOOK !== '' || SOCIAL_INSTAGRAM !== '' || GOOGLE_REVIEWS_URL !== ''): ?>
+                        <div class="footer-social-row" aria-label="<?= e(t('Social media and reviews', 'Κοινωνικά δίκτυα και κριτικές')) ?>">
+                            <?php if (SOCIAL_FACEBOOK !== ''): ?>
+                                <a href="<?= e(SOCIAL_FACEBOOK) ?>" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                                    <span>Facebook</span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if (SOCIAL_INSTAGRAM !== ''): ?>
+                                <a href="<?= e(SOCIAL_INSTAGRAM) ?>" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                    <span>Instagram</span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if (GOOGLE_REVIEWS_URL !== ''): ?>
+                                <a href="<?= e(GOOGLE_REVIEWS_URL) ?>" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    <span><?= e(t('Google reviews', 'Κριτικές Google')) ?></span>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
 

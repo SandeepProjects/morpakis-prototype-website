@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigationFeedback();
   initFormSubmitGuards();
   initSubmissionConfirmation();
+  initPrintSpecButtons();
 });
 
 /**
@@ -595,4 +596,17 @@ function initSubmissionConfirmation() {
       }
     });
   }
+}
+
+/**
+ * Trigger browser print dialog on product specification sheets (CSP-safe)
+ */
+function initPrintSpecButtons() {
+  const buttons = document.querySelectorAll('.js-print-spec');
+  if (!buttons.length) return;
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.print();
+    });
+  });
 }
