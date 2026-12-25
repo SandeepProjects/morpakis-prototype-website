@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Interactive Semi-Circle Swipe Product Deck (Hero)
+ * Interactive 3-Card Product Arc Fan (Hero)
  */
 function initHeroArcDeck() {
   const deck = document.getElementById('heroArcDeck');
@@ -22,14 +22,13 @@ function initHeroArcDeck() {
 
   const viewport = deck.querySelector('.hero-arc-viewport');
   const cards = Array.from(deck.querySelectorAll('.hero-arc-card'));
-  const dots = Array.from(deck.querySelectorAll('.hero-arc-dot'));
   const prevBtn = document.getElementById('heroArcPrev');
   const nextBtn = document.getElementById('heroArcNext');
-  const counterEl = document.getElementById('heroArcCounter');
 
   const total = cards.length;
   if (!total) return;
 
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = Math.max(0, cards.findIndex((c) => c.classList.contains('is-active')));
 
   function setActive(nextIdx) {
@@ -42,24 +41,14 @@ function initHeroArcDeck() {
       else if (rel < -Math.floor((total - 1) / 2)) rel += total;
 
       const isActive = rel === 0;
-      const posAttr = Math.abs(rel) <= 2 ? String(rel) : 'back';
-      card.setAttribute('data-pos', posAttr);
+      const isVisible = Math.abs(rel) <= 1;
+      card.setAttribute('data-pos', isVisible ? String(rel) : 'back');
       card.classList.toggle('is-active', isActive);
-      card.setAttribute('aria-hidden', Math.abs(rel) > 2 ? 'true' : 'false');
+      card.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
 
       const link = card.querySelector('.hero-arc-card-link');
       if (link) link.tabIndex = isActive ? 0 : -1;
     });
-
-    dots.forEach((dot, idx) => {
-      const sel = idx === wrapped;
-      dot.classList.toggle('is-active', sel);
-      dot.setAttribute('aria-selected', sel ? 'true' : 'false');
-    });
-
-    if (counterEl) {
-      counterEl.textContent = `${wrapped + 1} / ${total}`;
-    }
   }
 
   cards.forEach((card, idx) => {
@@ -69,10 +58,6 @@ function initHeroArcDeck() {
         setActive(idx);
       }
     });
-  });
-
-  dots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => setActive(idx));
   });
 
   if (prevBtn) {
@@ -116,17 +101,19 @@ function initHeroArcDeck() {
         moved = true;
         viewport.classList.add('is-dragging');
       }
-      if (moved) {
+      if (moved && !reducedMotionQuery.matches) {
         dragX = Math.max(-130, Math.min(130, dx));
         const activeCard = cards[activeIndex];
         if (activeCard) {
           activeCard.style.setProperty('--arc-drag-x', `${dragX}px`);
-          activeCard.style.setProperty('--arc-drag-deg', `${(dragX * 0.08).toFixed(2)}deg`);
+          activeCard.style.setProperty('--arc-drag-deg', `${(dragX * 0.06).toFixed(2)}deg`);
         }
+      } else if (moved) {
+        dragX = dx;
       }
     });
 
-    function finishDrag(e) {
+    function finishDrag() {
       if (!pointerDown) return;
       pointerDown = false;
       viewport.classList.remove('is-dragging');
