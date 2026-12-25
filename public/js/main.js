@@ -5,12 +5,154 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('has-js');
+  initHeroArcDeck();
   initMobileDrawer();
   initProductFilters();
   initNavigationFeedback();
   initFormSubmitGuards();
   initSubmissionConfirmation();
 });
+
+/**
+ * Interactive Semi-Circle Swipe Product Deck (Hero)
+ */
+function initHeroArcDeck() {
+  const deck = document.getElementById('heroArcDeck');
+  if (!deck) return;
+
+  const viewport = deck.querySelector('.hero-arc-viewport');
+  const cards = Array.from(deck.querySelectorAll('.hero-arc-card'));
+  const dots = Array.from(deck.querySelectorAll('.hero-arc-dot'));
+  const prevBtn = document.getElementById('heroArcPrev');
+  const nextBtn = document.getElementById('heroArcNext');
+  const counterEl = document.getElementById('heroArcCounter');
+
+  const total = cards.length;
+  if (!total) return;
+
+  let activeIndex = Math.max(0, cards.findIndex((c) => c.classList.contains('is-active')));
+
+  function setActive(nextIdx) {
+    const wrapped = ((nextIdx % total) + total) % total;
+    activeIndex = wrapped;
+
+    cards.forEach((card, idx) => {
+      let rel = idx - wrapped;
+      if (rel > Math.floor(total / 2)) rel -= total;
+      else if (rel < -Math.floor((total - 1) / 2)) rel += total;
+
+      const isActive = rel === 0;
+      const posAttr = Math.abs(rel) <= 2 ? String(rel) : 'back';
+      card.setAttribute('data-pos', posAttr);
+      card.classList.toggle('is-active', isActive);
+      card.setAttribute('aria-hidden', Math.abs(rel) > 2 ? 'true' : 'false');
+
+      const link = card.querySelector('.hero-arc-card-link');
+      if (link) link.tabIndex = isActive ? 0 : -1;
+    });
+
+    dots.forEach((dot, idx) => {
+      const sel = idx === wrapped;
+      dot.classList.toggle('is-active', sel);
+      dot.setAttribute('aria-selected', sel ? 'true' : 'false');
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `${wrapped + 1} / ${total}`;
+    }
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', (e) => {
+      if (idx !== activeIndex) {
+        e.preventDefault();
+        setActive(idx);
+      }
+    });
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => setActive(idx));
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => setActive(activeIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => setActive(activeIndex + 1));
+  }
+
+  deck.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActive(activeIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setActive(activeIndex + 1);
+    }
+  });
+
+  if (viewport) {
+    let pointerDown = false;
+    let startX = 0;
+    let startY = 0;
+    let dragX = 0;
+    let moved = false;
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      pointerDown = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragX = 0;
+      moved = false;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!pointerDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        moved = true;
+        viewport.classList.add('is-dragging');
+      }
+      if (moved) {
+        dragX = Math.max(-130, Math.min(130, dx));
+        const activeCard = cards[activeIndex];
+        if (activeCard) {
+          activeCard.style.setProperty('--arc-drag-x', `${dragX}px`);
+          activeCard.style.setProperty('--arc-drag-deg', `${(dragX * 0.08).toFixed(2)}deg`);
+        }
+      }
+    });
+
+    function finishDrag(e) {
+      if (!pointerDown) return;
+      pointerDown = false;
+      viewport.classList.remove('is-dragging');
+      const activeCard = cards[activeIndex];
+      if (activeCard) {
+        activeCard.style.removeProperty('--arc-drag-x');
+        activeCard.style.removeProperty('--arc-drag-deg');
+      }
+      if (moved) {
+        if (dragX <= -36) setActive(activeIndex + 1);
+        else if (dragX >= 36) setActive(activeIndex - 1);
+        const swallowOnce = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        };
+        viewport.addEventListener('click', swallowOnce, { capture: true, once: true });
+        setTimeout(() => viewport.removeEventListener('click', swallowOnce, { capture: true }), 0);
+      }
+      dragX = 0;
+      moved = false;
+    }
+
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+  }
+}
 
 /**
  * Normalize text for case-insensitive and Greek-tonos-insensitive search

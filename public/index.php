@@ -86,31 +86,109 @@ foreach ($shelfSlugs as $sSlug) {
             </div>
         </div>
 
-        <!-- Right Column: Real Product Jars on One Pantry Shelf -->
-        <div class="hero-shelf-wrap">
-            <div class="hero-shelf" role="list" aria-label="<?= e(t('Morphakis range on the shelf', 'Προϊόντα Μορφάκης στο ράφι')) ?>">
-                <?php foreach ($shelfProducts as $idx => $sp):
-                    $spName = CURRENT_LANG === 'el' ? ($sp['name_el'] ?: $sp['name_en']) : $sp['name_en'];
-                ?>
-                    <a href="<?= url('/product.php?slug=' . urlencode($sp['slug'])) ?>"
-                       class="hero-shelf-item"
-                       role="listitem"
-                       title="<?= e($spName) ?>">
-                        <picture>
-                            <source srcset="<?= e(product_thumb_srcset($sp['image'])) ?>"
-                                    sizes="(max-width: 639px) 120px, 180px"
-                                    type="image/webp">
-                            <img src="<?= asset($sp['image_fallback']) ?>"
-                                 alt="<?= e($spName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
-                                 width="200"
-                                 height="200"
-                                 fetchpriority="high"
-                                 decoding="sync">
-                        </picture>
-                    </a>
-                <?php endforeach; ?>
+        <!-- Right Column: Interactive Semi-Circle Swipeable Product Deck -->
+        <div class="hero-arc-shell" id="heroArcDeck"
+             role="region"
+             aria-roledescription="<?= e(t('Product card deck', 'Διαδραστικές κάρτες προϊόντων')) ?>"
+             aria-label="<?= e(t('Swipe through representative Morphakis products', 'Περιηγηθείτε στα αντιπροσωπευτικά προϊόντα Μορφάκης')) ?>">
+
+            <div class="hero-arc-viewport" tabindex="0">
+                <div class="hero-arc-stage">
+                    <?php
+                    $arcCatLabels = [
+                        'pickles' => t('Pickled products', 'Τουρσιά & ελιές'),
+                        'jams' => t('Jams & marmalades', 'Μαρμελάδες & ζελέ'),
+                        'sweets' => t('Cyprus table sweets', 'Γλυκά του κουταλιού'),
+                        'canned' => t('Canned foods', 'Κονσέρβες'),
+                        'sauces' => t('Sauces & condiments', 'Σάλτσες'),
+                    ];
+                    $defaultArcActive = 1;
+                    $totalShelf = count($shelfProducts);
+                    foreach ($shelfProducts as $idx => $sp):
+                        $spName = CURRENT_LANG === 'el' ? ($sp['name_el'] ?: $sp['name_en']) : $sp['name_en'];
+                        $spCat = $arcCatLabels[$sp['category'] ?? ''] ?? '';
+                        $spSizes = array_slice(array_map('format_pack_size', $sp['pack_sizes'] ?? []), 0, 4);
+                        $relPos = $idx - $defaultArcActive;
+                        if ($relPos > floor($totalShelf / 2)) {
+                            $relPos -= $totalShelf;
+                        } elseif ($relPos < -floor(($totalShelf - 1) / 2)) {
+                            $relPos += $totalShelf;
+                        }
+                        $posAttr = abs($relPos) <= 2 ? (string)$relPos : 'back';
+                        $isActiveCard = ($relPos === 0);
+                    ?>
+                        <article class="hero-arc-card<?= $isActiveCard ? ' is-active' : '' ?>"
+                                 data-index="<?= (int)$idx ?>"
+                                 data-pos="<?= e($posAttr) ?>"
+                                 aria-hidden="<?= abs($relPos) > 2 ? 'true' : 'false' ?>">
+                            <div class="hero-arc-card-media">
+                                <picture>
+                                    <source srcset="<?= e(product_thumb_srcset($sp['image'])) ?>"
+                                            sizes="(max-width: 639px) 180px, 210px"
+                                            type="image/webp">
+                                    <img src="<?= asset($sp['image_fallback']) ?>"
+                                         alt="<?= e($spName . ' — ' . t('Morphakis Cyprus', 'Μορφάκης Κύπρος')) ?>"
+                                         width="200"
+                                         height="200"
+                                         <?= $idx <= 3 ? 'fetchpriority="high" decoding="sync"' : 'decoding="async"' ?>
+                                         draggable="false">
+                                </picture>
+                            </div>
+                            <div class="hero-arc-card-body">
+                                <div class="hero-arc-card-cat"><?= e($spCat) ?></div>
+                                <h2 class="hero-arc-card-title">
+                                    <a href="<?= url('/product.php?slug=' . urlencode($sp['slug'])) ?>"
+                                       class="hero-arc-card-link"
+                                       tabindex="<?= $isActiveCard ? '0' : '-1' ?>">
+                                        <?= e($spName) ?>
+                                    </a>
+                                </h2>
+                                <?php if (!empty($spSizes)): ?>
+                                    <div class="pack-spec-line hero-arc-spec">
+                                        <?php foreach ($spSizes as $sz): ?>
+                                            <span><?= e($sz) ?></span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
             </div>
-            <div class="hero-shelf-plank" aria-hidden="true"></div>
+
+            <div class="hero-arc-controls">
+                <button type="button"
+                        class="hero-arc-nav-btn"
+                        id="heroArcPrev"
+                        aria-label="<?= e(t('Previous product card', 'Προηγούμενο προϊόν')) ?>">
+                    <img src="<?= asset('/assets/icons/chevron-right.svg') ?>" class="hero-arc-chevron--left" width="18" height="18" alt="" aria-hidden="true">
+                </button>
+
+                <div class="hero-arc-dots" role="tablist" aria-label="<?= e(t('Select product card', 'Επιλογή προϊόντος')) ?>">
+                    <?php foreach ($shelfProducts as $idx => $sp):
+                        $spName = CURRENT_LANG === 'el' ? ($sp['name_el'] ?: $sp['name_en']) : $sp['name_en'];
+                        $isSel = ($idx === $defaultArcActive);
+                    ?>
+                        <button type="button"
+                                class="hero-arc-dot<?= $isSel ? ' is-active' : '' ?>"
+                                role="tab"
+                                aria-selected="<?= $isSel ? 'true' : 'false' ?>"
+                                aria-label="<?= e($spName) ?>"
+                                data-index="<?= (int)$idx ?>"></button>
+                    <?php endforeach; ?>
+                </div>
+
+                <button type="button"
+                        class="hero-arc-nav-btn"
+                        id="heroArcNext"
+                        aria-label="<?= e(t('Next product card', 'Επόμενο προϊόν')) ?>">
+                    <img src="<?= asset('/assets/icons/chevron-right.svg') ?>" width="18" height="18" alt="" aria-hidden="true">
+                </button>
+
+                <span class="hero-arc-counter" id="heroArcCounter" aria-live="polite">
+                    <?= ($defaultArcActive + 1) ?> / <?= $totalShelf ?>
+                </span>
+            </div>
         </div>
     </div>
 </section>
