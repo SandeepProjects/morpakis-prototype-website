@@ -55,14 +55,14 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="stockist-placeholder">
                     <p class="editorial-copy">
                         <?= e(t(
-                            'Morphakis retail jars, sauces, canned staples, and table sweets are supplied across Cyprus through supermarket and grocery partners. Our confirmed Cyprus stockist directory is currently being compiled with Charalampos Morphakis Limited.',
-                            'Τα προϊόντα λιανικής Μορφάκης διατίθενται στην κυπριακή αγορά μέσω συνεργαζόμενων υπεραγορών και παντοπωλείων. Ο επιβεβαιωμένος κατάλογος σημείων πώλησης στην Κύπρο ενημερώνεται σε συνεργασία με την εταιρεία Χαράλαμπος Μορφάκης Λίμιτεδ.'
+                            'Morphakis retail jars and catering packs are sold across Cyprus.',
+                            'Τα προϊόντα λιανικής και εστίασης Μορφάκης διατίθενται σε όλη την Κύπρο.'
                         )) ?>
                     </p>
                     <p class="editorial-copy stockist-note">
                         <?= e(t(
-                            'Looking for a specific jar or size near you? Call our Kiti office on ' . COMPANY_PHONE . ' or send an enquiry via the Contact page for the nearest stockist.',
-                            'Αναζητάτε συγκεκριμένο προϊόν ή συσκευασία κοντά σας; Καλέστε το γραφείο μας στο Κίτι στο ' . COMPANY_PHONE . ' ή στείλτε μήνυμα από τη σελίδα Επικοινωνίας.'
+                            'For the nearest stockist, call our Kiti office on ' . COMPANY_PHONE . ' or send an enquiry via the Contact page.',
+                            'Για το πλησιέστερο σημείο πώλησης, καλέστε το γραφείο μας στο Κίτι στο ' . COMPANY_PHONE . ' ή στείλτε μας μήνυμα από τη σελίδα Επικοινωνίας.'
                         )) ?>
                     </p>
                     <div class="stockist-action">

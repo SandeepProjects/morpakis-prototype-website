@@ -9,7 +9,7 @@ require_once __DIR__ . '/../includes/config.php';
 
 $pageTitle = t('Cypriot Pantry & Serving Guides', 'Οδηγοί Κυπριακής Κουζίνας & Σερβιρίσματος') . ' | ' . SITE_NAME;
 $pageDescription = t(
-    'Short practical guides on pickled caper leaves (kapparomata), Cypriot spoon sweets, piccalilli mustard pickle, and building a traditional meze table.',
+    'Short practical guides on pickled caper leaves (kappari), Cypriot spoon sweets, piccalilli mustard pickle, and building a traditional meze table.',
     'Σύντομοι πρακτικοί οδηγοί για τα φύλλα κάππαρης, τα κυπριακά γλυκά του κουταλιού, τις πίκλες μουστάρδας και το σερβίρισμα του κυπριακού μεζέ.'
 );
 $activeNav = 'recipes';

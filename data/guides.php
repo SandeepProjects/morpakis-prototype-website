@@ -9,11 +9,11 @@ declare(strict_types=1);
 return [
     'caper-leaves' => [
         'file' => '/guide-caper-leaves.php',
-        'title_en' => 'What are pickled caper leaves (kapparomata)?',
-        'title_el' => 'Τι είναι τα ξυδάτα φύλλα κάππαρης (καππαρώματα);',
-        'summary_en' => 'How Cypriot pickled caper stems and leaves differ from pickled caper buds, how to rinse and dress them, and what dishes they pair best with.',
-        'summary_el' => 'Πώς διαφέρουν τα ξυδάτα φύλλα κάππαρης από το κουτρούβι, πώς προετοιμάζονται πριν το σερβίρισμα και με ποια πιάτα ταιριάζουν.',
-        'lead_en' => 'In Cypriot kitchens and tavernas, pickled caper leaves and tender young stems — known locally as kappari or kapparomata — are served as a bright, sharp pickle alongside salads, pulses, and grilled fish.',
+        'title_en' => 'What are pickled caper leaves (kappari)?',
+        'title_el' => 'Τι είναι τα ξυδάτα φύλλα κάππαρης (καππάρι);',
+        'summary_en' => 'How Cypriot pickled caper stems and leaves (kappari) differ from pickled caper buds (koutrouvi) and caper-berries, how to rinse and dress them, and what dishes they pair best with.',
+        'summary_el' => 'Πώς διαφέρει το καππάρι ξυδάτο από το κουτρούβι ξυδάτο και το αγγουράκι της καππαριάς, πώς προετοιμάζεται πριν το σερβίρισμα και με ποια πιάτα ταιριάζει.',
+        'lead_en' => 'In Cypriot kitchens and tavernas, pickled caper leaves and tender young stems — known locally as kappari — are served as a bright, sharp pickle alongside salads, pulses, and grilled fish.',
         'lead_el' => 'Στην κυπριακή κουζίνα και τις ταβέρνες, τα τρυφερά φύλλα και οι βλαστοί της καππαριάς σε άλμη ξυδιού αποτελούν ένα αγαπημένο, χαρακτηριστικό ξυδάτο που συνοδεύει σαλάτες, όσπρια και ψαρικά.',
         'image' => '/assets/products/pickled-caper-leaves.png',
         'sections' => [

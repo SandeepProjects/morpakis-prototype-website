@@ -710,7 +710,7 @@ main {
     color: var(--text-ink);
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1380px) {
     .header-container {
         gap: 0.75rem;
     }
@@ -731,11 +731,14 @@ main {
     .nav-desktop {
         display: flex;
     }
-    .header-trade-cta {
-        display: inline-flex;
-    }
     .mobile-nav-toggle {
         display: none;
+    }
+}
+
+@media (min-width: 1220px) {
+    .header-trade-cta {
+        display: inline-flex;
     }
 }
 
@@ -1117,6 +1120,32 @@ main {
     }
     .hero-arc-card[data-pos="1"] {
         transform: translate3d(154px, 26px, 0) rotate(8deg) scale(0.85);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        gap: 3rem;
+    }
+    .hero-title {
+        font-size: clamp(2.15rem, 3.35vw, 2.95rem);
+    }
+    .hero-arc-viewport {
+        height: 404px;
+    }
+    .hero-arc-card {
+        width: 248px;
+        margin-left: -124px;
+    }
+    .hero-arc-card[data-pos="-1"] {
+        transform: translate3d(-112px, 22px, 0) rotate(-7.5deg) scale(0.84);
+    }
+    .hero-arc-card[data-pos="1"] {
+        transform: translate3d(112px, 22px, 0) rotate(7.5deg) scale(0.84);
+    }
+    .hero-arc-card-media img {
+        max-height: 204px;
     }
 }
 
