@@ -30,8 +30,27 @@ function initHeroArcDeck() {
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = Math.max(0, cards.findIndex((c) => c.classList.contains('is-active')));
+  let autoTimer = null;
+  let isHovered = false;
+  let isDragging = false;
 
-  function setActive(nextIdx) {
+  function stopAutoAdvance() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function startAutoAdvance() {
+    stopAutoAdvance();
+    if (reducedMotionQuery.matches || document.hidden || isHovered || isDragging) return;
+    if (deck.contains(document.activeElement)) return;
+    autoTimer = setInterval(() => {
+      setActive(activeIndex + 1);
+    }, 3800);
+  }
+
+  function setActive(nextIdx, resetTimer = false) {
     const wrapped = ((nextIdx % total) + total) % total;
     activeIndex = wrapped;
 
@@ -49,33 +68,62 @@ function initHeroArcDeck() {
       const link = card.querySelector('.hero-arc-card-link');
       if (link) link.tabIndex = isActive ? 0 : -1;
     });
+
+    if (resetTimer) {
+      startAutoAdvance();
+    }
   }
 
   cards.forEach((card, idx) => {
     card.addEventListener('click', (e) => {
       if (idx !== activeIndex) {
         e.preventDefault();
-        setActive(idx);
+        setActive(idx, true);
       }
     });
   });
 
   if (prevBtn) {
-    prevBtn.addEventListener('click', () => setActive(activeIndex - 1));
+    prevBtn.addEventListener('click', () => setActive(activeIndex - 1, true));
   }
   if (nextBtn) {
-    nextBtn.addEventListener('click', () => setActive(activeIndex + 1));
+    nextBtn.addEventListener('click', () => setActive(activeIndex + 1, true));
   }
 
   deck.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setActive(activeIndex - 1);
+      setActive(activeIndex - 1, true);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setActive(activeIndex + 1);
+      setActive(activeIndex + 1, true);
     }
   });
+
+  deck.addEventListener('mouseenter', () => {
+    isHovered = true;
+    stopAutoAdvance();
+  });
+  deck.addEventListener('mouseleave', () => {
+    isHovered = false;
+    startAutoAdvance();
+  });
+  deck.addEventListener('focusin', stopAutoAdvance);
+  deck.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!deck.contains(document.activeElement)) startAutoAdvance();
+    }, 0);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoAdvance();
+    else startAutoAdvance();
+  });
+  if (reducedMotionQuery.addEventListener) {
+    reducedMotionQuery.addEventListener('change', () => {
+      if (reducedMotionQuery.matches) stopAutoAdvance();
+      else startAutoAdvance();
+    });
+  }
 
   if (viewport) {
     let pointerDown = false;
@@ -87,6 +135,8 @@ function initHeroArcDeck() {
     viewport.addEventListener('pointerdown', (e) => {
       if (e.button > 0) return;
       pointerDown = true;
+      isDragging = true;
+      stopAutoAdvance();
       startX = e.clientX;
       startY = e.clientY;
       dragX = 0;
@@ -116,6 +166,7 @@ function initHeroArcDeck() {
     function finishDrag() {
       if (!pointerDown) return;
       pointerDown = false;
+      isDragging = false;
       viewport.classList.remove('is-dragging');
       const activeCard = cards[activeIndex];
       if (activeCard) {
@@ -123,14 +174,17 @@ function initHeroArcDeck() {
         activeCard.style.removeProperty('--arc-drag-deg');
       }
       if (moved) {
-        if (dragX <= -36) setActive(activeIndex + 1);
-        else if (dragX >= 36) setActive(activeIndex - 1);
+        if (dragX <= -36) setActive(activeIndex + 1, true);
+        else if (dragX >= 36) setActive(activeIndex - 1, true);
+        else startAutoAdvance();
         const swallowOnce = (ev) => {
           ev.preventDefault();
           ev.stopPropagation();
         };
         viewport.addEventListener('click', swallowOnce, { capture: true, once: true });
         setTimeout(() => viewport.removeEventListener('click', swallowOnce, { capture: true }), 0);
+      } else {
+        startAutoAdvance();
       }
       dragX = 0;
       moved = false;
@@ -139,6 +193,8 @@ function initHeroArcDeck() {
     window.addEventListener('pointerup', finishDrag);
     window.addEventListener('pointercancel', finishDrag);
   }
+
+  startAutoAdvance();
 }
 
 /**
